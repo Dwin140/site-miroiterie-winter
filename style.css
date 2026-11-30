@@ -106,9 +106,6 @@ section.fond{background:var(--surface)}
 .bloc a{color:var(--navy);font-weight:600}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .bloc a{color:#9fb8e6}}
 .visuel{margin:0}
-.visuel figcaption{color:var(--muted);font-size:.9rem;margin-top:8px}
-.bloc .visuel{margin-top:18px}
-@media (min-width:760px){.galerie.deux-col{grid-template-columns:1fr 1fr;max-width:900px}}
 .liste-atouts{list-style:none;padding:0;gap:12px}
 .liste-atouts li{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--orange);border-radius:8px;padding:12px 14px}
 .villes{display:flex;flex-wrap:wrap;gap:10px}
@@ -189,3 +186,9 @@ footer .legal{margin-top:24px;font-size:.85rem}
 
 /* Les ancres du menu ne passent pas sous l en-tête fixe */
 [id]{scroll-margin-top:110px}
+/* vidéos de chantier */
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,300px));gap:20px;justify-content:center}
+.video{margin:0;display:grid;gap:10px}
+.video video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000;display:block}
+.video figcaption{display:grid;gap:4px}
+.video figcaption span{color:var(--muted,#5b6472)}
