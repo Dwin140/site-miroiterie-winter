@@ -1,0 +1,28 @@
+/* ===== Design 1 : Anthracite & orange (reprend le gris du logo) ===== */
+:root{--navy:#24282f;--anthracite:#24282f;--acier:#3a404a;--bg:#f2f3f5;--surface:#ffffff;--line:#e1e3e7;--muted:#5d636d;--fg:#1c1f24}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#15171b;--surface:#1e2126;--line:#2e323a;--navy:#101215;--fg:#eef0f3;--muted:#a6acb6}}
+:root[data-theme="dark"]{--bg:#15171b;--surface:#1e2126;--line:#2e323a;--navy:#101215;--fg:#eef0f3;--muted:#a6acb6}
+header.top{border-bottom:3px solid var(--orange)}
+header.top a.tel{color:var(--anthracite)}
+.hero{background:linear-gradient(160deg,#2e333b 0%,#1b1e23 70%);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 64px);pointer-events:none}
+.hero::after{content:"";position:absolute;right:-80px;top:-60px;width:340px;height:340px;border:28px solid rgba(232,96,28,.14);transform:rotate(45deg);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{letter-spacing:.01em}
+.hero h1::after{content:"";display:block;width:72px;height:5px;background:var(--orange);margin-top:18px;border-radius:3px}
+.facts span{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:8px 12px}
+h2{color:var(--fg)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px}
+.eyebrow::before{content:"";width:18px;height:2px;background:currentColor}
+.services{gap:14px;background:none;border:0;border-radius:0;overflow:visible}
+.services>div{border-radius:12px;border:1px solid var(--line);box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 18px rgba(20,24,30,.06);border-top:4px solid var(--acier)}
+.services .urgent{border-top-color:#a8420f;background:linear-gradient(150deg,#ef6a24,#d4520f)}
+section.fond{background:#e8eaee}
+.liste-atouts li{border-left-color:var(--orange);box-shadow:0 4px 14px rgba(20,24,30,.05)}
+.reviews figure{box-shadow:0 6px 18px rgba(20,24,30,.06)}
+.contact{background:linear-gradient(160deg,#2e333b,#1b1e23);border-top:5px solid var(--orange)}
+.contact .eyebrow{color:var(--orange)}
+.contact .btn{background:var(--orange)}
+footer{background:#24282f;color:#b9bec7;border-top:0}
+footer .ftitre,footer .reseaux a{color:#fff}
+.hero .eyebrow{color:#ff8a4c}
