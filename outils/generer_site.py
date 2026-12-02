@@ -4,19 +4,20 @@ Usage : python3 generer_site.py <dossier_du_depot>
 """
 import json, os, sys, html
 from departements import DEPARTEMENTS, DEP_EXISTANTES, THEMES, NOUVELLES_VILLES
-from services_pose import SERVICES_POSE, VILLES_POSE, TEXTES_MIROIR, TEXTES_CHATIERE
+from services_pose import SERVICES_POSE, VILLES_POSE, TEXTES_MIROIR, TEXTES_CHATIERE, TEXTES_URGENCE, TEXTES_DOUCHE, TEXTES_VERRIERE, TEXTES_SERRURERIE, CARTES_SERVICES
 
 OUT = sys.argv[1]
 DOMAINE = "https://miroiterie-winter.fr"
 TEL = "07 83 38 68 24"
 TEL_LIEN = "tel:+33783386824"
+SMS_LIEN = "sms:+33783386824"
 MAIL = "miroiterie.winter@gmail.com"
 ADRESSE = "141 rue du Général Leclerc, 93110 Rosny-sous-Bois"
 NOTE, NB_AVIS = "4,9", 62
 INSTAGRAM = "https://www.instagram.com/miroiterie_winter/"
 MAPS = "https://maps.google.com/maps?cid=10857902701694603854"
 AVIS = "https://search.google.com/local/writereview?placeid=ChIJ51-lGxwT5kcRTtJCxPoEr5Y"
-DATE = "2026-11-22"
+DATE = "2026-12-02"
 
 e = html.escape
 
@@ -306,6 +307,7 @@ def fil_ld(items):
     return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":DOMAINE+u} for i,(n,u) in enumerate(items)]}
 
 ICON_TEL = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>'
+ICON_SMS = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 1-2zm3 6v2h2V9H7zm4 0v2h2V9h-2zm4 0v2h2V9h-2z"/></svg>'
 ICON_IG = '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c0-1.6-.4-3-1.6-4.2S17.6 2.1 16 2.1C14.4 2 9.6 2 8 2.1c-1.6 0-3 .4-4.2 1.6S2.1 6.4 2.1 8C2 9.6 2 14.4 2.1 16c0 1.6.4 3 1.6 4.2s2.6 1.6 4.2 1.6c1.6.1 6.4.1 8 0 1.6 0 3-.4 4.2-1.6s1.6-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zM19.8 18a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4A3 3 0 0 1 5.8 18c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 7.5 5.7c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4A3 3 0 0 1 19.8 7.4c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3z"/></svg>'
 ICON_MAP = '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>'
 
@@ -366,7 +368,7 @@ def pied():
     <div><p class="ftitre">Miroiterie Winter</p><p>Vitrier, miroitier et serrurier à Rosny-sous-Bois (93), intervention 24h/24 dans toute l'Île-de-France.</p>
       <p class="reseaux"><a href="{INSTAGRAM}" rel="noopener" target="_blank" aria-label="Instagram Miroiterie Winter">{ICON_IG}<span>Instagram</span></a><a href="{MAPS}" rel="noopener" target="_blank" aria-label="Miroiterie Winter sur Google Maps">{ICON_MAP}<span>Google Maps</span></a></p>
       <p><a class="lien-avis" href="{AVIS}" rel="noopener" target="_blank">★ Laisser un avis Google</a></p></div>
-    <div><p class="ftitre">Sur le site</p><ul><li><a href="/#services">Nos services</a></li><li><a href="/pose-de-fenetres/">Pose de fenêtres</a></li><li><a href="/pose-de-volets-roulants/">Pose de volets roulants</a></li><li><a href="/miroir-sur-mesure/">Miroir sur mesure</a></li><li><a href="/pose-de-chatiere/">Pose de chatière</a></li><li><a href="/#avis">Avis clients</a></li><li><a href="/#zone">Zone d'intervention</a></li><li><a href="/#faq">Questions fréquentes</a></li><li><a href="/#contact">Contact et devis</a></li></ul></div>
+    <div><p class="ftitre">Sur le site</p><ul><li><a href="/#services">Nos services</a></li><li><a href="/vitrier-urgence/">Vitrier d'urgence 24h/24</a></li><li><a href="/pose-de-fenetres/">Pose de fenêtres</a></li><li><a href="/pose-de-volets-roulants/">Pose de volets roulants</a></li><li><a href="/miroir-sur-mesure/">Miroir sur mesure</a></li><li><a href="/paroi-de-douche/">Paroi de douche</a></li><li><a href="/verriere-marquise/">Verrière et marquise</a></li><li><a href="/serrurerie-cremone/">Serrurerie et crémones</a></li><li><a href="/pose-de-chatiere/">Pose de chatière</a></li><li><a href="/#avis">Avis clients</a></li><li><a href="/#zone">Zone d'intervention</a></li><li><a href="/#faq">Questions fréquentes</a></li><li><a href="/#contact">Contact et devis</a></li></ul></div>
     <div><p class="ftitre">Villes</p><ul class="villes-pied"><li><a href="/">Vitrier Rosny-sous-Bois</a></li>{"".join(f'<li><a href="/{v["slug"]}/">Vitrier {e(v["nom"])}</a></li>' for v in VILLES if v["slug"] in VILLES_PIED)}</ul></div>
     <div><p class="ftitre">Départements</p><ul><li><a href="/vitrier-paris/">Vitrier Paris (75)</a></li>{"".join(f'<li><a href="/{d["slug"]}/">Vitrier {e(d["nom"])} ({d["num"]})</a></li>' for d in DEPARTEMENTS)}</ul></div>
   </div>
@@ -390,7 +392,7 @@ def cartes_services():
     out = []
     for t, d, urgent in SERVICES_ACCUEIL:
         cls = ' class="urgent"' if urgent else ""
-        lien = {"Fenêtres et portes-fenêtres": "/pose-de-fenetres/", "Volets roulants": "/pose-de-volets-roulants/", "Miroirs sur mesure": "/miroir-sur-mesure/", "Crédences en verre": "/miroir-sur-mesure/"}.get(t)
+        lien = {"Urgence vitre cassée": "/vitrier-urgence/", "Parois de douche": "/paroi-de-douche/", "Marquises et verrières": "/verriere-marquise/", "Serrurerie et réglages": "/serrurerie-cremone/", "Fenêtres et portes-fenêtres": "/pose-de-fenetres/", "Volets roulants": "/pose-de-volets-roulants/", "Miroirs sur mesure": "/miroir-sur-mesure/", "Crédences en verre": "/miroir-sur-mesure/"}.get(t)
         plus = f'<a class="plus" href="{lien}">En savoir plus →</a>' if lien else ""
         out.append(f'<div{cls}><h3>{e(t)}</h3><p>{e(d)}</p>{plus}</div>')
     return '<div class="services">' + "".join(out) + '</div>'
@@ -407,13 +409,14 @@ def bloc_avis():
   <p class="zone" id="zone"><b>Zone d'intervention :</b> {zone_liens()} et toute l'Île-de-France : {", ".join(f'<a href="/{d["slug"]}/">{e(d["nom"])} ({d["num"]})</a>' for d in DEPARTEMENTS)}.</p>
 </div></section>'''
 
-def hero(eyebrow, h1, lead, facts=True):
+def hero(eyebrow, h1, lead, facts=True, sms=False):
     f = f'''<div class="facts"><span><b>{NOTE} ★</b> {NB_AVIS} avis Google</span><span><b>24h/24</b> 7 jours sur 7</span><span><b>Devis</b> immédiat</span></div>''' if facts else ""
     return f'''<div class="hero"><div class="wrap">
   <p class="eyebrow">{e(eyebrow)}</p>
   <h1>{e(h1)}</h1>
   <p class="lead">{e(lead)}</p>
   <div class="row"><a class="btn" href="{TEL_LIEN}">{ICON_TEL} Appeler maintenant</a><a class="num" href="{TEL_LIEN}">{TEL}</a></div>
+  {f'<p class="sms-ligne"><a class="btn-sms" href="{SMS_LIEN}">{ICON_SMS} Envoyer une photo de la casse par SMS</a></p>' if sms else ""}
   {f}
 </div></div>
 '''
@@ -464,6 +467,7 @@ def page_accueil():
       <p class="eyebrow">Avant / après</p>
       <h2>Une vitre cassée remplacée</h2>
       <p>La vitre était fendue et tenue par du ruban adhésif. Nous avons coupé un verre neuf aux mesures et l'avons posé dans la fenêtre d'origine, sans toucher au cadre. Le chantier est laissé propre après notre passage.</p>
+      <p><a class="lien-fort" href="/vitrier-urgence/">Vitre cassée : notre intervention d'urgence →</a></p>
     </div>
   </div>
 </div></section>
@@ -518,12 +522,10 @@ POSE_PAR_VITRIER = {lien: slug for slug, _n, _c, _a, _f, _v, lien in VILLES_POSE
 def bloc_pose(slug_vitrier, an):
     vs = POSE_PAR_VITRIER.get("/" + slug_vitrier + "/") if slug_vitrier else None
     lien = lambda k: f'/{SERVICES_POSE[k]["slug"]}/{vs}/' if vs else f'/{SERVICES_POSE[k]["slug"]}/'
+    blocs = "".join(f'''  <div class="bloc"><h2>{e(S["court"])} {e(an)}</h2><p>{e(CARTES_SERVICES[k])}</p><p><a class="lien-fort" href="{lien(k)}">{e(S["court"])} {e(an)} →</a></p></div>
+''' for k, S in SERVICES_POSE.items())
     return f'''<section><div class="wrap"><div class="deux">
-  <div class="bloc"><h2>Pose de fenêtres {e(an)}</h2><p>Fenêtres, portes-fenêtres et baies en PVC ou en aluminium, double vitrage, fabriquées à vos mesures et posées. Une seule fenêtre ou tout le logement.</p><p><a class="lien-fort" href="{lien("fenetres")}">Pose de fenêtres {e(an)} →</a></p></div>
-  <div class="bloc"><h2>Pose de volets roulants {e(an)}</h2><p>Volets roulants manuels, électriques ou solaires, sur fenêtres neuves ou existantes, fabriqués sur mesure.</p><p><a class="lien-fort" href="{lien("volets")}">Pose de volets roulants {e(an)} →</a></p></div>
-  <div class="bloc"><h2>Miroir sur mesure {e(an)}</h2><p>Miroirs ronds, ovales ou rectangulaires, murs de miroirs et crédences en verre, découpés à vos mesures et posés.</p><p><a class="lien-fort" href="{lien("miroirs")}">Miroir sur mesure {e(an)} →</a></p></div>
-  <div class="bloc"><h2>Pose de chatière {e(an)}</h2><p>Chatière posée dans la vitre d'une fenêtre, d'une porte-fenêtre ou d'une baie, en simple ou double vitrage, sans changer la fenêtre.</p><p><a class="lien-fort" href="{lien("chatieres")}">Pose de chatière {e(an)} →</a></p></div>
-</div></div></section>'''
+{blocs}</div></div></section>'''
 
 def liens_autres_services(key, vs=None, an=None):
     return "".join(f'<p><a class="lien-fort" href="/{o["slug"]}/{vs + "/" if vs else ""}">{"Voir aussi : " if not vs else ""}{e(o["court"])}{" " + e(an) if an else ""} →</a></p>' for k2, o in SERVICES_POSE.items() if k2 != key)
@@ -538,15 +540,25 @@ def bloc_galerie(S, fond=False):
 </div></section>
 '''
 
+def bloc_attente(S):
+    t, l = S["blocs"][2]
+    return f'''<section class="fond"><div class="wrap"><div class="deux avec-image">
+  <div class="bloc"><h2>{e(t)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul>
+  <p><a class="lien-fort" href="{SMS_LIEN}">Envoyez-nous une photo de la casse par SMS au {TEL} →</a></p></div>
+  <figure class="visuel">{img(S["image"][0], S["image"][1])}</figure>
+</div></div></section>
+'''
+
 def page_pose(key):
     S = SERVICES_POSE[key]
     chemin = f'/{S["slug"]}/'
     ariane = [("Accueil","/"),(S["court"],chemin)]
-    svc = {"@context":"https://schema.org","@type":"Service","name":S["h1"],"description":S["desc"],"provider":{"@id":DOMAINE+"/#entreprise"},"areaServed":[{"@type":"AdministrativeArea","name":"Île-de-France"}],"url":DOMAINE+chemin}
+    svc = {"@context":"https://schema.org","@type":"Service","name":S["h1"],"serviceType":S["court"],"description":S["desc"],"provider":{"@id":DOMAINE+"/#entreprise"},"areaServed":[{"@type":"AdministrativeArea","name":"Île-de-France"}],"url":DOMAINE+chemin}
+    if key == "urgences": svc["hoursAvailable"] = ENTREPRISE["openingHoursSpecification"]
     ld = [ENTREPRISE, svc, fil_ld(ariane), faq_ld(S["faq"])]
     h = tete(S["titre"], S["desc"], chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if S["image"] else "/images/avant-apres-vitre-cassee.jpg")
     h += '<div class="wrap">' + fil(ariane) + '</div>'
-    h += hero("Miroiterie Winter · Île-de-France", S["h1"], S["lead"])
+    h += hero("Urgence · Miroiterie Winter · Île-de-France" if key == "urgences" else "Miroiterie Winter · Île-de-France", S["h1"], S["lead"], sms=key == "urgences")
     blocs = "".join(f'<div class="bloc"><h2>{e(t)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></div>' for t,l in S["blocs"])
     image = f'<div class="bloc">{img(S["image"][0], S["image"][1])}</div>' if S["image"] else ""
     galerie = bloc_galerie(S)
@@ -565,22 +577,29 @@ def page_pose(key):
 def page_pose_ville(key, vv):
     S = SERVICES_POSE[key]
     vs, n, cp, an, tf, tv, lien_vitrier = vv
-    texte = {"fenetres": tf, "volets": tv, "miroirs": TEXTES_MIROIR[vs], "chatieres": TEXTES_CHATIERE[vs]}[key]
+    texte = {"urgences": TEXTES_URGENCE[vs], "fenetres": tf, "volets": tv, "miroirs": TEXTES_MIROIR[vs], "chatieres": TEXTES_CHATIERE[vs],
+             "douches": TEXTES_DOUCHE[vs], "verrieres": TEXTES_VERRIERE[vs], "serrurerie": TEXTES_SERRURERIE[vs]}[key]
     chemin = f'/{S["slug"]}/{vs}/'
     ariane = [("Accueil","/"),(S["court"],f'/{S["slug"]}/'),(f'{S["court"]} {n}',chemin)]
     faq = [(f"Comment obtenir un devis pour la {S['nom']} {an} ?", f"Appelez le {TEL} ou envoyez une photo par SMS : nous vous donnons un devis immédiat, puis nous venons prendre les mesures."),
            S["faq"][0], S["faq"][2]]
+    if key == "urgences":
+        faq = [(f"Intervenez-vous la nuit et le week-end {an} ?", f"Oui. Nous répondons 24h/24 et 7j/7 {an} ({cp}) pour sécuriser une vitre ou une vitrine cassée, puis remplacer le verre. Appelez le {TEL} : nous vous disons tout de suite quand nous pouvons passer."),
+               S["faq"][1], S["faq"][3]]
     loc = {**ENTREPRISE, "areaServed":[{"@type":"City","name":n}] + [a for a in ENTREPRISE["areaServed"] if a["name"] != n]}
-    svc = {"@context":"https://schema.org","@type":"Service","name":f'{S["court"]} {an}',"provider":{"@id":DOMAINE+"/#entreprise"},"areaServed":{"@type":"City","name":n},"url":DOMAINE+chemin}
+    svc = {"@context":"https://schema.org","@type":"Service","name":f'{S["court"]} {an}',"serviceType":S["court"],"provider":{"@id":DOMAINE+"/#entreprise"},"areaServed":{"@type":"City","name":n},"url":DOMAINE+chemin}
     ld = [loc, svc, fil_ld(ariane), faq_ld(faq)]
     titre = f'{S["court"]} {an} ({cp}) | Miroiterie Winter'
     if len(titre) > 60: titre = f'{S["court"]} {n} | Miroiterie Winter'
     if len(titre) > 60: titre = f'{S["court"]} {n} | M. Winter'
-    quoi = {"fenetres": "fenêtres et portes-fenêtres PVC ou alu, double vitrage, sur mesure", "volets": "volets roulants manuels, électriques ou solaires, sur mesure", "miroirs": "miroirs ronds, ovales ou rectangulaires et crédences, posés", "chatieres": "chatière dans une vitre, simple ou double vitrage, sans changer la fenêtre"}[key]
+    quoi = {"fenetres": "fenêtres et portes-fenêtres PVC ou alu, double vitrage, sur mesure", "volets": "volets roulants manuels, électriques ou solaires, sur mesure", "miroirs": "miroirs ronds, ovales ou rectangulaires et crédences, posés", "chatieres": "chatière dans une vitre, simple ou double vitrage, sans changer la fenêtre", "urgences": "vitre ou vitrine cassée, mise en sécurité 24h/24 et verre remplacé",
+            "douches": "parois fixes, battantes ou coulissantes et pare-baignoire sur mesure",
+            "verrieres": "verres de verrière, marquise ou véranda remplacés, armature gardée",
+            "serrurerie": "fenêtre qui ferme mal, crémone cassée, porte-fenêtre bloquée"}[key]
     desc = f'{S["court"]} {an} ({cp}) : {quoi}. Devis immédiat au {TEL}.'
     h = tete(titre, desc, chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if key == "chatieres" else "/images/avant-apres-vitre-cassee.jpg")
     h += '<div class="wrap">' + fil(ariane) + '</div>'
-    h += hero(f"Miroiterie Winter · {n}", f'{S["court"]} {an}', S["lead"])
+    h += hero(f"Miroiterie Winter · {n}", f'{S["court"]} {an}', S["lead"], sms=key == "urgences")
     liste = "".join(f"<li>{e(x)}</li>" for x in S["blocs"][0][1])
     etapes = "".join(f"<li>{e(x)}</li>" for x in S["blocs"][1][1])
     autres = "".join(f'<a href="/{S["slug"]}/{o[0]}/">{e(S["court"])} {e(o[1])}</a>' for o in VILLES_POSE if o[0] != vs)
@@ -590,7 +609,7 @@ def page_pose_ville(key, vv):
   {liens_autres_services(key, vs, an)}
   <p><a class="lien-fort" href="{lien_vitrier}">Vitrier {e(an)} : vitre cassée, miroirs, parois de douche →</a></p></div>
 </div></div></section>
-{bloc_galerie(S, fond=True) if key == "chatieres" else ""}{bloc_videos(key, fond=True)}{bloc_avis()}
+{bloc_attente(S) if key == "urgences" else ""}{bloc_galerie(S, fond=True) if key == "chatieres" else ""}{bloc_videos(key, fond=True)}{bloc_avis()}
 {bloc_faq(faq, f'{S["court"]} {an} : vos questions')}
 <section class="fond"><div class="wrap"><div><p class="eyebrow">Autres villes</p><h2>{e(S["court"])} près de chez vous</h2></div><div class="villes"><a href="/{S["slug"]}/">{e(S["court"])} en Île-de-France</a>{autres}</div></div></section>
 '''
@@ -644,6 +663,14 @@ def bloc_arrondissements(v):
     retour = '' if v["slug"] == "vitrier-paris" else '<a href="/vitrier-paris/">Vitrier Paris</a><a href="/">Vitrier Rosny-sous-Bois</a>'
     return f'''<section class="fond"><div class="wrap"><div><p class="eyebrow">Paris</p><h2>Nous intervenons dans tous les arrondissements</h2></div><div class="villes">{retour}{liens}</div></div></section>'''
 
+INTERVENTIONS = [("urgences","Urgence vitre cassée 24h/24 et mise en sécurité"),("urgences","Remplacement de vitre, de vitrine et de double vitrage"),
+  ("miroirs","Miroirs sur mesure et crédences en verre"),("douches","Parois de douche et pare-baignoire"),("verrieres","Verres de verrière et de marquise"),
+  ("fenetres","Fenêtres et portes-fenêtres"),("volets","Volets roulants"),("serrurerie","Réglage de fenêtres et remplacement de crémones"),("chatieres","Pose de chatière dans une vitre")]
+
+def interventions(slug_vitrier):
+    vs = POSE_PAR_VITRIER.get("/" + slug_vitrier + "/")
+    return "".join(f'<li><a href="/{SERVICES_POSE[k]["slug"]}/{vs + "/" if vs else ""}">{e(t)}</a></li>' for k, t in INTERVENTIONS)
+
 def page_ville(v):
     chemin = f'/{v["slug"]}/'
     n = v["nom"]
@@ -669,13 +696,7 @@ def page_ville(v):
   <div class="deux"><div class="bloc"><h2>Votre vitrier de proximité {e(an)}</h2><p>{e(v["texte"])}</p><p>{e(v["detail"])}</p>
   <p>Nous intervenons aussi {"près d'ici" if v.get("parent") else "dans les villes voisines"} : {e(", ".join(v["voisines"]))}.</p></div>
   <div class="bloc"><h2>Nos interventions {e(an)}</h2><ul>
-    <li>Urgence vitre cassée 24h/24 et mise en sécurité</li>
-    <li>Remplacement de vitre, de vitrine et de double vitrage</li>
-    <li>Miroirs sur mesure et crédences en verre</li>
-    <li>Parois de douche et pare-baignoire</li>
-    <li>Verres de verrière et de marquise</li>
-    <li>Fenêtres, portes-fenêtres et volets roulants</li>
-    <li>Réglage de fenêtres et remplacement de crémones</li>
+    {interventions(v["slug"])}
   </ul><p><a href="/#services">Voir le détail de nos services →</a></p></div></div>
 </div></section>
 {bloc_pose(v["slug"], an)}
