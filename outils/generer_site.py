@@ -787,8 +787,8 @@ RESA = dict(
   arrondi=20,      # € par verre de marquise/verrière dont le bout est arrondi (en arc) : découpe courbe (montant de Dwinter, 03/12/2026)
   trou={"chatiere":70,"clim":70},  # € pour percer le verre simple (1 trou) : chatière / clim ou tuyau (montants de Dwinter, 03/12/2026)
   marge_marquise=0.30,  # +30 % sur tout le prix pour les marquises et verrières, invisible pour le client (demande du 03/12/2026)
-  acompte=170,     # acompte jusqu'à 340 € de prix (choix de Dwinter 03/12/2026)
-  acompte_seuil=340,  # au-dessus : acompte = la moitié du prix, arrondie aux 5 € (demande de Dwinter du 03/12/2026, gros chantiers / marquises). Même règle dans netlify/lib/sumup.js
+  acompte=170,     # acompte jusqu'à 500 € de prix (choix de Dwinter 03/12/2026)
+  acompte_seuil=500,  # au-dessus : acompte = la moitié du prix, arrondie aux 5 € (demande de Dwinter du 03/12/2026, gros chantiers / marquises). Même règle dans netlify/lib/sumup.js
   # Déplacement selon la VILLE (demande de Dwinter du 03/12/2026 : Massy est plus près que Saint-Germain-lès-Arpajon,
   # même département). Distance à vol d'oiseau depuis Rosny, dans /villes-idf.json (outils/construire_villes_idf.py).
   # (jusqu'à X km, prix en €) : environ +10 € tous les 6 à 10 km.
