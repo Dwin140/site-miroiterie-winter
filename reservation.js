@@ -31,6 +31,7 @@
     // Verre en hauteur (2 m et plus, marquise, verrière ou échelle) : supplément par verre compté dans le prix, sans le détailler au client.
     var emp=$('emplacement').value, ech=(f.querySelector('select[name="acces"]')||{}).value||'', hs=$('hauteur_sol').value;
     var mq=/Marquise/.test(emp); $('bloc-hauteur').hidden=!mq; $('hauteur_sol').required=mq; if(!mq)$('hauteur_sol').value=''; // question posée seulement pour marquise ou verrière
+    $('bloc-arc').hidden=!mq; if(!mq)$('arcs').value='0';
     var haut=/Marquise/.test(emp)||/hauteur/i.test(ech)||/^(2|3|Plus)/.test(hs), maj=haut?n*(G.haut||40):0;
     var pm=G.prix[cle], z=zone(cp), dim=nomV+' '+l+' × '+h+' cm'+(n>1?', '+n+' verres':'');
     var devis=function(t){montant.textContent='Sur devis';detail.textContent=t;prixChamp.value='Sur devis';detailChamp.value=dim+', ville : '+cp;};
@@ -39,15 +40,17 @@
     if(Math.max(l,h)>G.max) return devis('Verre de plus de 2,50 m : envoyez quand même votre demande, nous vous appelons avec le prix.');
     if(z===false) return devis('Ville hors Île-de-France ou pas trouvée : choisissez-la dans la liste, ou envoyez quand même votre demande, nous vous appelons avec le prix.');
     var s=Math.max(l*h/1e4,G.m2_min), c=Math.max(l,h)>=G.deux?2:1;
+    // Marquise/verrière : supplément par verre arrondi + marge de 30 % ; trou (chatière, clim) : prix de base. Rien de tout ça n'est détaillé au client.
+    var na=mq?Math.min(parseInt($('arcs').value,10)||0,n):0, arc=na*(G.arc||30), tk=$('trou').value, tr=tk?((G.trou||{})[tk]||0):0, marge=mq?(G.marge||0.3):0;
     var t=Math.max(1,Math.ceil((0.5+n*(0.25+0.5*s))*2)/2), verre=n*s*pm, pose=t*G.taux*c;
     var tps=(t+' h').replace('.5',' h 30').replace(' h 30 h',' h 30');
-    var lignes='Verre '+Math.round(verre)+' € · pose ('+tps+(c===2?' à 2':'')+') '+Math.round(pose)+' € · intervention '+G.forfait+' €'+(maj?' · travail en hauteur'+(hs?' ('+hs+')':'')+' '+n+' × '+(G.haut||40)+' € = '+maj+' €':'');
-    if(!z){var sans=Math.ceil((verre+pose+G.forfait+maj)/5)*5;montant.textContent=Math.max(G.min,sans)+' € + déplacement';detail.textContent=dim+' · choisissez votre ville pour le déplacement';prixChamp.value='';detailChamp.value='';return;}
-    var dp=depl(z[2]), total=Math.max(G.min,Math.ceil((verre+pose+G.forfait+dp+maj)/5)*5);
+    var lignes='Verre '+Math.round(verre)+' € · pose ('+tps+(c===2?' à 2':'')+') '+Math.round(pose)+' € · intervention '+G.forfait+' €'+(maj?' · travail en hauteur'+(hs?' ('+hs+')':'')+' '+n+' × '+(G.haut||40)+' € = '+maj+' €':'')+(arc?' · '+na+' verre(s) arrondi(s) × '+(G.arc||30)+' € = '+arc+' €':'')+(tr?' · trou '+(tk==='chatiere'?'chatière':'clim/tuyau')+' '+tr+' €':'');
+    if(!z){var sans=Math.ceil((verre+pose+G.forfait+maj+arc+tr)*(1+marge)/5)*5;montant.textContent=Math.max(G.min,sans)+' € + déplacement';detail.textContent=dim+' · choisissez votre ville pour le déplacement';prixChamp.value='';detailChamp.value='';return;}
+    var dp=depl(z[2]), total=Math.max(G.min,Math.ceil((verre+pose+G.forfait+dp+maj+arc+tr)*(1+marge)/5)*5);
     montant.textContent=total+' €';
     detail.textContent=dim+(c===2?' · 2 compagnons':'');
     prixChamp.value=total+' € (acompte '+Math.min(total,G.acompte)+' €)';
-    detailChamp.value=dim+' · '+(s*n).toFixed(2)+' m² · '+lignes+' · déplacement ('+z[0]+' '+z[1]+', '+Math.round(z[2])+' km de Rosny) '+dp+' €'+(c===2?' · 2 compagnons':'')+' · total arrondi aux 5 € supérieurs : '+total+' €';
+    detailChamp.value=dim+' · '+(s*n).toFixed(2)+' m² · '+lignes+' · déplacement ('+z[0]+' '+z[1]+', '+Math.round(z[2])+' km de Rosny) '+dp+' €'+(c===2?' · 2 compagnons':'')+(marge?' · marge marquise/verrière +'+Math.round(marge*100)+' % sur le tout':'')+' · total arrondi aux 5 € supérieurs : '+total+' €';
   }
   f.addEventListener('input',calcul); f.addEventListener('change',calcul); calcul();
   // La ville choisie remplit aussi la ville de l'adresse (étape 6) si elle est vide
