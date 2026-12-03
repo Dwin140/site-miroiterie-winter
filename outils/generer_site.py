@@ -920,6 +920,7 @@ def page_reservation():
     <div class="jours" id="jours" role="radiogroup" aria-label="Jour du rendez-vous"></div>
     <input type="hidden" name="jour" id="jour">
     <div class="creneaux">{creneaux}</div>
+    <p id="duree-chantier" class="aide" hidden></p>
     <p id="jour-complet" class="aide" hidden>Ce jour est complet. Choisissez un autre jour, par exemple le lendemain. C'est une urgence ? Choisissez « Dès que possible » : nous vous appelons.</p>
     <p class="aide">Votre créneau est réservé dès le paiement de l'acompte. Si nous sommes encore sur une autre intervention à ce moment-là, nous vous appelons pour vous prévenir de notre heure d'arrivée.</p>
   </fieldset>

@@ -406,3 +406,4 @@ footer .lien-avis{color:#ffb07f}
 #aide-trou{grid-column:1/-1;margin:0}#aide-trou[hidden]{display:none!important}
 
 #jour-complet{margin:8px 0 0;color:#e8601c;font-weight:600}#jour-complet[hidden]{display:none!important}
+#duree-chantier{margin:8px 0 0;color:#16325f;font-weight:600}#duree-chantier[hidden]{display:none!important}

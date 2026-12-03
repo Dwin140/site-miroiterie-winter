@@ -92,6 +92,8 @@
       if(pris&&r.checked){r.checked=false;perdu=true;} if(!pris&&!libre)libre=r;
     });
     if(perdu&&libre) libre.checked=true;
+    // Chantier long : on explique au client pourquoi certains créneaux sont indisponibles (demande de Dwinter du 03/12/2026).
+    var dc=$('duree-chantier'), du0=DUREE(); if(dc){dc.hidden=!du0; dc.textContent=du0===2?'Votre intervention prend la journée : elle commence à 8h. Choisissez un jour libre.':du0===1?'Votre intervention prend au minimum une matinée (4 h) : choisissez un créneau avec 4 h libres, en début de matinée (8h) ou d\'après-midi (14h). Les créneaux trop courts sont indisponibles.':'';}
     // Jour complet (gros chantier, ou tout est pris) : les autres clients peuvent quand même réserver un autre jour, ou en urgence.
     var jc=$('jour-complet'); if(jc) jc.hidden=!Array.prototype.every.call(radios,function(r){return /^Dès que possible/.test(r.value)||r.disabled;});
   }
