@@ -789,7 +789,7 @@ def resa_prix(l, h, cle, cp, n=1):
     tot = max(RESA["minimum"], math.ceil((verre+pose+RESA["forfait"]+z[2])/5)*5)
     return tot, dict(verre=round(verre), temps=t, comp=c, pose=round(pose), dep=z[2], zone=z[0])
 # Lien de paiement SumUp : le coller ici quand le compte est prêt (le bouton « Payer en ligne » apparaît alors)
-SUMUP_LIEN = ""
+SUMUP_LIEN = "https://pay.sumup.com/p/s/XDQAHTFFK4"
 
 def bloc_resa():
     m = RESA["minimum"]
