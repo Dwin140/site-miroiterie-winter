@@ -747,20 +747,29 @@ def page_realisations():
 # Grille par tranches selon le PLUS GRAND CÔTÉ du verre, prix fourni et posé (calcul repris dans /reservation.js).
 # À partir de 2 m : 2 compagnons obligatoires (déjà compris dans le prix de la tranche).
 RESA = dict(
-  tranches=[(60, "Jusqu'à 60 cm", 170, 1), (100, "60 cm à 1 m", 220, 1), (150, "1 m à 1,50 m", 295, 1),
-            (200, "1,50 m à 2 m", 360, 1), (250, "2 m à 2,50 m", 490, 2)],
-  verres=[("clair","Verre clair","Transparent, le plus courant",0),
-          ("imprime","Imprimé / cathédrale","À motifs : laisse passer la lumière sans voir à travers",20),
-          ("depoli","Dépoli / opale","Blanc laiteux ou sablé (salle de bain, porte)",30),
-          ("arme","Verre armé","Avec un grillage dans le verre (cave, marquise, porte de service)",60),
-          ("inconnu","Je ne sais pas","On le verra sur votre photo",20)],
-  verre_sup=0.6,   # chaque verre en plus de même taille : 60 % du prix
+  # (plus grand côté max en cm, libellé, nombre de compagnons)
+  tranches=[(60,"Jusqu'à\u00a060\u00a0cm",1),(100,"60\u00a0cm à\u00a01\u00a0m",1),(150,"1\u00a0m à\u00a01,50\u00a0m",1),(200,"1,50\u00a0m à\u00a02\u00a0m",1),(250,"2\u00a0m à\u00a02,50\u00a0m",2)],
+  # (clé, nom, description, prix par tranche fourni et posé hors déplacement, titre de colonne ou None)
+  verres=[("clair","Verre clair","Transparent, le plus courant",[170,220,295,360,490],"Clair"),
+          ("imprime","Imprimé, cathédrale, G200","À motifs : laisse passer la lumière sans voir à travers",[185,240,315,385,520],"Imprimé"),
+          ("depoli","Dépoli / opale","Blanc laiteux ou sablé (salle de bain, porte)",[200,250,325,390,520],"Dépoli"),
+          ("arme","Verre armé","Avec un grillage dans le verre (cave, marquise, porte de service)",[230,280,355,420,550],"Armé"),
+          ("inconnu","Je ne sais pas","On le verra sur votre photo",[185,240,315,385,520],None),
+          ("double","Double vitrage","Sur devis : nous vous répondons avec un prix d'après vos photos",None,None),
+          ("miroir","Miroir","Sur devis : nous vous répondons avec un prix d'après vos photos",None,None)],
+  acompte=0.5,     # prépaiement demandé après la réservation (lien SumUp)
+  verre_sup=0.6,   # chaque verre en plus de même taille : 60 % du prix du verre
+  # Déplacement selon le code postal (aller-retour depuis Rosny, carburant ~1,70 €/L, temps de route compris)
+  deplacement=[("Rosny-sous-Bois",["93110"],20),
+               ("Moins de 10 km",["93130","93250","93100","94120","93140","93170","93230","93220","93340","93360","93330","94170","94130","94300","94160","93260","93310","93190","93390","93160","93320","93000","93500","94340","94100","94210","94360","75020","75019","75012","75011"],30),
+               ("Paris, Seine-Saint-Denis, Val-de-Marne",["75","93","94"],40),
+               ("Hauts-de-Seine, Seine-et-Marne, Essonne, Val-d'Oise, Yvelines",["92","77","91","95","78"],55)],
   creneaux=["Dès que possible (urgence)","8h – 10h","10h – 12h","14h – 16h","16h – 18h","18h – 20h"])
 # Lien de paiement SumUp : le coller ici quand le compte est prêt (le bouton « Payer en ligne » apparaît alors)
 SUMUP_LIEN = ""
 
 def bloc_resa():
-    m = RESA["tranches"][0][2]
+    m = RESA["verres"][0][3][0]
     return f'''<section class="resa-promo"><div class="wrap">
   <a class="resa-carte" href="/reservation-vitre/">
     <span class="resa-prix"><small>dès</small>{m}<small>€</small></span>
@@ -773,12 +782,12 @@ def bloc_resa():
 def page_reservation():
     chemin = "/reservation-vitre/"
     ariane = [("Accueil","/"),("Réserver en ligne",chemin)]
-    mini = RESA["tranches"][0][2]
+    mini = RESA["verres"][0][3][0]
     svc = {"@context":"https://schema.org","@type":"Service","name":"Remplacement de verre simple sur rendez-vous","serviceType":"Remplacement de vitre","provider":{"@id":DOMAINE+"/#entreprise"},"areaServed":"Île-de-France","url":DOMAINE+chemin,
            "offers":{"@type":"Offer","priceCurrency":"EUR","price":str(mini),"description":f"Remplacement d'un verre simple, fourni et posé, à partir de {mini} €"}}
-    faq = [("Quels verres puis-je réserver en ligne ?","Les verres simples que nous coupons sur place : clair, imprimé ou cathédrale, dépoli et armé. Pour un double vitrage ou un miroir, appelez-nous : il faut d'abord prendre les mesures exactes."),
+    faq = [("Quels verres ont un prix immédiat ?","Les verres simples que nous coupons sur place : clair, imprimé, cathédrale, G200, dépoli et armé. Pour un double vitrage ou un miroir, c'est sur devis : envoyez vos photos et vos mesures, nous vous répondons avec un prix, puis nous venons prendre les mesures exactes si besoin."),
            ("Pourquoi des photos sont obligatoires ?","La photo du verre nous montre le cadre et le type de verre. La photo de l'accès nous montre l'étage, l'escalier ou la hauteur. Nous vérifions que tout est possible avant de venir, et nous préparons le bon verre."),
-           ("Le prix affiché est-il le prix final ?","C'est le prix pour les mesures que vous donnez, verre fourni et posé. Si les photos ou les mesures réelles montrent autre chose, nous vous appelons avant de venir et vous validez le nouveau prix."),
+           ("Le prix affiché est-il le prix final ?","C'est le prix pour les mesures que vous donnez, verre fourni et posé, déplacement compris. Si les photos ou les mesures réelles montrent autre chose, nous vous appelons avant de venir et vous validez le nouveau prix."),
            ("Pourquoi deux personnes pour un grand verre ?","À partir de 2 mètres, un verre est lourd et fragile à porter. Pour votre sécurité et celle du verre, nous venons toujours à deux. C'est déjà compris dans le prix affiché."),
            ("Comment le créneau est-il confirmé ?","Nous vous appelons ou vous envoyons un SMS pour confirmer l'heure. Pour une urgence, appelez directement le "+TEL+".")]
     ld = [ENTREPRISE, svc, fil_ld(ariane), faq_ld(faq)]
@@ -786,15 +795,19 @@ def page_reservation():
              f"Vitre simple cassée : choisissez votre verre, envoyez une photo, voyez le prix tout de suite et réservez votre créneau. Dès {mini} € fourni et posé.", chemin, ld)
     h += '<div class="wrap">' + fil(ariane) + '</div>'
     h += hero("Réservation en ligne · Verre simple", f"Votre vitre remplacée, dès {mini} €.",
-              "Verre clair, imprimé, cathédrale, dépoli ou armé : nous le coupons sur place aux bonnes mesures. Choisissez votre verre, envoyez une photo, voyez le prix et réservez votre créneau.")
-    verres = "".join(f'''<label class="choix-verre"><input type="radio" name="type_verre" value="{e(n)}" data-sup="{sup}" required{" checked" if k=="clair" else ""}><span><b>{e(n)}</b><small>{e(d)}</small></span></label>''' for k,n,d,sup in RESA["verres"])
+              "Verre clair, imprimé, cathédrale, G200, dépoli ou armé : nous le coupons sur place aux bonnes mesures. Choisissez votre verre, envoyez une photo, voyez le prix et réservez votre créneau.")
+    verres = "".join(f'''<label class="choix-verre"><input type="radio" name="type_verre" value="{e(n)}" data-cle="{k}" required{" checked" if k=="clair" else ""}><span><b>{e(n)}</b><small>{e(d)}</small></span></label>''' for k,n,d,_p,_c in RESA["verres"])
     creneaux = "".join(f'<label class="choix-creneau"><input type="radio" name="creneau" value="{e(c)}" required{" checked" if i==0 else ""}><span>{e(c)}</span></label>' for i,c in enumerate(RESA["creneaux"]))
-    lignes = "".join(f'<tr><th scope="row">{e(t)}</th><td>{p} €</td><td>{"2 compagnons" if c==2 else "1 compagnon"}</td></tr>' for _m,t,p,c in RESA["tranches"])
-    sup_txt = " · ".join(f'{e(n)} +{s} €' for k,n,_d,s in RESA["verres"] if s and k != "inconnu")
-    grille = f'''<div class="grille-prix"><h2>Nos prix, verre clair fourni et posé</h2>
-  <table><thead><tr><th scope="col">Plus grand côté du verre</th><th scope="col">Prix</th><th scope="col">Équipe</th></tr></thead><tbody>{lignes}</tbody></table>
-  <p class="aide">{sup_txt}. Chaque verre en plus, de même taille : {round(RESA["verre_sup"]*100)} % du prix. Au-delà de 2,50 m : <a href="{TEL_LIEN}">appelez-nous</a>.</p></div>'''
-    data = json.dumps({"tranches":[[m,p,c] for m,_t,p,c in RESA["tranches"]],"sup":RESA["verre_sup"]})
+    cols = [v for v in RESA["verres"] if v[4]]
+    tete_t = "".join(f'<th scope="col">{e(v[4])}</th>' for v in cols)
+    lignes = "".join(f'<tr><th scope="row">{e(t)}{"<small>2 compagnons</small>" if c==2 else ""}</th>' + "".join(f'<td>{v[3][i]} €</td>' for v in cols) + '</tr>' for i,(_m,t,c) in enumerate(RESA["tranches"]))
+    dep = "".join(f'<li><span>{e(n)}</span><b>{p} €</b></li>' for n,_l,p in RESA["deplacement"])
+    grille = f'''<div class="grille-prix"><h2>Nos prix, verre fourni et posé</h2>
+  <p class="aide">Selon le plus grand côté du verre. « Imprimé » = imprimé, cathédrale ou G200.</p>
+  <div class="table-defile"><table><thead><tr><th scope="col">Taille</th>{tete_t}</tr></thead><tbody>{lignes}</tbody></table></div>
+  <p class="aide">Chaque verre en plus, de même taille : {round(RESA["verre_sup"]*100)} % du prix. À partir de 2 m, nous venons toujours à deux. Au-delà de 2,50 m : <a href="{TEL_LIEN}">appelez-nous</a>.</p>
+  <h3>Déplacement</h3><ul class="deplacement">{dep}</ul></div>'''
+    data = json.dumps({"tranches":[[m,c] for m,_t,c in RESA["tranches"]],"prix":{k:p for k,_n,_d,p,_c in RESA["verres"]},"sup":RESA["verre_sup"],"acompte":RESA["acompte"],"dep":[[n,l,p] for n,l,p in RESA["deplacement"]]}, ensure_ascii=False)
     h += f'''<section><div class="wrap resa">
 {grille}
 <form id="resa" class="resa-form" name="reservation-vitre" method="POST" action="/reservation-vitre/merci/" data-netlify="true" netlify-honeypot="adresse_web" enctype="multipart/form-data" data-grille='{e(data)}'>
@@ -804,21 +817,22 @@ def page_reservation():
   <input type="hidden" name="detail_calcul" id="detail_calcul">
 
   <fieldset class="etape"><legend><span>1</span> Votre verre</legend>
-    <p class="aide">Simple vitrage uniquement. Pour un double vitrage ou un miroir, <a href="{TEL_LIEN}">appelez-nous</a>.</p>
+    <p class="aide">Prix immédiat pour les verres simples. Double vitrage et miroir : sur devis, envoyez quand même vos photos et vos mesures, nous vous répondons avec un prix.</p>
     <div class="grille-verres">{verres}</div>
   </fieldset>
 
   <fieldset class="etape"><legend><span>2</span> Les mesures, à peu près</legend>
-    <p class="aide">Mesurez le verre en centimètres. Une mesure approximative suffit : nous vérifions sur la photo.</p>
+    <p class="aide">Mesurez le verre en centimètres. Une mesure à peu près suffit : nous apportons toujours un verre un peu plus grand et nous le coupons sur place à la bonne taille.</p>
     <div class="mesures">
       <label>Largeur (cm)<input type="number" name="largeur_cm" id="largeur" inputmode="numeric" min="5" max="400" step="1" placeholder="ex. 60" required></label>
       <label>Hauteur (cm)<input type="number" name="hauteur_cm" id="hauteur" inputmode="numeric" min="5" max="400" step="1" placeholder="ex. 100" required></label>
+      <label>Code postal de l'intervention<input name="code_postal" id="cp" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{{5}}" maxlength="5" placeholder="ex. 93110" required></label>
       <label>Nombre de verres<select name="nombre_verres" id="nombre">{"".join(f'<option value="{i}">{i}</option>' for i in range(1,7))}</select></label>
     </div>
   </fieldset>
 
   <div class="prix-live" id="prix-live" aria-live="polite">
-    <p class="prix-etiquette">Votre prix, fourni et posé</p>
+    <p class="prix-etiquette">Votre prix, fourni et posé, déplacement compris</p>
     <p class="prix-montant" id="prix-montant">dès {mini} €</p>
     <p class="prix-detail" id="prix-detail">Indiquez vos mesures pour voir le prix.</p>
   </div>
@@ -844,7 +858,6 @@ def page_reservation():
       <label>Prénom et nom<input name="nom" autocomplete="name" required></label>
       <label>Téléphone<input type="tel" name="telephone" autocomplete="tel" inputmode="tel" required></label>
       <label class="large">Adresse de l'intervention<input name="adresse" autocomplete="street-address" required></label>
-      <label>Code postal<input name="code_postal" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{{5}}" required></label>
       <label>Ville<input name="ville" autocomplete="address-level2" required></label>
       <label class="large">Étage, code d'entrée, précisions (facultatif)<textarea name="message" rows="3"></textarea></label>
     </div>
@@ -859,7 +872,8 @@ def page_reservation():
   <h2>Merci, votre demande est bien reçue.</h2>
   <p>Nous regardons vos photos et nous vous appelons pour confirmer le rendez-vous.</p>
   <p class="merci-prix" id="merci-prix"></p>
-  {f'<a class="btn" href="{SUMUP_LIEN}" rel="noopener" target="_blank">Payer en ligne</a>' if SUMUP_LIEN else ""}
+  <div class="prepaiement" id="prepaiement"><h3>Prépaiement</h3><p id="merci-acompte">Acompte de {round(RESA["acompte"]*100)} % à régler pour bloquer votre créneau, le reste à la fin de l'intervention.</p>
+  {f'<a class="btn" href="{SUMUP_LIEN}" rel="noopener" target="_blank">Payer l\'acompte en ligne</a><small>Paiement sécurisé par carte bancaire avec SumUp.</small>' if SUMUP_LIEN else '<small>Nous vous envoyons le lien de paiement par SMS quand nous confirmons le rendez-vous.</small>'}</div>
   <a class="btn btn-bleu" href="{TEL_LIEN}">{ICON_TEL} {TEL}</a>
 </div>
 </div></section>

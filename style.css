@@ -300,8 +300,8 @@ footer .lien-avis{color:#ffb07f}
 .grille-prix table{width:100%;border-collapse:collapse;font-size:.98rem}
 .grille-prix th,.grille-prix td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
 .grille-prix thead th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
-.grille-prix td:nth-child(2){font-family:var(--display);font-weight:800;color:var(--orange);font-size:1.1rem;white-space:nowrap}
-.grille-prix td:nth-child(3){color:var(--muted);font-size:.88rem;white-space:nowrap}
+
+
 .resa-form{display:grid;gap:18px}
 .resa-form .cache{position:absolute;left:-9999px}
 .etape{margin:0;border:1px solid var(--verre-bord);background:var(--verre);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:16px;padding:18px;display:grid;gap:12px;box-shadow:var(--verre-ombre);min-width:0}
@@ -320,8 +320,8 @@ footer .lien-avis{color:#ffb07f}
 .choix-verre input:checked+span,.choix-creneau input:checked+span{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,96,28,.18)}
 .choix-verre input:focus-visible+span,.choix-creneau input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
 .mesures{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mesures label:last-child{grid-column:1/-1}
-@media (min-width:640px){.mesures{grid-template-columns:1fr 1fr 1fr}.mesures label:last-child{grid-column:auto}}
+
+@media (min-width:640px){.mesures{grid-template-columns:repeat(4,1fr)}}
 .resa-form label{display:grid;gap:6px;font-weight:600;font-size:.93rem}
 .resa-form input:not([type=radio]):not([type=file]),.resa-form select,.resa-form textarea{font:inherit;font-size:16px;font-weight:400;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:100%}
 .resa-form input:focus,.resa-form select:focus,.resa-form textarea:focus{outline:2px solid var(--orange);outline-offset:1px}
@@ -357,3 +357,16 @@ footer .lien-avis{color:#ffb07f}
 .merci-prix{font-weight:700}
 .btn-bleu{background:var(--navy)}
 .resa-merci[hidden],.resa-form[hidden]{display:none}
+.grille-prix h3{font-family:var(--display);font-size:1.1rem}
+.table-defile{overflow-x:auto;margin:0 -6px}
+.grille-prix th small{display:block;white-space:nowrap;font-weight:600;color:var(--orange);font-size:.75rem}
+.grille-prix td{font-family:var(--display);font-weight:800;color:var(--orange);white-space:nowrap}
+.grille-prix thead th{font-size:.72rem;vertical-align:bottom}
+@media (max-width:480px){.grille-prix th,.grille-prix td{padding:8px 3px;font-size:.84rem}.grille-prix tbody th{font-size:.8rem}}
+.deplacement{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.deplacement li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.deplacement b{font-family:var(--display);color:var(--orange);white-space:nowrap}
+.prepaiement{display:grid;gap:8px;justify-items:start;padding:16px;border-radius:14px;border:2px solid var(--orange);width:100%}
+.prepaiement h3{font-family:var(--display);font-size:1.1rem}
+.prepaiement small{color:var(--muted)}
+.prepaiement[hidden]{display:none}

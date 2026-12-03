@@ -7,19 +7,28 @@
   var montant=$('prix-montant'), detail=$('prix-detail'), prixChamp=$('prix_estime'), detailChamp=$('detail_calcul');
   var arrondi5=function(x){return Math.round(x/5)*5;};
 
+  function zone(cp){
+    if(!/^\d{5}$/.test(cp)) return null;
+    for(var i=0;i<G.dep.length;i++){var z=G.dep[i];for(var j=0;j<z[1].length;j++){if(cp.indexOf(z[1][j])===0) return z;}}
+    return false; // hors Île-de-France
+  }
   function calcul(){
-    var l=parseFloat($('largeur').value)||0, h=parseFloat($('hauteur').value)||0, n=parseInt($('nombre').value,10)||1;
-    var v=f.querySelector('input[name="type_verre"]:checked'); var sup=v?parseFloat(v.getAttribute('data-sup')):0;
-    if(!l||!h){montant.textContent='dès '+G.tranches[0][1]+' €';detail.textContent='Indiquez vos mesures pour voir le prix.';prixChamp.value='';detailChamp.value='';return;}
-    var cote=Math.max(l,h), t=null;
-    for(var i=0;i<G.tranches.length;i++){if(cote<=G.tranches[i][0]){t=G.tranches[i];break;}}
-    if(!t){montant.textContent='Sur devis';detail.textContent='Verre de plus de '+(G.tranches[G.tranches.length-1][0]/100).toString().replace('.',',')+' m : envoyez quand même votre demande, nous vous appelons avec le prix.';prixChamp.value='Sur devis (plus grand côté '+cote+' cm)';detailChamp.value=l+' x '+h+' cm, '+n+' verre(s), '+(v?v.value:'');return;}
-    var unite=t[1]+sup, total=unite+(n-1)*arrondi5(unite*G.sup);
+    var l=parseFloat($('largeur').value)||0, h=parseFloat($('hauteur').value)||0, n=parseInt($('nombre').value,10)||1, cp=($('cp').value||'').trim();
+    var v=f.querySelector('input[name="type_verre"]:checked'), cle=v?v.getAttribute('data-cle'):'clair', nomV=v?v.value:'Verre';
+    var tab=G.prix[cle], z=zone(cp);
+    if(!l||!h){montant.textContent='dès '+G.prix.clair[0]+' €';detail.textContent='Indiquez vos mesures pour voir le prix.';prixChamp.value='';detailChamp.value='';return;}
+    if(!tab){montant.textContent='Sur devis';detail.textContent=nomV+' '+l+' × '+h+' cm : nous regardons vos photos et nous vous répondons avec un devis.';prixChamp.value='Sur devis';detailChamp.value=nomV+' '+l+' x '+h+' cm, '+n+' élément(s), CP '+cp;return;}
+    var cote=Math.max(l,h), i=-1;
+    for(var k=0;k<G.tranches.length;k++){if(cote<=G.tranches[k][0]){i=k;break;}}
+    if(i<0||z===false){montant.textContent='Sur devis';detail.textContent=(i<0?'Verre de plus de 2,50 m':'Hors Île-de-France')+' : envoyez quand même votre demande, nous vous appelons avec le prix.';prixChamp.value='Sur devis';detailChamp.value=nomV+' '+l+' x '+h+' cm, '+n+' verre(s), CP '+cp;return;}
+    var unite=tab[i], verres=unite+(n-1)*arrondi5(unite*G.sup);
+    var txt=nomV+' '+l+' × '+h+' cm'+(n>1?', '+n+' verres':'')+(G.tranches[i][1]===2?' · 2 compagnons':'');
+    if(!z){montant.textContent=verres+' € + déplacement';detail.textContent=txt+' · indiquez le code postal pour le déplacement';prixChamp.value='';detailChamp.value='';return;}
+    var total=verres+z[2];
     montant.textContent=total+' €';
-    var txt=(v?v.value:'Verre')+' '+l+' × '+h+' cm'+(n>1?', '+n+' verres':'')+(t[2]===2?' · 2 compagnons (verre de plus de 2 m)':'')+' · fourni et posé';
-    detail.textContent=txt;
-    prixChamp.value=total+' €';
-    detailChamp.value=txt+' · tranche jusqu\'à '+t[0]+' cm : '+t[1]+' € + verre '+sup+' €'+(n>1?' + '+(n-1)+' x '+arrondi5(unite*G.sup)+' €':'');
+    detail.textContent=txt+' : '+verres+' € · déplacement ('+z[0]+') : '+z[2]+' €';
+    prixChamp.value=total+' € (acompte '+arrondi5(total*G.acompte)+' €)';
+    detailChamp.value=txt+' · verre(s) fourni(s) et posé(s) '+verres+' € + déplacement '+z[0]+' '+z[2]+' €';
   }
   f.addEventListener('input',calcul); f.addEventListener('change',calcul); calcul();
 
@@ -75,7 +84,10 @@
     }).then(function(r){
       if(!r.ok) throw new Error(r.status);
       f.hidden=true; var m=$('merci'); m.hidden=false;
-      $('merci-prix').textContent=prixChamp.value?('Prix annoncé : '+prixChamp.value+' · '+jourChamp.value+', '+(f.querySelector('input[name="creneau"]:checked')||{}).value):'';
+      var pr=parseInt(prixChamp.value,10);
+      $('merci-prix').textContent=(pr?'Prix annoncé : '+pr+' € · ':'')+jourChamp.value+', '+(f.querySelector('input[name="creneau"]:checked')||{}).value;
+      if(!pr){ $('prepaiement').hidden=true; $('merci-prix').textContent='Devis : nous regardons vos photos et nous vous répondons rapidement. Créneau souhaité : '+jourChamp.value+', '+(f.querySelector('input[name="creneau"]:checked')||{}).value; }
+      if(pr) $('merci-acompte').textContent='Acompte à régler : '+arrondi5(pr*G.acompte)+' € pour bloquer votre créneau. Le reste ('+(pr-arrondi5(pr*G.acompte))+'\u00a0€) à la fin de l\'intervention.';
       m.focus(); m.scrollIntoView({behavior:'smooth',block:'start'});
     }).catch(function(){
       btn.disabled=false; btn.textContent='Réserver mon rendez-vous';
