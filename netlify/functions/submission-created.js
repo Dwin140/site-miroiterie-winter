@@ -3,6 +3,7 @@
 // Envoi par Brevo (gratuit jusqu'à 300 e-mails/jour) : il faut dans Netlify la variable BREVO_API_KEY
 // et l'adresse miroiterie.winter@gmail.com validée comme expéditeur dans Brevo.
 // Le reçu de paiement, lui, est envoyé par SumUp (reçus automatiques activés dans SumUp).
+const { lire, ecrire, URGENCE } = require("../lib/creneaux");
 const EXPEDITEUR = { name: "Miroiterie Winter", email: "miroiterie.winter@gmail.com" };
 const TEL = "07 83 38 68 24", TEL_LIEN = "tel:+33783386824";
 const SUMUP = "https://pay.sumup.com/p/s/XDQAHTFFK4";
@@ -15,6 +16,17 @@ exports.handler = async (event) => {
   try { p = JSON.parse(event.body).payload; } catch (e) { return { statusCode: 200, body: "ignoré" }; }
   if (!p || p.form_name !== "reservation-vitre") return { statusCode: 200, body: "autre formulaire" };
   const d = p.data || {};
+  // Bloquer le créneau choisi (sauf urgence « Dès que possible ») : il disparaît de la liste pour les autres clients.
+  try {
+    if (d.jour && d.creneau && !URGENCE.test(d.creneau)) {
+      const l = await lire(event);
+      if (!l.some((r) => r.jour === d.jour && r.creneau === d.creneau)) {
+        l.push({ id: String(Date.now()) + Math.random().toString(36).slice(2, 6), jour: d.jour, creneau: d.creneau, nom: d.nom, telephone: d.telephone,
+          ville: d.ville || d.ville_intervention, prix: d.prix_estime || "sur devis", ajoute: Date.now() });
+        await ecrire(event, l);
+      }
+    }
+  } catch (e) { console.log("Créneau non enregistré :", e.message); }
   const to = (d.email || p.email || "").trim();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return { statusCode: 200, body: "pas d'e-mail client" };
   if (!process.env.BREVO_API_KEY) { console.log("BREVO_API_KEY manquante : e-mail client non envoyé"); return { statusCode: 200, body: "non configuré" }; }

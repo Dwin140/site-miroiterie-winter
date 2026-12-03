@@ -56,9 +56,26 @@
     var val=J[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();
     var b=document.createElement('button'); b.type='button'; b.className='jour'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',k===0?'true':'false');
     b.dataset.val=val; b.innerHTML='<small>'+nom+'</small><b>'+d.getDate()+'</b><small>'+M[d.getMonth()]+'</small>';
-    b.addEventListener('click',function(){jours.querySelectorAll('.jour').forEach(function(x){x.setAttribute('aria-checked','false');});this.setAttribute('aria-checked','true');jourChamp.value=this.dataset.val;});
+    b.addEventListener('click',function(){jours.querySelectorAll('.jour').forEach(function(x){x.setAttribute('aria-checked','false');});this.setAttribute('aria-checked','true');jourChamp.value=this.dataset.val;majCreneaux();});
     jours.appendChild(b); if(k===0) jourChamp.value=val;
   }
+
+  // Créneaux déjà réservés par d'autres clients : ils sont grisés (« Déjà réservé ») pour le jour choisi.
+  var PRIS=[];
+  function majCreneaux(){
+    var radios=f.querySelectorAll('input[name="creneau"]'), libre=null, perdu=false;
+    radios.forEach(function(r){
+      var fin=parseInt((r.value.match(/–\s*(\d+)h/)||[])[1],10), auj=jours.firstChild&&jourChamp.value===jours.firstChild.dataset.val;
+      var passe=auj&&fin&&new Date().getHours()>=fin-1; // aujourd'hui : on ne propose plus un créneau qui se termine dans moins d'une heure
+      var pris=passe||(!/^Dès que possible/.test(r.value)&&PRIS.some(function(x){return x[0]===jourChamp.value&&x[1]===r.value;}));
+      r.disabled=pris; r.parentElement.classList.toggle('pris',pris);
+      var sp=r.parentElement.querySelector('span'); if(sp){if(!sp.dataset.t)sp.dataset.t=sp.textContent; sp.textContent=pris?sp.dataset.t+(passe?' · passé':' · déjà réservé'):sp.dataset.t;}
+      if(pris&&r.checked){r.checked=false;perdu=true;} if(!pris&&!libre)libre=r;
+    });
+    if(perdu&&libre) libre.checked=true;
+  }
+  majCreneaux();
+  fetch('/.netlify/functions/creneaux',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).then(function(l){PRIS=l||[];majCreneaux();}).catch(function(){});
 
   // Photos : aperçu + réduction (les photos d'iPhone sont lourdes)
   var reduites={};
