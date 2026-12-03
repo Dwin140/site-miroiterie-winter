@@ -411,8 +411,9 @@ def bloc_avis():
 
 def hero(eyebrow, h1, lead, facts=True, sms=False, portrait=False):
     f = f'''<div class="facts"><span><b>{NOTE} ★</b> {NB_AVIS} avis Google</span><span><b>24h/24</b> 7 jours sur 7</span><span><b>Devis</b> immédiat</span></div>''' if facts else ""
-    por = '''<figure class="portrait"><picture><source srcset="/images/portrait-dwinter.webp" type="image/webp"><img src="/images/portrait-dwinter.jpg" alt="Dwinter, vitrier de la Miroiterie Winter, dessiné en style manga, une plaque de verre à la main" width="760" height="760" fetchpriority="high" decoding="async"></picture><figcaption>Dwinter, votre vitrier</figcaption></figure>''' if portrait else ""
-    return f'''<div class="hero{' avec-portrait' if portrait else ''}"><div class="wrap">
+    por = ""
+    fond = '<div class="hero-portrait" aria-hidden="true"></div>' if portrait else ""
+    return f'''<div class="hero{' avec-portrait' if portrait else ''}">{fond}<div class="wrap">
   <p class="eyebrow">{e(eyebrow)}</p>
   <h1>{e(h1)}</h1>
   <p class="lead">{e(lead)}</p>
@@ -474,7 +475,7 @@ def page_accueil():
     ld = [ENTREPRISE, faq_ld(FAQ_ACCUEIL), {"@context":"https://schema.org","@type":"WebSite","name":"Miroiterie Winter","alternateName":["Miroiterie Winter Rosny-sous-Bois","miroiterie-winter.fr"],"url":DOMAINE+"/","publisher":{"@id":DOMAINE+"/#entreprise"}}]
     h = tete("Miroiterie Winter | Vitrier à Rosny-sous-Bois 24h/24", "Miroiterie Winter, vitrier à Rosny-sous-Bois (93) 24h/24 : vitre cassée, double vitrage, miroirs, parois de douche, fenêtres. Devis immédiat au 07 83 38 68 24.", "/", ld)
     h += hero("Vitrier · Miroitier · Serrurier à Rosny-sous-Bois", "Vitre cassée ? On intervient 24h/24.",
-              "Vitrier à Rosny-sous-Bois : urgence casse, miroirs sur mesure, crédences, parois de douche, fenêtres et volets. Devis immédiat et remplacement le jour même dès que possible, partout en Île-de-France.")
+              "Vitrier à Rosny-sous-Bois : urgence casse, miroirs sur mesure, crédences, parois de douche, fenêtres et volets. Devis immédiat et remplacement le jour même dès que possible, partout en Île-de-France.", portrait=True)
     h += bloc_casse()
     h += bloc_resa()
     h += f'''<section id="services"><div class="wrap">
