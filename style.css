@@ -259,3 +259,24 @@ footer .lien-avis{color:#ffb07f}
   .hero::after{animation:respire 4s ease-in-out infinite}
   .hero .wrap>*{animation:eveil 1.1s ease-out both}
 }
+
+/* Petit jeu « Montrez-nous la casse » (accueil) */
+.casse{padding-block:40px 8px}
+.casse h2{font-size:clamp(1.5rem,4.5vw,2.1rem)}
+.casse-etapes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-weight:600;font-size:.95rem}
+.casse-etapes li{display:flex;align-items:center;gap:8px}
+.casse-etapes span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--display);font-weight:800;font-size:.85rem;box-shadow:0 0 12px rgba(90,130,255,.45)}
+.casse-grille{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:760px){.casse-grille{grid-template-columns:repeat(4,1fr)}}
+.casse-case{display:grid;justify-items:center;gap:8px;padding:20px 10px;text-align:center;text-decoration:none;color:var(--fg);font-family:var(--display);font-size:1.05rem;border-radius:18px;background:var(--verre);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--verre-bord);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),var(--verre-ombre);position:relative;overflow:hidden}
+.casse-case:first-child{background:linear-gradient(140deg,#f07a3a,#d8540f);color:#fff;border-color:rgba(255,255,255,.35)}
+.casse-ico{font-size:2.1rem;line-height:1;width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(220,228,245,.6));box-shadow:0 6px 16px rgba(22,50,95,.15)}
+.casse-case:first-child .casse-ico{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(255,255,255,.15))}
+@media (prefers-reduced-motion:no-preference){
+  .casse-case{transition:transform .18s ease,box-shadow .18s ease}
+  .casse-case:hover,.casse-case:active{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 30px rgba(22,50,95,.18),0 0 0 2px rgba(232,96,28,.5)}
+  .casse-case::after{content:"";position:absolute;top:-60%;left:-60%;width:40%;height:220%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:rotate(18deg);transition:left .5s ease}
+  .casse-case:hover::after{left:130%}
+  @keyframes clin{0%,92%,100%{transform:none}96%{transform:scale(1.15) rotate(-6deg)}}
+  .casse-case:first-child .casse-ico{animation:clin 5s ease-in-out 2s infinite}
+}

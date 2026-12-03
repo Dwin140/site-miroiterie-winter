@@ -448,6 +448,24 @@ def ecrire(chemin, contenu):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(contenu)
 
+# Petit jeu « Montrez-nous la casse » (accueil, demande de Dwinter 03/12/2026) : chaque case ouvre un SMS prérempli
+CASSE = [
+  ("💥", "Vitre cassée", "Bonjour, j'ai une vitre cassée. Voici la photo :"),
+  ("🪞", "Miroir", "Bonjour, je voudrais un miroir sur mesure. Voici la photo et les mesures :"),
+  ("🪟", "Fenêtre ou volet", "Bonjour, j'ai un problème de fenêtre ou de volet. Voici la photo :"),
+  ("🔑", "Serrure", "Bonjour, j'ai un problème de serrure ou de crémone. Voici la photo :"),
+]
+
+def bloc_casse():
+    from urllib.parse import quote
+    cases = "".join(f'<a class="casse-case" href="{SMS_LIEN}?&body={quote(m)}"><span class="casse-ico" aria-hidden="true">{i}</span><b>{e(t)}</b></a>' for i,t,m in CASSE)
+    return f'''<section class="casse"><div class="wrap">
+  <div><p class="eyebrow">Montrez-nous la casse</p><h2>Une photo, et on vous dit le prix.</h2></div>
+  <ol class="casse-etapes"><li><span>1</span>Touchez votre problème</li><li><span>2</span>Envoyez la photo par SMS</li><li><span>3</span>Devis immédiat</li></ol>
+  <div class="casse-grille">{cases}</div>
+</div></section>
+'''
+
 PAGES = []
 
 # ---------------------------------------------------------------- accueil
@@ -456,6 +474,7 @@ def page_accueil():
     h = tete("Miroiterie Winter | Vitrier à Rosny-sous-Bois 24h/24", "Miroiterie Winter, vitrier à Rosny-sous-Bois (93) 24h/24 : vitre cassée, double vitrage, miroirs, parois de douche, fenêtres. Devis immédiat au 07 83 38 68 24.", "/", ld)
     h += hero("Vitrier · Miroitier · Serrurier à Rosny-sous-Bois", "Vitre cassée ? On intervient 24h/24.",
               "Vitrier à Rosny-sous-Bois : urgence casse, miroirs sur mesure, crédences, parois de douche, fenêtres et volets. Devis immédiat et remplacement le jour même dès que possible, partout en Île-de-France.")
+    h += bloc_casse()
     h += f'''<section id="services"><div class="wrap">
   <div><p class="eyebrow">Nos services</p><h2>Verre, miroir, fenêtres et serrurerie</h2></div>
   {cartes_services()}
