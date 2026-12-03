@@ -226,8 +226,8 @@ section.fond{background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,25
 :root[data-theme="dark"] .services>div::before{opacity:.12}
 
 /* Photos et vidéos posées comme sous verre */
-.proof img,.real img,.visuel img{border:6px solid #fff;border-radius:14px;box-shadow:0 20px 40px rgba(22,50,95,.18)}
-.video video{border:6px solid #fff;border-radius:16px;box-shadow:0 20px 40px rgba(22,50,95,.18)}
+.proof img,.real img,.visuel img{border:1px solid rgba(150,180,255,.45);border-radius:14px;box-shadow:0 0 0 5px rgba(11,22,48,.9),0 0 28px rgba(90,130,255,.35),0 20px 40px rgba(11,22,48,.3)}
+.video video{border:1px solid rgba(150,180,255,.45);border-radius:16px;box-shadow:0 0 0 5px rgba(11,22,48,.9),0 0 28px rgba(90,130,255,.35),0 20px 40px rgba(11,22,48,.3)}
 
 /* Pastilles des villes */
 .villes a{background:var(--verre);border-color:var(--verre-bord);box-shadow:0 4px 12px rgba(22,50,95,.06)}
