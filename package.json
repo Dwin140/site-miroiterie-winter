@@ -1,0 +1,8 @@
+{
+  "name": "site-miroiterie-winter",
+  "private": true,
+  "description": "Site statique. Seules les fonctions Netlify (netlify/functions) utilisent ce paquet.",
+  "dependencies": {
+    "@netlify/blobs": "^8.2.0"
+  }
+}

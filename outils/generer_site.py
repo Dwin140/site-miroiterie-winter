@@ -827,7 +827,7 @@ def page_reservation():
            ("Le prix affiché est-il le prix final ?","C'est le prix pour les mesures que vous donnez, verre fourni et posé, déplacement compris. Si les photos ou les mesures réelles montrent autre chose, nous vous appelons avant de venir et vous validez le nouveau prix."),
            ("Pourquoi deux personnes pour un grand verre ?","À partir de 2 mètres de côté, un verre est lourd et fragile à porter. Pour votre sécurité et celle du verre, nous venons toujours à deux. Le calcul en tient compte automatiquement."),
            ("Puis-je reprendre ma demande plus tard ?","Oui. Vos réponses restent sur votre téléphone : revenez sur cette page et tout est déjà rempli, sauf les photos. Si vous nous avez laissé votre numéro, nous pouvons aussi vous rappeler."),
-           ("Comment le rendez-vous est-il confirmé ?","Votre rendez-vous est réservé dès que l'acompte de "+str(RESA["acompte"])+" € est payé. Ensuite, nous vous appelons ou vous envoyons un SMS pour fixer l'heure exacte. Pour une urgence, appelez directement le "+TEL+".")]
+           ("Comment le rendez-vous est-il confirmé ?","Votre rendez-vous est réservé dès que l'acompte de "+str(RESA["acompte"])+" € est payé. Si nous sommes encore sur une autre intervention à l'heure prévue, nous vous appelons pour vous prévenir de notre heure d'arrivée. Pour une urgence, appelez directement le "+TEL+".")]
     ld = [ENTREPRISE, svc, fil_ld(ariane), faq_ld(faq)]
     h = tete(f"Réserver un vitrier en ligne, dès {mini} € | Miroiterie Winter",
              f"Vitre simple cassée : choisissez votre verre, envoyez une photo, voyez le prix tout de suite et réservez votre créneau. Dès {mini} € fourni et posé.", chemin, ld)
@@ -901,7 +901,7 @@ def page_reservation():
     <div class="jours" id="jours" role="radiogroup" aria-label="Jour du rendez-vous"></div>
     <input type="hidden" name="jour" id="jour">
     <div class="creneaux">{creneaux}</div>
-    <p class="aide">Le rendez-vous est réservé dès le paiement de l'acompte. Nous vous appelons ensuite pour fixer l'heure exacte.</p>
+    <p class="aide">Votre créneau est réservé dès le paiement de l'acompte. Si nous sommes encore sur une autre intervention à ce moment-là, nous vous appelons pour vous prévenir de notre heure d'arrivée.</p>
   </fieldset>
 
   <fieldset class="etape"><legend><span>6</span> L'adresse</legend>
@@ -918,11 +918,12 @@ def page_reservation():
 </form>
 <div class="resa-merci" id="merci" hidden tabindex="-1">
   <p class="eyebrow">✓ C'est envoyé</p>
-  <h2>Votre demande est envoyée.</h2>
-  <p id="merci-intro"><b>Votre rendez-vous sera réservé dès le paiement de l'acompte.</b> Nous vous appelons ensuite pour fixer l'heure.</p>
+  <h2 id="merci-titre">Dernière étape : payez l'acompte pour réserver votre créneau.</h2>
   <p class="merci-prix" id="merci-prix"></p>
-  <div class="prepaiement" id="prepaiement"><h3>Dernière étape : payez l'acompte pour réserver</h3><p id="merci-acompte">Payez maintenant l'acompte de {RESA["acompte"]} € pour confirmer votre rendez-vous. Nous vous appelons ensuite. Le reste se paie à la fin de l'intervention.</p>
-  {f'<a class="btn" href="{SUMUP_LIEN}" rel="noopener" target="_blank">Payer l\'acompte en ligne</a><small>Paiement sécurisé par carte bancaire avec SumUp.</small>' if SUMUP_LIEN else '<small>Nous vous envoyons le lien de paiement par SMS quand nous confirmons le rendez-vous.</small>'}</div>
+  <div class="prepaiement" id="prepaiement">
+  {f'<a class="btn btn-payer" href="{SUMUP_LIEN}" rel="noopener" target="_blank"><span>💳 Payer l\'acompte de <span id="merci-ac">{RESA["acompte"]}</span>&nbsp;€</span></a><small>Paiement sécurisé par carte bancaire avec SumUp.</small>' if SUMUP_LIEN else '<small>Nous vous envoyons le lien de paiement par SMS.</small>'}
+  <p id="merci-acompte">Votre créneau est réservé dès le paiement. Sans acompte, il n'est pas réservé. Le reste se paie à la fin de l'intervention.</p></div>
+  <p class="aide" id="merci-intro">Si nous sommes encore sur une autre intervention à l'heure de votre créneau, nous vous appelons pour vous prévenir de notre heure d'arrivée.</p>
   <a class="btn btn-bleu" href="{TEL_LIEN}">{ICON_TEL} {TEL}</a>
 </div>
 </div></section>

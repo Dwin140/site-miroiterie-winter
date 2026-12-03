@@ -56,9 +56,26 @@
     var val=J[d.getDay()]+' '+d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();
     var b=document.createElement('button'); b.type='button'; b.className='jour'; b.setAttribute('role','radio'); b.setAttribute('aria-checked',k===0?'true':'false');
     b.dataset.val=val; b.innerHTML='<small>'+nom+'</small><b>'+d.getDate()+'</b><small>'+M[d.getMonth()]+'</small>';
-    b.addEventListener('click',function(){jours.querySelectorAll('.jour').forEach(function(x){x.setAttribute('aria-checked','false');});this.setAttribute('aria-checked','true');jourChamp.value=this.dataset.val;});
+    b.addEventListener('click',function(){jours.querySelectorAll('.jour').forEach(function(x){x.setAttribute('aria-checked','false');});this.setAttribute('aria-checked','true');jourChamp.value=this.dataset.val;majCreneaux();});
     jours.appendChild(b); if(k===0) jourChamp.value=val;
   }
+
+  // Créneaux déjà réservés par d'autres clients : ils sont grisés (« Déjà réservé ») pour le jour choisi.
+  var PRIS=[];
+  function majCreneaux(){
+    var radios=f.querySelectorAll('input[name="creneau"]'), libre=null, perdu=false;
+    radios.forEach(function(r){
+      var fin=parseInt((r.value.match(/–\s*(\d+)h/)||[])[1],10), auj=jours.firstChild&&jourChamp.value===jours.firstChild.dataset.val;
+      var passe=auj&&fin&&new Date().getHours()>=fin-1; // aujourd'hui : on ne propose plus un créneau qui se termine dans moins d'une heure
+      var pris=passe||(!/^Dès que possible/.test(r.value)&&PRIS.some(function(x){return x[0]===jourChamp.value&&x[1]===r.value;}));
+      r.disabled=pris; r.parentElement.classList.toggle('pris',pris);
+      var sp=r.parentElement.querySelector('span'); if(sp){if(!sp.dataset.t)sp.dataset.t=sp.textContent; sp.textContent=pris?sp.dataset.t+(passe?' · passé':' · déjà réservé'):sp.dataset.t;}
+      if(pris&&r.checked){r.checked=false;perdu=true;} if(!pris&&!libre)libre=r;
+    });
+    if(perdu&&libre) libre.checked=true;
+  }
+  majCreneaux();
+  fetch('/.netlify/functions/creneaux',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).then(function(l){PRIS=l||[];majCreneaux();}).catch(function(){});
 
   // Photos : aperçu + réduction (les photos d'iPhone sont lourdes)
   var reduites={};
@@ -125,8 +142,8 @@
       f.hidden=true; var m=$('merci'); m.hidden=false;
       var pr=parseInt(prixChamp.value,10);
       $('merci-prix').textContent=(pr?'Prix annoncé : '+pr+' € · ':'')+jourChamp.value+', '+(f.querySelector('input[name="creneau"]:checked')||{}).value;
-      if(!pr){ $('prepaiement').hidden=true; $('merci-intro').textContent='Nous regardons vos photos et nous vous rappelons avec un prix.'; $('merci-prix').textContent='Devis : nous regardons vos photos et nous vous répondons rapidement. Créneau souhaité : '+jourChamp.value+', '+(f.querySelector('input[name="creneau"]:checked')||{}).value; }
-      if(pr){var ac=Math.min(pr,G.acompte);$('merci-acompte').textContent='Payez maintenant l\'acompte de '+ac+'\u00a0€ : votre rendez-vous est réservé dès le paiement. Sans acompte, le créneau n\'est pas réservé. Nous vous appelons ensuite pour fixer l\'heure.'+(pr>ac?' Le reste ('+(pr-ac)+'\u00a0€) se paie à la fin de l\'intervention.':'');}
+      if(!pr){ $('prepaiement').hidden=true; $('merci-titre').textContent='Votre demande est envoyée.'; $('merci-prix').textContent='Devis : nous regardons vos photos et nous vous rappelons avec un prix. Créneau souhaité : '+jourChamp.value+', '+(f.querySelector('input[name="creneau"]:checked')||{}).value; }
+      if(pr){var ac=Math.min(pr,G.acompte); if($('merci-ac'))$('merci-ac').textContent=ac; $('merci-acompte').textContent='Votre créneau est réservé dès le paiement. Sans acompte, il n\'est pas réservé.'+(pr>ac?' Le reste ('+(pr-ac)+'\u00a0€) se paie à la fin de l\'intervention.':'');}
       m.focus(); m.scrollIntoView({behavior:'smooth',block:'start'});
     }).catch(function(){
       btn.disabled=false; btn.textContent='Réserver mon rendez-vous';
