@@ -34,7 +34,7 @@ SERVICES = [
     faq=[("Intervenez-vous la nuit et le week-end ?","Oui. Nous répondons 24h/24 et 7j/7, y compris les dimanches et jours fériés."),
          ("Pouvez-vous remplacer seulement le verre sans changer la fenêtre ?","Oui, dans la grande majorité des cas. Nous gardons le cadre et posons un verre neuf aux mesures exactes."),
          ("Faites-vous un devis pour mon assurance ?","Oui. Nous établissons un devis détaillé que vous pouvez transmettre à votre assureur pour un sinistre bris de glace.")],
-    image="avant-apres-vitre-cassee"),
+    image="avant-apres-vitre-cassee-nuit"),
   dict(slug="miroir-sur-mesure", court="Miroirs et crédences",
     titre="Miroir sur mesure et crédence en verre à Rosny-sous-Bois",
     h1="Miroirs sur mesure et crédences en verre",
@@ -68,7 +68,7 @@ SERVICES = [
            ("Petits plus", ["Pose d'une chatière dans une vitre, en simple ou double vitrage, sans changer la fenêtre"])],
     faq=[("Peut-on passer au double vitrage sans changer la fenêtre ?","Souvent oui, si le cadre est en bon état et assez profond. Sinon, nous vous proposons une fenêtre de rénovation posée sur l'ancien dormant."),
          ("Pouvez-vous installer une chatière dans un double vitrage ?","Oui. Nous fabriquons un double vitrage percé au diamètre de la chatière, l'isolation est conservée.")],
-    image="avant-apres-baie-vitree"),
+    image="avant-apres-baie-vitree-nuit"),
   dict(slug="verriere-marquise-vitrage", court="Verrières et marquises",
     titre="Remplacement de verre de verrière et marquise à Rosny-sous-Bois",
     h1="Verrières et marquises : remplacement des verres",
@@ -86,7 +86,7 @@ SERVICES = [
     intro="Une poignée qui force, une fenêtre oscillo-battante qui se décroche ou une porte-fenêtre bloquée ouverte : souvent, un réglage ou le remplacement de la crémone suffit, sans changer la fenêtre.",
     blocs=[("Nos interventions", ["Réglage de fenêtres et portes-fenêtres PVC, alu et bois","Remplacement de crémone, de poignée et de gâches","Transformation d'une fenêtre à la française en oscillo-battante","Dépannage de porte-fenêtre bloquée, même la nuit"])],
     faq=[("Ma fenêtre ne ferme plus, faut-il la changer ?","Rarement. Dans la plupart des cas, un réglage ou une crémone neuve règle le problème pour bien moins cher.")],
-    image="avant-apres-porte-fenetre"),
+    image="avant-apres-porte-fenetre-nuit"),
 ]
 
 VILLES = [
@@ -259,9 +259,9 @@ VILLES_ACTIVES = [v["slug"] for v in VILLES]
 DEP = {d["num"]: d for d in DEPARTEMENTS}
 
 REALISATIONS = [
-  ("avant-apres-vitre-cassee","Vitre cassée remplacée","La vitre était fendue et tenue par du ruban adhésif. Verre neuf coupé aux mesures et posé dans le cadre d'origine."),
-  ("avant-apres-baie-vitree","Baie vitrée 4 vantaux","Remplacement d'une ancienne baie par une baie PVC blanc neuve."),
-  ("avant-apres-porte-fenetre","Porte-fenêtre","Pose d'une porte-fenêtre PVC blanc neuve, finitions propres."),
+  ("avant-apres-vitre-cassee-nuit","Vitre cassée remplacée","La vitre était fendue et tenue par du ruban adhésif. Verre neuf coupé aux mesures et posé dans le cadre d'origine."),
+  ("avant-apres-baie-vitree-nuit","Baie vitrée 4 vantaux","Remplacement d'une ancienne baie par une baie PVC blanc neuve."),
+  ("avant-apres-porte-fenetre-nuit","Porte-fenêtre","Pose d'une porte-fenêtre PVC blanc neuve, finitions propres."),
   ("avant-apres-fenetre-pvc","Fenêtre 2 vantaux","Fenêtre remplacée par une fenêtre PVC blanc double vitrage."),
   ("avant-apres-miroir-ovale","Miroir ovale sur mesure","Miroir ovale façonné, fourni et posé dans une salle de bain."),
 ]
@@ -292,7 +292,7 @@ ENTREPRISE = {
   "@context":"https://schema.org","@type":"HomeAndConstructionBusiness","@id":DOMAINE+"/#entreprise",
   "name":"Miroiterie Winter","description":"Vitrier, miroitier et serrurier à Rosny-sous-Bois, intervention 24h/24 en Île-de-France.",
   "url":DOMAINE+"/","telephone":"+33783386824","email":MAIL,
-  "image":DOMAINE+"/images/avant-apres-vitre-cassee.jpg","logo":DOMAINE+"/images/icone-512.png",
+  "image":DOMAINE+"/images/avant-apres-vitre-cassee-nuit.jpg","logo":DOMAINE+"/images/icone-512.png",
   "address":{"@type":"PostalAddress","streetAddress":"141 rue du Général Leclerc","postalCode":"93110","addressLocality":"Rosny-sous-Bois","addressRegion":"Île-de-France","addressCountry":"FR"},
   "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"00:00","closes":"23:59"}],
   "areaServed":[{"@type":"City","name":v} for v in ZONE] + [{"@type":"AdministrativeArea","name":"Île-de-France"}],
@@ -311,7 +311,7 @@ ICON_SMS = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><
 ICON_IG = '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c0-1.6-.4-3-1.6-4.2S17.6 2.1 16 2.1C14.4 2 9.6 2 8 2.1c-1.6 0-3 .4-4.2 1.6S2.1 6.4 2.1 8C2 9.6 2 14.4 2.1 16c0 1.6.4 3 1.6 4.2s2.6 1.6 4.2 1.6c1.6.1 6.4.1 8 0 1.6 0 3-.4 4.2-1.6s1.6-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zM19.8 18a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4A3 3 0 0 1 5.8 18c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 7.5 5.7c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4A3 3 0 0 1 19.8 7.4c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3z"/></svg>'
 ICON_MAP = '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>'
 
-def tete(titre, desc, chemin, ld=(), robots="index,follow", og_image="/images/avant-apres-vitre-cassee.jpg"):
+def tete(titre, desc, chemin, ld=(), robots="index,follow", og_image="/images/avant-apres-vitre-cassee-nuit.jpg"):
     url = DOMAINE + chemin
     return f'''<!doctype html>
 <html lang="fr">
@@ -482,7 +482,7 @@ def page_accueil():
 </div></section>
 <section class="fond"><div class="wrap">
   <div class="proof">
-    {img("avant-apres-vitre-cassee","Avant et après le remplacement d'une vitre cassée par Miroiterie Winter")}
+    {img("avant-apres-vitre-cassee-nuit","Avant et après le remplacement d'une vitre cassée par Miroiterie Winter")}
     <div class="txt">
       <p class="eyebrow">Avant / après</p>
       <h2>Une vitre cassée remplacée</h2>
@@ -499,7 +499,7 @@ def page_accueil():
       <p>Votre chat entre et sort seul. Nous refaisons le vitrage, simple ou double, percé au diamètre de la chatière, puis nous posons la chatière dans votre fenêtre, porte-fenêtre ou baie. En double vitrage, l'isolation est conservée.</p>
       <p><a class="lien-fort" href="/pose-de-chatiere/">Pose de chatière : voir le chantier en photos →</a></p>
     </div>
-    {img("avant-apres-chatiere","Avant et après la pose d'une chatière dans le double vitrage d'une porte-fenêtre par Miroiterie Winter")}
+    {img("avant-apres-chatiere-nuit","Avant et après la pose d'une chatière dans le double vitrage d'une porte-fenêtre par Miroiterie Winter")}
   </div>
 </div></section>
 {bloc_videos("accueil")}<section><div class="wrap atouts">
@@ -524,7 +524,7 @@ def page_service(s):
     svc = {"@context":"https://schema.org","@type":"Service","name":s["h1"],"description":s["desc"],"provider":{"@id":DOMAINE+"/#entreprise"},"areaServed":"Île-de-France","url":DOMAINE+chemin}
     ld = [ENTREPRISE, svc, fil_ld([("Accueil","/"),(s["court"],chemin)])] + ([faq_ld(s["faq"])] if s.get("faq") else [])
     h = tete(s["titre"] + " | Miroiterie Winter" if len(s["titre"]) < 50 else s["titre"], s["desc"], chemin, ld,
-             og_image=f'/images/{s["image"]}.jpg' if s.get("image") else "/images/avant-apres-vitre-cassee.jpg")
+             og_image=f'/images/{s["image"]}.jpg' if s.get("image") else "/images/avant-apres-vitre-cassee-nuit.jpg")
     h += '<div class="wrap">' + fil([("Accueil","/"),(s["court"],chemin)]) + '</div>'
     h += hero("Miroiterie Winter · Rosny-sous-Bois et Île-de-France", s["h1"], s["intro"])
     blocs = "".join(f'<div class="bloc"><h2>{e(t)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></div>' for t,l in s["blocs"])
@@ -576,7 +576,7 @@ def page_pose(key):
     svc = {"@context":"https://schema.org","@type":"Service","name":S["h1"],"serviceType":S["court"],"description":S["desc"],"provider":{"@id":DOMAINE+"/#entreprise"},"areaServed":[{"@type":"AdministrativeArea","name":"Île-de-France"}],"url":DOMAINE+chemin}
     if key == "urgences": svc["hoursAvailable"] = ENTREPRISE["openingHoursSpecification"]
     ld = [ENTREPRISE, svc, fil_ld(ariane), faq_ld(S["faq"])]
-    h = tete(S["titre"], S["desc"], chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if S["image"] else "/images/avant-apres-vitre-cassee.jpg")
+    h = tete(S["titre"], S["desc"], chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if S["image"] else "/images/avant-apres-vitre-cassee-nuit.jpg")
     h += '<div class="wrap">' + fil(ariane) + '</div>'
     h += hero("Urgence · Miroiterie Winter · Île-de-France" if key == "urgences" else "Miroiterie Winter · Île-de-France", S["h1"], S["lead"], sms=key == "urgences")
     blocs = "".join(f'<div class="bloc"><h2>{e(t)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></div>' for t,l in S["blocs"])
@@ -617,7 +617,7 @@ def page_pose_ville(key, vv):
             "verrieres": "verres de verrière, marquise ou véranda remplacés, armature gardée",
             "serrurerie": "fenêtre qui ferme mal, crémone cassée, porte-fenêtre bloquée"}[key]
     desc = f'{S["court"]} {an} ({cp}) : {quoi}. Devis immédiat au {TEL}.'
-    h = tete(titre, desc, chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if key == "chatieres" else "/images/avant-apres-vitre-cassee.jpg")
+    h = tete(titre, desc, chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if key == "chatieres" else "/images/avant-apres-vitre-cassee-nuit.jpg")
     h += '<div class="wrap">' + fil(ariane) + '</div>'
     h += hero(f"Miroiterie Winter · {n}", f'{S["court"]} {an}', S["lead"], sms=key == "urgences")
     liste = "".join(f"<li>{e(x)}</li>" for x in S["blocs"][0][1])

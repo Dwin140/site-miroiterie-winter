@@ -10,7 +10,7 @@ SERVICES_POSE = {
     desc="Vitre, vitrine ou double vitrage cassé ? Vitrier d'urgence 24h/24 et 7j/7 en Île-de-France : mise en sécurité et remplacement du verre. 07 83 38 68 24.",
     h1="Vitre cassée ? Vitrier d'urgence 24h/24",
     lead="Effraction, choc, tempête ou accident : une vitre brisée ne peut pas attendre. Nous répondons 24h/24 et 7j/7, nous sécurisons votre logement ou votre commerce, puis nous posons un verre neuf aux bonnes mesures. Devis immédiat.",
-    image=("avant-apres-vitre-cassee","Avant / après : vitre fendue tenue par du ruban adhésif, remplacée par un verre neuf dans le cadre d'origine"),
+    image=("avant-apres-vitre-cassee-nuit","Avant / après : vitre fendue tenue par du ruban adhésif, remplacée par un verre neuf dans le cadre d'origine"),
     blocs=[
       ("Ce que nous faisons en urgence",["Mise en sécurité de l'ouverture : panneau de protection ou verre provisoire","Remplacement de simple vitrage, de double vitrage et de verre feuilleté de sécurité","Vitrine et porte vitrée de commerce","Vitre de porte d'entrée, de porte-fenêtre ou de baie","Évacuation des débris de verre et nettoyage"]),
       ("Comment ça se passe",["Vous appelez le 07 83 38 68 24, ou vous envoyez une photo par SMS","Nous vous donnons un devis immédiat et vous disons quand nous pouvons passer","Sur place, nous sécurisons d'abord l'ouverture","Nous prenons les mesures exactes du verre","Nous posons le verre neuf, le jour même quand c'est possible"]),
@@ -28,7 +28,7 @@ SERVICES_POSE = {
     desc="Pose de fenêtres et portes-fenêtres PVC ou alu, double vitrage, sur mesure, en Île-de-France. Artisan à Rosny-sous-Bois. Devis immédiat au 07 83 38 68 24.",
     h1="Pose de fenêtres et portes-fenêtres",
     lead="Fenêtres, portes-fenêtres et baies en PVC ou en aluminium, double vitrage, fabriquées à vos mesures et posées par Miroiterie Winter. Devis immédiat.",
-    image=("avant-apres-baie-vitree","Avant / après : ancienne baie 4 vantaux remplacée par une baie PVC blanc neuve"),
+    image=("avant-apres-baie-vitree-nuit","Avant / après : ancienne baie 4 vantaux remplacée par une baie PVC blanc neuve"),
     blocs=[
       ("Ce que nous posons",["Fenêtres 1, 2 ou 3 vantaux, oscillo-battantes ou à la française","Portes-fenêtres et baies, y compris grandes baies 4 vantaux","Coulissants en aluminium","Double vitrage, vitrage feuilleté ou dépoli pour la salle de bain","Fenêtres de salle de bain, de cuisine ou de chambre, à l'unité ou pour toute la maison"]),
       ("Comment ça se passe",["Vous nous appelez ou envoyez une photo : devis immédiat","Nous venons prendre les mesures exactes chez vous","Les fenêtres sont fabriquées sur mesure","Pose de la nouvelle fenêtre, réglages et finitions","Nous laissons le chantier propre"]),
@@ -79,7 +79,7 @@ SERVICES_POSE = {
     desc="Pose de chatière dans une fenêtre, une porte-fenêtre ou une baie, en simple ou double vitrage, sans changer la fenêtre. Île-de-France. Devis au 07 83 38 68 24.",
     h1="Pose de chatière dans une vitre",
     lead="Votre chat entre et sort seul, et vous gardez votre fenêtre. Nous refaisons le vitrage, simple ou double, percé au diamètre de la chatière, puis nous posons la chatière. Devis immédiat.",
-    image=("avant-apres-chatiere","Avant / après : chatière posée dans le double vitrage d'une porte-fenêtre, sans changer la porte-fenêtre"),
+    image=("avant-apres-chatiere-nuit","Avant / après : chatière posée dans le double vitrage d'une porte-fenêtre, sans changer la porte-fenêtre"),
     galerie=[("chatiere-avant","Avant","La porte-fenêtre du client, sans passage pour le chat."),
              ("chatiere-vitrage-perce","Le vitrage percé","Le nouveau vitrage est percé au diamètre de la chatière."),
              ("chatiere-apres","Après","La chatière est posée. La porte-fenêtre s'ouvre et se ferme comme avant.")],
@@ -224,7 +224,7 @@ SERVICES_POSE["serrurerie"] = dict(
     desc="Fenêtre ou porte-fenêtre qui ferme mal, crémone cassée, porte-fenêtre bloquée : réglage et remplacement de crémone en Île-de-France. Devis au 07 83 38 68 24.",
     h1="Serrurerie : fenêtres et crémones",
     lead="Une poignée qui force, une oscillo-battante qui se décroche ou une porte-fenêtre bloquée ouverte : souvent, un réglage ou une crémone neuve suffit, sans changer la fenêtre. Devis immédiat.",
-    image=("avant-apres-porte-fenetre","Avant / après : porte-fenêtre PVC remise en état par Miroiterie Winter"),
+    image=("avant-apres-porte-fenetre-nuit","Avant / après : porte-fenêtre PVC remise en état par Miroiterie Winter"),
     blocs=[
       ("Nos interventions",["Réglage de fenêtres et portes-fenêtres PVC, alu et bois","Remplacement de crémone, de poignée et de gâches","Fenêtre oscillo-battante décrochée ou bloquée","Porte-fenêtre bloquée en position ouverte, même la nuit","Transformation d'une fenêtre à la française en oscillo-battante"]),
       ("Comment ça se passe",["Vous nous appelez ou envoyez une photo de la poignée et de la crémone","Nous vous disons si un réglage suffit : devis immédiat","Nous venons avec la pièce adaptée à votre fenêtre","Réglage ou remplacement de la crémone, essai d'ouverture et de fermeture"]),
