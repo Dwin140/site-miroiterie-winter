@@ -17,11 +17,11 @@ function horaires(r) {
     const d = paris(t), f = paris(t + 2 * 36e5); return [fmt(d), fmt(f)];
   }
   const m = String(r.jour || "").match(/(\d{1,2})\s+([a-zéû]+)\.?\s+(\d{4})/i), h = String(r.creneau || "").match(/(\d{1,2})h\D+(\d{1,2})h/);
-  const b = bloques(r), f = b.length > 1 && String(b[1]).match(/(\d{1,2})h\D+(\d{1,2})h/);
+  const b = bloques(r), f = b.length > 1 && String(b[b.length - 1]).match(/(\d{1,2})h\D+(\d{1,2})h/);
   if (!m || !h) return null;
   const mois = MOIS.findIndex((x) => m[2].toLowerCase().startsWith(x.slice(0, 3))) + 1;
   if (!mois) return null;
-  return [fmt([+m[3], mois, +m[1], +h[1], 0]), fmt([+m[3], mois, +m[1], +(f || h)[2], 0])]; // chantier long : jusqu'à la fin du créneau suivant
+  return [fmt([+m[3], mois, +m[1], +h[1], 0]), fmt([+m[3], mois, +m[1], +(f || h)[2], 0])]; // chantier long : jusqu'à la fin du dernier créneau bloqué
 }
 const txt = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 const plier = (l) => { const o = []; while (Buffer.byteLength(l) > 74) { let n = 74; while (Buffer.byteLength(l.slice(0, n)) > 74) n--; o.push(l.slice(0, n)); l = " " + l.slice(n); } o.push(l); return o.join("\r\n"); };

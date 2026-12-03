@@ -20,13 +20,18 @@ async function ecrireIncompletes(event, l) { await store(event).setJSON("incompl
 // Relances déjà envoyées (id → date), à part pour ne jamais écraser une réservation payée en même temps.
 async function lireRelances(event) { return (await store(event).get("relances", { type: "json" })) || {}; }
 async function ecrireRelances(event, o) { await store(event).setJSON("relances", o); }
-// Chantier long (demande de Dwinter, 03/12/2026) : marquise/verrière, ou 4 verres et plus → on bloque aussi le créneau SUIVANT
-// du même jour (ex. 8h – 10h pris → toute la matinée). Le client ne le voit pas : les créneaux apparaissent juste « déjà réservés ».
+// Durée bloquée selon le chantier (demandes de Dwinter, 03/12/2026), invisible pour le client :
+// - 10 verres et plus → la JOURNÉE entière (aucun autre rendez-vous ce jour-là) ;
+// - marquise/verrière, ou 4 verres et plus → une demi-journée : le créneau choisi + le suivant du même jour ;
+// - sinon le créneau de 2 h choisi.
 const PLAGES = ["8h – 10h", "10h – 12h", "14h – 16h", "16h – 18h", "18h – 20h"];
-const long = (r) => /marquise|verri[eè]re/i.test(r.emplacement || "") || (parseInt(r.verres, 10) || 1) >= 4;
+const nb = (r) => parseInt(r.verres, 10) || 1;
+const journee = (r) => nb(r) >= 10;
+const long = (r) => journee(r) || /marquise|verri[eè]re/i.test(r.emplacement || "") || nb(r) >= 4;
 function bloques(r) {
   if (!r.creneau || URGENCE.test(r.creneau)) return [];
+  if (journee(r)) return PLAGES.slice();
   const i = PLAGES.indexOf(r.creneau), suivant = long(r) && i >= 0 ? PLAGES[i + 1] : null;
   return suivant ? [r.creneau, suivant] : [r.creneau];
 }
-module.exports = { PLAGES, long, bloques, lire, ecrire, URGENCE, lireIncompletes, ecrireIncompletes, lireRelances, ecrireRelances };
+module.exports = { PLAGES, long, journee, bloques, lire, ecrire, URGENCE, lireIncompletes, ecrireIncompletes, lireRelances, ecrireRelances };
