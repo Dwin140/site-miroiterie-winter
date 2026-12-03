@@ -922,10 +922,10 @@ def page_reservation():
 </form>
 <div class="resa-merci" id="merci" hidden tabindex="-1">
   <p class="eyebrow">✓ C'est envoyé</p>
-  <h2>Votre demande est envoyée. C'est terminé de votre côté.</h2>
-  <p>Nous regardons vos photos et nous vous appelons pour confirmer le rendez-vous.</p>
+  <h2>Votre demande est envoyée.</h2>
+  <p>Nous regardons vos photos et nous vous appelons ensuite pour fixer l'heure.</p>
   <p class="merci-prix" id="merci-prix"></p>
-  <div class="prepaiement" id="prepaiement"><h3>Acompte (facultatif maintenant)</h3><p id="merci-acompte">Acompte de {RESA["acompte"]} € à régler pour bloquer votre créneau, le reste à la fin de l'intervention.</p>
+  <div class="prepaiement" id="prepaiement"><h3>Dernière étape : payez l'acompte</h3><p id="merci-acompte">Payez maintenant l'acompte de {RESA["acompte"]} € pour confirmer votre rendez-vous. Nous vous appelons ensuite. Le reste se paie à la fin de l'intervention.</p>
   {f'<a class="btn" href="{SUMUP_LIEN}" rel="noopener" target="_blank">Payer l\'acompte en ligne</a><small>Paiement sécurisé par carte bancaire avec SumUp.</small>' if SUMUP_LIEN else '<small>Nous vous envoyons le lien de paiement par SMS quand nous confirmons le rendez-vous.</small>'}</div>
   <a class="btn btn-bleu" href="{TEL_LIEN}">{ICON_TEL} {TEL}</a>
 </div>
