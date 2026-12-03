@@ -172,3 +172,74 @@ footer .legal{margin-top:24px;font-size:.85rem}
 .sms-ligne{margin:0}
 .btn-sms{display:inline-flex;align-items:center;gap:.5em;color:#fff;font-weight:600;text-decoration:none;border:2px solid rgba(255,255,255,.55);border-radius:10px;padding:.6em 1em}
 .btn-sms:hover{border-color:#fff}
+
+/* =====================================================================
+   Design « Verre & miroir » (choisi par Dwinter le 03/12/2026)
+   Reflets, cartes en verre dépoli, profondeur. Marine + gris acier + orange.
+   ===================================================================== */
+:root{--acier:#8c97a8;--bg:#eef1f5;--surface:rgba(255,255,255,.74);--line:rgba(140,151,168,.32);--muted:#566173;
+  --verre:rgba(255,255,255,.74);--verre-bord:rgba(255,255,255,.85);--verre-ombre:0 10px 28px rgba(22,50,95,.09);
+  --halo1:#dde4ee;--halo2:#e4e9f1;--entete:rgba(255,255,255,.8);--lien:#16325f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d131c;--surface:rgba(28,36,50,.72);--line:rgba(150,165,190,.2);--muted:#a7b1c0;
+  --verre:rgba(28,36,50,.72);--verre-bord:rgba(160,175,200,.16);--verre-ombre:0 10px 28px rgba(0,0,0,.35);--halo1:#18253a;--halo2:#141e2e;--entete:rgba(16,22,32,.82);--lien:#9fb8e6}}
+:root[data-theme="dark"]{--bg:#0d131c;--surface:rgba(28,36,50,.72);--line:rgba(150,165,190,.2);--muted:#a7b1c0;
+  --verre:rgba(28,36,50,.72);--verre-bord:rgba(160,175,200,.16);--verre-ombre:0 10px 28px rgba(0,0,0,.35);--halo1:#18253a;--halo2:#141e2e;--entete:rgba(16,22,32,.82);--lien:#9fb8e6}
+
+body{background:radial-gradient(1100px 600px at 90% 6%,var(--halo1) 0%,transparent 60%),radial-gradient(900px 700px at 0% 55%,var(--halo2) 0%,transparent 60%),var(--bg);background-attachment:fixed}
+
+/* En-tête en verre, avec un fin reflet argenté en bas */
+header.top{background:var(--entete);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:0}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#c3cad6 20%,#ffffff 50%,#c3cad6 80%,transparent)}
+header.top .logo{background:#fff;border-radius:10px;padding:3px 6px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.top nav a,:root:not([data-theme="light"]) header.top a.tel{color:#eef1f5}}
+:root[data-theme="dark"] header.top nav a,:root[data-theme="dark"] header.top a.tel{color:#eef1f5}
+header.top nav{border-top-color:var(--line)}
+
+/* Bandeau : dégradé marine → acier, avec deux reflets de miroir */
+.hero{background:linear-gradient(135deg,#0f2447 0%,#1d3d70 45%,#4a5d7d 75%,#9aa6b8 100%);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-40%;left:38%;width:46%;height:180%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.16) 40%,rgba(255,255,255,.04) 60%,transparent 100%);transform:rotate(18deg);pointer-events:none}
+.hero::after{content:"";position:absolute;top:-40%;left:66%;width:12%;height:180%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);transform:rotate(18deg);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero .eyebrow,.facts b{color:#ffc29e}
+.hero .num{text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.facts span{background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.btn{border-radius:12px;box-shadow:0 10px 24px rgba(232,96,28,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.fil a{color:var(--lien)}
+
+/* Cartes en verre dépoli (services, atouts, avis, FAQ, blocs des pages villes) */
+.services{gap:16px;background:none;border:0;overflow:visible;border-radius:0}
+.services>div,.liste-atouts li,.reviews figure,.faq details,.blocs .bloc,.deux .bloc,.score{background:var(--verre);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--verre-bord);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),var(--verre-ombre)}
+.services>div{border-radius:16px;position:relative;overflow:hidden}
+.services>div::before{content:"";position:absolute;inset:0 0 55% 0;background:linear-gradient(180deg,rgba(255,255,255,.5),transparent);pointer-events:none}
+.services>div>*{position:relative}
+.services .urgent{background:linear-gradient(140deg,#f07a3a,#d8540f);border-color:rgba(255,255,255,.35)}
+.blocs .bloc,.deux .bloc{border-radius:16px;padding:20px}
+.liste-atouts li{border-radius:14px;border-left:4px solid var(--orange)}
+.reviews figure,.faq details{border-radius:14px}
+.score{border-radius:16px;padding:14px 20px;justify-self:start}
+.bloc a{color:var(--lien)}
+section.fond{background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.15))}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) section.fond{background:rgba(255,255,255,.02)}:root:not([data-theme="light"]) .services>div::before{opacity:.12}}
+:root[data-theme="dark"] section.fond{background:rgba(255,255,255,.02)}
+:root[data-theme="dark"] .services>div::before{opacity:.12}
+
+/* Photos et vidéos posées comme sous verre */
+.proof img,.real img,.visuel img{border:6px solid #fff;border-radius:14px;box-shadow:0 20px 40px rgba(22,50,95,.18)}
+.video video{border:6px solid #fff;border-radius:16px;box-shadow:0 20px 40px rgba(22,50,95,.18)}
+
+/* Pastilles des villes */
+.villes a{background:var(--verre);border-color:var(--verre-bord);box-shadow:0 4px 12px rgba(22,50,95,.06)}
+
+/* Bloc contact orange avec reflet */
+.contact{background:linear-gradient(135deg,#e8601c,#c94f12);position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;top:-50%;left:55%;width:30%;height:200%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:rotate(18deg);pointer-events:none}
+.contact .wrap{position:relative}
+.contact .btn{background:#16325f;box-shadow:0 10px 24px rgba(13,31,61,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+
+/* Pied de page marine, comme le bandeau */
+footer{background:linear-gradient(160deg,#0f2447,#1b3156 60%,#2c3e5c);color:#c3cddc;border-top:0}
+footer .ftitre,footer .reseaux a{color:#fff}
+footer a:hover{color:#ffc29e}
+footer .lien-avis{color:#ffb07f}
+
+.appel-fixe{box-shadow:0 10px 28px rgba(232,96,28,.45),inset 0 1px 0 rgba(255,255,255,.35)}
