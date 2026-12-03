@@ -72,6 +72,29 @@
     });
   });
 
+  // Sauvegarde : les réponses restent sur le téléphone (sauf les photos) pour reprendre plus tard,
+  // et si le client quitte la page sans finir, une « demande incomplète » est envoyée à Dwinter.
+  var CLE='resa-vitre-v1', fini=false, envoyee='';
+  function lire(){var o={};f.querySelectorAll('input,select,textarea').forEach(function(el){if(!el.name||el.type==='file'||el.type==='hidden'||el.name==='adresse_web')return;if(el.type==='radio'){if(el.checked)o[el.name]=el.value;}else if(el.value)o[el.name]=el.value;});return o;}
+  function garder(){if(fini)return;try{localStorage.setItem(CLE,JSON.stringify(lire()));}catch(e){}}
+  (function reprendre(){
+    var o=null;try{o=JSON.parse(localStorage.getItem(CLE)||'null');}catch(e){}
+    if(!o||!Object.keys(o).length)return;
+    Object.keys(o).forEach(function(n){var els=f.querySelectorAll('[name="'+n+'"]');els.forEach(function(el){if(el.type==='radio')el.checked=(el.value===o[n]);else el.value=o[n];});});
+    $('reprise').hidden=false; calcul();
+  })();
+  $('effacer').addEventListener('click',function(){try{localStorage.removeItem(CLE);}catch(e){}location.reload();});
+  f.addEventListener('input',garder); f.addEventListener('change',garder);
+  function incomplete(){
+    if(fini)return; var tel=($('tel').value||'').replace(/\D/g,''); if(tel.length<10)return;
+    var o=lire(), resume=Object.keys(o).filter(function(k){return ['nom','telephone','email'].indexOf(k)<0;}).map(function(k){return k+' : '+o[k];}).join(' · ');
+    if(prixChamp.value) resume+=' · prix affiché : '+prixChamp.value;
+    if(resume===envoyee)return; envoyee=resume;
+    var d=new URLSearchParams({'form-name':'demande-incomplete',nom:o.nom||'',telephone:o.telephone||'',email:o.email||'',resume:resume||'(rien d\'autre rempli)'});
+    try{if(!(navigator.sendBeacon&&navigator.sendBeacon('/',d)))fetch('/',{method:'POST',body:d,keepalive:true});}catch(e){}
+  }
+  window.addEventListener('pagehide',incomplete);
+
   // Envoi (Netlify Forms reçoit le formulaire et envoie l'e-mail avec les photos)
   var etat=$('etat'), btn=$('envoyer');
   f.addEventListener('submit',function(ev){
@@ -85,6 +108,7 @@
       return fetch('/',{method:'POST',body:data});
     }).then(function(r){
       if(!r.ok) throw new Error(r.status);
+      fini=true; try{localStorage.removeItem(CLE);}catch(e){}
       f.hidden=true; var m=$('merci'); m.hidden=false;
       var pr=parseInt(prixChamp.value,10);
       $('merci-prix').textContent=(pr?'Prix annoncé : '+pr+' € · ':'')+jourChamp.value+', '+(f.querySelector('input[name="creneau"]:checked')||{}).value;

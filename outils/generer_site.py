@@ -409,7 +409,17 @@ def bloc_avis():
   <p class="zone" id="zone"><b>Zone d'intervention :</b> {zone_liens()} et toute l'Île-de-France : {", ".join(f'<a href="/{d["slug"]}/">{e(d["nom"])} ({d["num"]})</a>' for d in DEPARTEMENTS)}.</p>
 </div></section>'''
 
-def hero(eyebrow, h1, lead, facts=True, sms=False, portrait=False):
+def bouton_cta(cta):
+    """Deuxième bouton du bandeau (demande de Dwinter 03/12/2026) : devis en ligne avec prix pour la vitrerie / casse,
+    demande de devis sur mesure par SMS (photo + mesures, sans prix) pour les autres services."""
+    from urllib.parse import quote
+    if cta == "resa":
+        return '<a class="btn-cta" href="/reservation-vitre/"><span aria-hidden="true">🧮</span> Vitre cassée : devis en ligne, dès 170\u00a0€</a>'
+    if cta == "devis":
+        return f'<a class="btn-cta" href="{SMS_LIEN}?&body={quote("Bonjour, je voudrais un devis sur mesure. Voici la photo et les mesures :")}"><span aria-hidden="true">📷</span> Demander un devis : photo + mesures</a>'
+    return ""
+
+def hero(eyebrow, h1, lead, facts=True, sms=False, portrait=False, cta="resa"):
     f = f'''<div class="facts"><span><b>{NOTE} ★</b> {NB_AVIS} avis Google</span><span><b>24h/24</b> 7 jours sur 7</span><span><b>Devis</b> immédiat</span></div>''' if facts else ""
     por = ""
     fond = '<div class="hero-portrait" aria-hidden="true"></div>' if portrait else ""
@@ -417,7 +427,7 @@ def hero(eyebrow, h1, lead, facts=True, sms=False, portrait=False):
   <p class="eyebrow">{e(eyebrow)}</p>
   <h1>{e(h1)}</h1>
   <p class="lead">{e(lead)}</p>
-  <div class="row"><a class="btn" href="{TEL_LIEN}">{ICON_TEL} Appeler maintenant</a><a class="num" href="{TEL_LIEN}">{TEL}</a></div>
+  <div class="row"><a class="btn" href="{TEL_LIEN}">{ICON_TEL} Appeler maintenant</a>{bouton_cta(cta)}<a class="num" href="{TEL_LIEN}">{TEL}</a></div>
   {f'<p class="sms-ligne"><a class="btn-sms" href="{SMS_LIEN}">{ICON_SMS} Envoyer une photo de la casse par SMS</a></p>' if sms else ""}
   {f}{por}
 </div></div>
@@ -460,7 +470,7 @@ CASSE = [
 
 def bloc_casse():
     from urllib.parse import quote
-    cases = "".join(f'<a class="casse-case" href="{SMS_LIEN}?&body={quote(m)}"><span class="casse-ico" aria-hidden="true">{i}</span><b>{e(t)}</b></a>' for i,t,m in CASSE)
+    cases = "".join(f'<a class="casse-case" href="{"/reservation-vitre/" if t == "Vitre cassée" else SMS_LIEN + "?&body=" + quote(m)}"><span class="casse-ico" aria-hidden="true">{i}</span><b>{e(t)}</b>{"<small>Devis en ligne</small>" if t == "Vitre cassée" else ""}</a>' for i,t,m in CASSE)
     return f'''<section class="casse"><div class="wrap">
   <div><p class="eyebrow">Montrez-nous la casse</p><h2>Une photo, et on vous dit le prix.</h2></div>
   <ol class="casse-etapes"><li><span>1</span>Touchez votre problème</li><li><span>2</span>Envoyez la photo par SMS</li><li><span>3</span>Devis immédiat</li></ol>
@@ -528,7 +538,7 @@ def page_service(s):
     h = tete(s["titre"] + " | Miroiterie Winter" if len(s["titre"]) < 50 else s["titre"], s["desc"], chemin, ld,
              og_image=f'/images/{s["image"]}.jpg' if s.get("image") else "/images/avant-apres-vitre-cassee-nuit.jpg")
     h += '<div class="wrap">' + fil([("Accueil","/"),(s["court"],chemin)]) + '</div>'
-    h += hero("Miroiterie Winter · Rosny-sous-Bois et Île-de-France", s["h1"], s["intro"])
+    h += hero("Miroiterie Winter · Rosny-sous-Bois et Île-de-France", s["h1"], s["intro"], cta="devis")
     blocs = "".join(f'<div class="bloc"><h2>{e(t)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></div>' for t,l in s["blocs"])
     visuel = f'<figure class="visuel">{img(s["image"], "Exemple de réalisation Miroiterie Winter : " + s["court"].lower())}</figure>' if s.get("image") else ""
     h += f'<section><div class="wrap"><div class="deux{" avec-image" if visuel else ""}"><div class="blocs">{blocs}</div>{visuel}</div></div></section>'
@@ -580,7 +590,7 @@ def page_pose(key):
     ld = [ENTREPRISE, svc, fil_ld(ariane), faq_ld(S["faq"])]
     h = tete(S["titre"], S["desc"], chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if S["image"] else "/images/avant-apres-vitre-cassee-nuit.jpg")
     h += '<div class="wrap">' + fil(ariane) + '</div>'
-    h += hero("Urgence · Miroiterie Winter · Île-de-France" if key == "urgences" else "Miroiterie Winter · Île-de-France", S["h1"], S["lead"], sms=key == "urgences")
+    h += hero("Urgence · Miroiterie Winter · Île-de-France" if key == "urgences" else "Miroiterie Winter · Île-de-France", S["h1"], S["lead"], sms=key == "urgences", cta="resa" if key == "urgences" else "devis")
     blocs = "".join(f'<div class="bloc"><h2>{e(t)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></div>' for t,l in S["blocs"])
     image = f'<div class="bloc">{img(S["image"][0], S["image"][1])}</div>' if S["image"] else ""
     galerie = bloc_galerie(S)
@@ -621,7 +631,7 @@ def page_pose_ville(key, vv):
     desc = f'{S["court"]} {an} ({cp}) : {quoi}. Devis immédiat au {TEL}.'
     h = tete(titre, desc, chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if key == "chatieres" else "/images/avant-apres-vitre-cassee-nuit.jpg")
     h += '<div class="wrap">' + fil(ariane) + '</div>'
-    h += hero(f"Miroiterie Winter · {n}", f'{S["court"]} {an}', S["lead"], sms=key == "urgences")
+    h += hero(f"Miroiterie Winter · {n}", f'{S["court"]} {an}', S["lead"], sms=key == "urgences", cta="resa" if key == "urgences" else "devis")
     liste = "".join(f"<li>{e(x)}</li>" for x in S["blocs"][0][1])
     etapes = "".join(f"<li>{e(x)}</li>" for x in S["blocs"][1][1])
     autres = "".join(f'<a href="/{S["slug"]}/{o[0]}/">{e(S["court"])} {e(o[1])}</a>' for o in VILLES_POSE if o[0] != vs)
@@ -736,7 +746,7 @@ def page_realisations():
     ld = [ENTREPRISE, fil_ld([("Accueil","/"),("Réalisations",chemin)])]
     h = tete("Réalisations avant / après | Miroiterie Winter, vitrier Rosny", "Photos avant / après de nos chantiers : vitre cassée, baie vitrée, porte-fenêtre, fenêtre PVC, miroir sur mesure. Miroiterie Winter, vitrier à Rosny-sous-Bois.", chemin, ld)
     h += '<div class="wrap">' + fil([("Accueil","/"),("Réalisations",chemin)]) + '</div>'
-    h += hero("Nos chantiers", "Réalisations avant / après", "Quelques chantiers récents en Île-de-France. Suivez-nous sur Instagram pour voir les nouveaux.", facts=False)
+    h += hero("Nos chantiers", "Réalisations avant / après", "Quelques chantiers récents en Île-de-France. Suivez-nous sur Instagram pour voir les nouveaux.", facts=False, cta=None)
     cartes = "".join(f'<figure class="real">{img(f, "Avant / après : " + t)}<figcaption><b>{e(t)}</b><span>{e(d)}</span></figcaption></figure>' for f,t,d in REALISATIONS)
     h += f'<section><div class="wrap"><div class="galerie">{cartes}</div><p><a class="lien-fort" href="{INSTAGRAM}" rel="noopener" target="_blank">Plus de réalisations sur Instagram →</a></p></div></section>'
     h += pied()
@@ -813,45 +823,53 @@ def page_reservation():
            ("Pourquoi des photos sont obligatoires ?","La photo du verre nous montre le cadre et le type de verre. La photo de l'accès nous montre l'étage, l'escalier ou la hauteur. Nous vérifions que tout est possible avant de venir, et nous préparons le bon verre."),
            ("Le prix affiché est-il le prix final ?","C'est le prix pour les mesures que vous donnez, verre fourni et posé, déplacement compris. Si les photos ou les mesures réelles montrent autre chose, nous vous appelons avant de venir et vous validez le nouveau prix."),
            ("Pourquoi deux personnes pour un grand verre ?","À partir de 2 mètres de côté, un verre est lourd et fragile à porter. Pour votre sécurité et celle du verre, nous venons toujours à deux. Le calcul en tient compte automatiquement."),
+           ("Puis-je reprendre ma demande plus tard ?","Oui. Vos réponses restent sur votre téléphone : revenez sur cette page et tout est déjà rempli, sauf les photos. Si vous nous avez laissé votre numéro, nous pouvons aussi vous rappeler."),
            ("Comment le créneau est-il confirmé ?","Nous vous appelons ou vous envoyons un SMS pour confirmer l'heure. Pour une urgence, appelez directement le "+TEL+".")]
     ld = [ENTREPRISE, svc, fil_ld(ariane), faq_ld(faq)]
     h = tete(f"Réserver un vitrier en ligne, dès {mini} € | Miroiterie Winter",
              f"Vitre simple cassée : choisissez votre verre, envoyez une photo, voyez le prix tout de suite et réservez votre créneau. Dès {mini} € fourni et posé.", chemin, ld)
     h += '<div class="wrap">' + fil(ariane) + '</div>'
     h += hero("Réservation en ligne · Verre simple", f"Votre vitre remplacée, dès {mini} €.",
-              "Verre clair, imprimé, cathédrale, G200, dépoli ou armé : nous le coupons sur place aux bonnes mesures. Choisissez votre verre, envoyez une photo, voyez le prix et réservez votre créneau.")
+              "Verre clair, imprimé, cathédrale, G200, dépoli ou armé : nous le coupons sur place aux bonnes mesures. Choisissez votre verre, envoyez une photo, voyez le prix et réservez votre créneau.", cta=None)
     verres = "".join(f'''<label class="choix-verre"><input type="radio" name="type_verre" value="{e(n)}" data-cle="{k}" required{" checked" if k=="clair" else ""}><span><b>{e(n)}</b><small>{e(d)}</small></span></label>''' for k,n,d,_p in RESA["verres"])
     creneaux = "".join(f'<label class="choix-creneau"><input type="radio" name="creneau" value="{e(c)}" required{" checked" if i==0 else ""}><span>{e(c)}</span></label>' for i,c in enumerate(RESA["creneaux"]))
-    nomv = {k: n for k,n,_d,_p in RESA["verres"]}
-    m2 = "".join(f'<li><span>{e(n)}</span><b>{p}\u00a0€/m²</b></li>' for k,n,_d,p in RESA["verres"] if p and k != "inconnu")
-    dep = "".join(f'<li><span>{e(n)}</span><b>{p}\u00a0€</b></li>' for n,_l,p in RESA["deplacement"])
-    ex = ""
-    for l,hh,k,cp in RESA["exemples"]:
-        tot, d = resa_prix(l,hh,k,cp)
-        ex += f'<tr><th scope="row">{e(nomv[k])}<small>{l}\u00a0×\u00a0{hh}\u00a0cm · {e(d["zone"])}</small></th><td>{d["comp"]}\u00a0pers. · {int(d["temps"])}\u00a0h{" 30" if d["temps"]%1 else ""}</td><td>{tot}\u00a0€</td></tr>'
-    grille = f'''<div class="grille-prix"><h2>Comment le prix est calculé</h2>
-  <ol class="formule"><li><b>Le verre</b> : sa surface (largeur × hauteur) × le prix au m².<ul class="deplacement">{m2}</ul></li>
-  <li><b>La pose</b> : {RESA["taux"]}\u00a0€ de l'heure par compagnon, 1\u00a0heure minimum. Plus le verre est grand, plus c'est long. À partir de 2\u00a0m de côté, nous venons toujours à deux.</li>
-  <li><b>L'intervention</b> : {RESA["forfait"]}\u00a0€ (préparation, mastic ou joints, nettoyage, évacuation du verre cassé).</li>
-  <li><b>Le déplacement</b>, selon votre ville :<ul class="deplacement">{dep}</ul></li></ol>
-  <p class="aide">Minimum {RESA["minimum"]}\u00a0€ tout compris. Au-delà de 2,50\u00a0m de côté : <a href="{TEL_LIEN}">appelez-nous</a>.</p>
-  <h3>Exemples, tout compris</h3>
-  <div class="table-defile"><table><thead><tr><th scope="col">Verre</th><th scope="col">Pose</th><th scope="col">Prix</th></tr></thead><tbody>{ex}</tbody></table></div></div>'''
+    from urllib.parse import quote
+    sms = SMS_LIEN + "?&body=" + quote("Bonjour, j'ai un verre à remplacer. Voici la photo et les mesures :")
+    grille = f'''<div class="deux-choix">
+  <a class="choix-grand choix-ligne" href="#resa"><span class="choix-ico" aria-hidden="true">🧮</span><b>Faire mon devis en ligne</b><span>Le prix s'affiche tout de suite. Vous choisissez votre créneau.</span></a>
+  <a class="choix-grand" href="{sms}"><span class="choix-ico" aria-hidden="true">💬</span><b>Envoyer une photo par SMS</b><span>Envoyez la photo et les mesures, nous vous répondons avec le prix.</span></a>
+</div>
+<p class="aide centre">Dès {RESA["minimum"]}\u00a0€ tout compris : verre, pose et déplacement. Ou appelez le <a href="{TEL_LIEN}">{TEL}</a>.</p>'''
     data = json.dumps({"prix":{k:p for k,_n,_d,p in RESA["verres"]},"m2_min":RESA["m2_min"],"taux":RESA["taux"],"forfait":RESA["forfait"],"min":RESA["minimum"],"deux":RESA["deux_a"],"max":RESA["max_cote"],"acompte":RESA["acompte"],"dep":[[n,l,p] for n,l,p in RESA["deplacement"]]}, ensure_ascii=False)
     h += f'''<section><div class="wrap resa">
 {grille}
+<p class="reprise" id="reprise" hidden>Nous avons gardé votre demande. <button type="button" id="effacer">Recommencer à zéro</button></p>
+<form name="demande-incomplete" data-netlify="true" netlify-honeypot="adresse_web" hidden><input name="nom"><input name="telephone"><input name="email"><input name="resume"><input name="adresse_web"></form>
 <form id="resa" class="resa-form" name="reservation-vitre" method="POST" action="/reservation-vitre/merci/" data-netlify="true" netlify-honeypot="adresse_web" enctype="multipart/form-data" data-grille='{e(data)}'>
   <input type="hidden" name="form-name" value="reservation-vitre">
   <p class="cache"><label>Ne pas remplir : <input name="adresse_web"></label></p>
   <input type="hidden" name="prix_estime" id="prix_estime">
   <input type="hidden" name="detail_calcul" id="detail_calcul">
 
-  <fieldset class="etape"><legend><span>1</span> Votre verre</legend>
-    <p class="aide">Prix immédiat pour les verres simples. Double vitrage et miroir : sur devis, envoyez quand même vos photos et vos mesures, nous vous répondons avec un prix.</p>
-    <div class="grille-verres">{verres}</div>
+  <fieldset class="etape"><legend><span>1</span> Vos coordonnées</legend>
+    <div class="coord">
+      <label>Prénom<input name="nom" id="nom" autocomplete="given-name" required></label>
+      <label>Téléphone<input type="tel" name="telephone" id="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label class="large">E-mail (facultatif)<input type="email" name="email" id="email" autocomplete="email" inputmode="email"></label>
+    </div>
+    <p class="aide petit">Si vous ne finissez pas, nous gardons votre demande et nous pouvons vous rappeler. Vos réponses restent aussi sur ce téléphone pour reprendre plus tard.</p>
   </fieldset>
 
-  <fieldset class="etape"><legend><span>2</span> Les mesures, à peu près</legend>
+  <fieldset class="etape"><legend><span>2</span> Votre verre</legend>
+    <p class="aide">Prix immédiat pour les verres simples. Double vitrage et miroir : sur devis, envoyez quand même vos photos et vos mesures, nous vous répondons avec un prix.</p>
+    <div class="grille-verres">{verres}</div>
+    <div class="coord">
+      <label>Où est le verre ?<select name="emplacement" id="emplacement" required><option value="">Choisir…</option><option>Fenêtre</option><option>Porte-fenêtre</option><option>Porte</option><option>Vitrine de commerce</option><option>Imposte (au-dessus d'une porte)</option><option>Marquise ou verrière</option><option>Cloison ou pare-douche</option><option>Autre</option></select></label>
+      <label>Ou décrivez (facultatif)<input name="emplacement_detail" placeholder="ex. porte de cuisine"></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="etape"><legend><span>3</span> Les mesures, à peu près</legend>
     <p class="aide">Mesurez le verre en centimètres. Une mesure à peu près suffit : nous apportons toujours un verre un peu plus grand et nous le coupons sur place à la bonne taille.</p>
     <div class="mesures">
       <label>Largeur (cm)<input type="number" name="largeur_cm" id="largeur" inputmode="numeric" min="5" max="400" step="1" placeholder="ex. 60" required></label>
@@ -867,28 +885,26 @@ def page_reservation():
     <p class="prix-detail" id="prix-detail">Indiquez vos mesures pour voir le prix.</p>
   </div>
 
-  <fieldset class="etape"><legend><span>3</span> Les photos (obligatoires)</legend>
+  <fieldset class="etape"><legend><span>4</span> Les photos (obligatoires)</legend>
     <div class="photos">
       <label class="photo-zone"><input type="file" name="photo_verre" id="photo" accept="image/*" required><span class="photo-btn">📷 Photo du verre</span><small>La vitre en entier, avec le cadre</small><img id="apercu-photo" alt="" hidden></label>
       <label class="photo-zone"><input type="file" name="photo_acces" id="photo_acces" accept="image/*" required><span class="photo-btn">🪜 Photo de l'accès</span><small>Escalier, couloir, ou la fenêtre vue de loin</small><img id="apercu-photo_acces" alt="" hidden></label>
     </div>
-    <label class="acces">Où se trouve le verre ?<select name="acces" required>
-      <option value="">Choisir…</option><option>Rez-de-chaussée</option><option>Étage avec ascenseur</option><option>Étage sans ascenseur</option><option>En hauteur, il faut une échelle</option><option>Vitrine de commerce</option></select></label>
+    <label class="acces">Accès<select name="acces" required>
+      <option value="">Choisir…</option><option>Rez-de-chaussée</option><option>Étage avec ascenseur</option><option>Étage sans ascenseur</option><option>En hauteur, il faut une échelle</option></select></label>
   </fieldset>
 
-  <fieldset class="etape"><legend><span>4</span> Votre créneau</legend>
+  <fieldset class="etape"><legend><span>5</span> Votre créneau</legend>
     <div class="jours" id="jours" role="radiogroup" aria-label="Jour du rendez-vous"></div>
     <input type="hidden" name="jour" id="jour">
     <div class="creneaux">{creneaux}</div>
     <p class="aide">Nous vous appelons pour confirmer l'heure exacte.</p>
   </fieldset>
 
-  <fieldset class="etape"><legend><span>5</span> Vos coordonnées</legend>
+  <fieldset class="etape"><legend><span>6</span> L'adresse</legend>
     <div class="coord">
-      <label>Prénom et nom<input name="nom" autocomplete="name" required></label>
-      <label>Téléphone<input type="tel" name="telephone" autocomplete="tel" inputmode="tel" required></label>
       <label class="large">Adresse de l'intervention<input name="adresse" autocomplete="street-address" required></label>
-      <label>Ville<input name="ville" autocomplete="address-level2" required></label>
+      <label class="large">Ville<input name="ville" autocomplete="address-level2" required></label>
       <label class="large">Étage, code d'entrée, précisions (facultatif)<textarea name="message" rows="3"></textarea></label>
     </div>
   </fieldset>
@@ -916,7 +932,7 @@ def page_reservation():
 def page_merci():
     chemin = "/reservation-vitre/merci/"
     h = tete("Demande reçue | Miroiterie Winter", "Votre demande de rendez-vous est bien reçue.", chemin, robots="noindex")
-    h += hero("C'est envoyé", "Merci, votre demande est bien reçue.", "Nous regardons vos photos et nous vous appelons pour confirmer le rendez-vous. Pour une urgence, appelez-nous directement.", facts=False)
+    h += hero("C'est envoyé", "Merci, votre demande est bien reçue.", "Nous regardons vos photos et nous vous appelons pour confirmer le rendez-vous. Pour une urgence, appelez-nous directement.", facts=False, cta=None)
     h += pied()
     ecrire(chemin, h)
 
