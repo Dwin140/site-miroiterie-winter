@@ -86,9 +86,9 @@
       // marquise/verrière ou 4 verres et plus = demi-journée (le créneau suivant doit être libre, pas de 18h – 20h).
       var du=DUREE(), i=PLAGES.indexOf(r.value), occupe=function(c){return PRIS.some(function(x){return x[0]===jourChamp.value&&x[1]===c;});};
       var bloque=du===2?(i!==0||PLAGES.some(occupe)):du===1?(i===PLAGES.length-1||(i>=0&&occupe(PLAGES[i+1]))):false;
-      var pris=passe||(!/^Dès que possible/.test(r.value)&&(occupe(r.value)||bloque));
+      var urg=/^Dès que possible/.test(r.value), reel=!urg&&occupe(r.value), pris=passe||(!urg&&(reel||bloque));
       r.disabled=pris; r.parentElement.classList.toggle('pris',pris);
-      var sp=r.parentElement.querySelector('span'); if(sp){if(!sp.dataset.t)sp.dataset.t=sp.textContent; sp.textContent=pris?sp.dataset.t+(passe?' · passé':' · déjà réservé'):sp.dataset.t;}
+      var sp=r.parentElement.querySelector('span'); if(sp){if(!sp.dataset.t)sp.dataset.t=sp.textContent; sp.textContent=pris?sp.dataset.t+(passe?' · passé':reel?' · déjà réservé':' · indisponible'):sp.dataset.t;} // « indisponible » = trop court pour ce chantier (rien n'est réservé)
       if(pris&&r.checked){r.checked=false;perdu=true;} if(!pris&&!libre)libre=r;
     });
     if(perdu&&libre) libre.checked=true;
