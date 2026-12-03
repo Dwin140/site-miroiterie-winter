@@ -409,15 +409,16 @@ def bloc_avis():
   <p class="zone" id="zone"><b>Zone d'intervention :</b> {zone_liens()} et toute l'Île-de-France : {", ".join(f'<a href="/{d["slug"]}/">{e(d["nom"])} ({d["num"]})</a>' for d in DEPARTEMENTS)}.</p>
 </div></section>'''
 
-def hero(eyebrow, h1, lead, facts=True, sms=False):
+def hero(eyebrow, h1, lead, facts=True, sms=False, portrait=False):
     f = f'''<div class="facts"><span><b>{NOTE} ★</b> {NB_AVIS} avis Google</span><span><b>24h/24</b> 7 jours sur 7</span><span><b>Devis</b> immédiat</span></div>''' if facts else ""
-    return f'''<div class="hero"><div class="wrap">
+    por = '''<figure class="portrait"><picture><source srcset="/images/portrait-dwinter.webp" type="image/webp"><img src="/images/portrait-dwinter.jpg" alt="Dwinter, vitrier de la Miroiterie Winter, dessiné en style manga, une plaque de verre à la main" width="760" height="760" fetchpriority="high" decoding="async"></picture><figcaption>Dwinter, votre vitrier</figcaption></figure>''' if portrait else ""
+    return f'''<div class="hero{' avec-portrait' if portrait else ''}"><div class="wrap">
   <p class="eyebrow">{e(eyebrow)}</p>
   <h1>{e(h1)}</h1>
   <p class="lead">{e(lead)}</p>
   <div class="row"><a class="btn" href="{TEL_LIEN}">{ICON_TEL} Appeler maintenant</a><a class="num" href="{TEL_LIEN}">{TEL}</a></div>
   {f'<p class="sms-ligne"><a class="btn-sms" href="{SMS_LIEN}">{ICON_SMS} Envoyer une photo de la casse par SMS</a></p>' if sms else ""}
-  {f}
+  {f}{por}
 </div></div>
 '''
 
@@ -460,7 +461,7 @@ def bloc_casse():
     from urllib.parse import quote
     cases = "".join(f'<a class="casse-case" href="{SMS_LIEN}?&body={quote(m)}"><span class="casse-ico" aria-hidden="true">{i}</span><b>{e(t)}</b></a>' for i,t,m in CASSE)
     return f'''<section class="casse"><div class="wrap">
-  <div><p class="eyebrow">Montrez-nous la casse</p><h2>Une photo, et on vous dit le prix.</h2></div>
+  <div class="casse-tete"><img class="casse-avatar" src="/images/portrait-dwinter-visage.jpg" alt="" width="200" height="200" loading="lazy" decoding="async"><div><p class="eyebrow">Montrez-nous la casse</p><h2>Une photo, et on vous dit le prix.</h2></div></div>
   <ol class="casse-etapes"><li><span>1</span>Touchez votre problème</li><li><span>2</span>Envoyez la photo par SMS</li><li><span>3</span>Devis immédiat</li></ol>
   <div class="casse-grille">{cases}</div>
 </div></section>
@@ -473,7 +474,7 @@ def page_accueil():
     ld = [ENTREPRISE, faq_ld(FAQ_ACCUEIL), {"@context":"https://schema.org","@type":"WebSite","name":"Miroiterie Winter","alternateName":["Miroiterie Winter Rosny-sous-Bois","miroiterie-winter.fr"],"url":DOMAINE+"/","publisher":{"@id":DOMAINE+"/#entreprise"}}]
     h = tete("Miroiterie Winter | Vitrier à Rosny-sous-Bois 24h/24", "Miroiterie Winter, vitrier à Rosny-sous-Bois (93) 24h/24 : vitre cassée, double vitrage, miroirs, parois de douche, fenêtres. Devis immédiat au 07 83 38 68 24.", "/", ld)
     h += hero("Vitrier · Miroitier · Serrurier à Rosny-sous-Bois", "Vitre cassée ? On intervient 24h/24.",
-              "Vitrier à Rosny-sous-Bois : urgence casse, miroirs sur mesure, crédences, parois de douche, fenêtres et volets. Devis immédiat et remplacement le jour même dès que possible, partout en Île-de-France.")
+              "Vitrier à Rosny-sous-Bois : urgence casse, miroirs sur mesure, crédences, parois de douche, fenêtres et volets. Devis immédiat et remplacement le jour même dès que possible, partout en Île-de-France.", portrait=True)
     h += bloc_casse()
     h += f'''<section id="services"><div class="wrap">
   <div><p class="eyebrow">Nos services</p><h2>Verre, miroir, fenêtres et serrurerie</h2></div>
