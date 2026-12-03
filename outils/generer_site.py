@@ -409,7 +409,17 @@ def bloc_avis():
   <p class="zone" id="zone"><b>Zone d'intervention :</b> {zone_liens()} et toute l'Île-de-France : {", ".join(f'<a href="/{d["slug"]}/">{e(d["nom"])} ({d["num"]})</a>' for d in DEPARTEMENTS)}.</p>
 </div></section>'''
 
-def hero(eyebrow, h1, lead, facts=True, sms=False, portrait=False):
+def bouton_cta(cta):
+    """Deuxième bouton du bandeau (demande de Dwinter 03/12/2026) : devis en ligne avec prix pour la vitrerie / casse,
+    demande de devis sur mesure par SMS (photo + mesures, sans prix) pour les autres services."""
+    from urllib.parse import quote
+    if cta == "resa":
+        return '<a class="btn-cta" href="/reservation-vitre/"><span aria-hidden="true">🧮</span> Vitre cassée : devis en ligne, dès 170\u00a0€</a>'
+    if cta == "devis":
+        return f'<a class="btn-cta" href="{SMS_LIEN}?&body={quote("Bonjour, je voudrais un devis sur mesure. Voici la photo et les mesures :")}"><span aria-hidden="true">📷</span> Demander un devis : photo + mesures</a>'
+    return ""
+
+def hero(eyebrow, h1, lead, facts=True, sms=False, portrait=False, cta="resa"):
     f = f'''<div class="facts"><span><b>{NOTE} ★</b> {NB_AVIS} avis Google</span><span><b>24h/24</b> 7 jours sur 7</span><span><b>Devis</b> immédiat</span></div>''' if facts else ""
     por = ""
     fond = '<div class="hero-portrait" aria-hidden="true"></div>' if portrait else ""
@@ -417,7 +427,7 @@ def hero(eyebrow, h1, lead, facts=True, sms=False, portrait=False):
   <p class="eyebrow">{e(eyebrow)}</p>
   <h1>{e(h1)}</h1>
   <p class="lead">{e(lead)}</p>
-  <div class="row"><a class="btn" href="{TEL_LIEN}">{ICON_TEL} Appeler maintenant</a><a class="num" href="{TEL_LIEN}">{TEL}</a></div>
+  <div class="row"><a class="btn" href="{TEL_LIEN}">{ICON_TEL} Appeler maintenant</a>{bouton_cta(cta)}<a class="num" href="{TEL_LIEN}">{TEL}</a></div>
   {f'<p class="sms-ligne"><a class="btn-sms" href="{SMS_LIEN}">{ICON_SMS} Envoyer une photo de la casse par SMS</a></p>' if sms else ""}
   {f}{por}
 </div></div>
@@ -460,7 +470,7 @@ CASSE = [
 
 def bloc_casse():
     from urllib.parse import quote
-    cases = "".join(f'<a class="casse-case" href="{SMS_LIEN}?&body={quote(m)}"><span class="casse-ico" aria-hidden="true">{i}</span><b>{e(t)}</b></a>' for i,t,m in CASSE)
+    cases = "".join(f'<a class="casse-case" href="{"/reservation-vitre/" if t == "Vitre cassée" else SMS_LIEN + "?&body=" + quote(m)}"><span class="casse-ico" aria-hidden="true">{i}</span><b>{e(t)}</b>{"<small>Devis en ligne</small>" if t == "Vitre cassée" else ""}</a>' for i,t,m in CASSE)
     return f'''<section class="casse"><div class="wrap">
   <div><p class="eyebrow">Montrez-nous la casse</p><h2>Une photo, et on vous dit le prix.</h2></div>
   <ol class="casse-etapes"><li><span>1</span>Touchez votre problème</li><li><span>2</span>Envoyez la photo par SMS</li><li><span>3</span>Devis immédiat</li></ol>
@@ -528,7 +538,7 @@ def page_service(s):
     h = tete(s["titre"] + " | Miroiterie Winter" if len(s["titre"]) < 50 else s["titre"], s["desc"], chemin, ld,
              og_image=f'/images/{s["image"]}.jpg' if s.get("image") else "/images/avant-apres-vitre-cassee-nuit.jpg")
     h += '<div class="wrap">' + fil([("Accueil","/"),(s["court"],chemin)]) + '</div>'
-    h += hero("Miroiterie Winter · Rosny-sous-Bois et Île-de-France", s["h1"], s["intro"])
+    h += hero("Miroiterie Winter · Rosny-sous-Bois et Île-de-France", s["h1"], s["intro"], cta="devis")
     blocs = "".join(f'<div class="bloc"><h2>{e(t)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></div>' for t,l in s["blocs"])
     visuel = f'<figure class="visuel">{img(s["image"], "Exemple de réalisation Miroiterie Winter : " + s["court"].lower())}</figure>' if s.get("image") else ""
     h += f'<section><div class="wrap"><div class="deux{" avec-image" if visuel else ""}"><div class="blocs">{blocs}</div>{visuel}</div></div></section>'
@@ -580,7 +590,7 @@ def page_pose(key):
     ld = [ENTREPRISE, svc, fil_ld(ariane), faq_ld(S["faq"])]
     h = tete(S["titre"], S["desc"], chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if S["image"] else "/images/avant-apres-vitre-cassee-nuit.jpg")
     h += '<div class="wrap">' + fil(ariane) + '</div>'
-    h += hero("Urgence · Miroiterie Winter · Île-de-France" if key == "urgences" else "Miroiterie Winter · Île-de-France", S["h1"], S["lead"], sms=key == "urgences")
+    h += hero("Urgence · Miroiterie Winter · Île-de-France" if key == "urgences" else "Miroiterie Winter · Île-de-France", S["h1"], S["lead"], sms=key == "urgences", cta="resa" if key == "urgences" else "devis")
     blocs = "".join(f'<div class="bloc"><h2>{e(t)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></div>' for t,l in S["blocs"])
     image = f'<div class="bloc">{img(S["image"][0], S["image"][1])}</div>' if S["image"] else ""
     galerie = bloc_galerie(S)
@@ -621,7 +631,7 @@ def page_pose_ville(key, vv):
     desc = f'{S["court"]} {an} ({cp}) : {quoi}. Devis immédiat au {TEL}.'
     h = tete(titre, desc, chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if key == "chatieres" else "/images/avant-apres-vitre-cassee-nuit.jpg")
     h += '<div class="wrap">' + fil(ariane) + '</div>'
-    h += hero(f"Miroiterie Winter · {n}", f'{S["court"]} {an}', S["lead"], sms=key == "urgences")
+    h += hero(f"Miroiterie Winter · {n}", f'{S["court"]} {an}', S["lead"], sms=key == "urgences", cta="resa" if key == "urgences" else "devis")
     liste = "".join(f"<li>{e(x)}</li>" for x in S["blocs"][0][1])
     etapes = "".join(f"<li>{e(x)}</li>" for x in S["blocs"][1][1])
     autres = "".join(f'<a href="/{S["slug"]}/{o[0]}/">{e(S["court"])} {e(o[1])}</a>' for o in VILLES_POSE if o[0] != vs)
@@ -736,7 +746,7 @@ def page_realisations():
     ld = [ENTREPRISE, fil_ld([("Accueil","/"),("Réalisations",chemin)])]
     h = tete("Réalisations avant / après | Miroiterie Winter, vitrier Rosny", "Photos avant / après de nos chantiers : vitre cassée, baie vitrée, porte-fenêtre, fenêtre PVC, miroir sur mesure. Miroiterie Winter, vitrier à Rosny-sous-Bois.", chemin, ld)
     h += '<div class="wrap">' + fil([("Accueil","/"),("Réalisations",chemin)]) + '</div>'
-    h += hero("Nos chantiers", "Réalisations avant / après", "Quelques chantiers récents en Île-de-France. Suivez-nous sur Instagram pour voir les nouveaux.", facts=False)
+    h += hero("Nos chantiers", "Réalisations avant / après", "Quelques chantiers récents en Île-de-France. Suivez-nous sur Instagram pour voir les nouveaux.", facts=False, cta=None)
     cartes = "".join(f'<figure class="real">{img(f, "Avant / après : " + t)}<figcaption><b>{e(t)}</b><span>{e(d)}</span></figcaption></figure>' for f,t,d in REALISATIONS)
     h += f'<section><div class="wrap"><div class="galerie">{cartes}</div><p><a class="lien-fort" href="{INSTAGRAM}" rel="noopener" target="_blank">Plus de réalisations sur Instagram →</a></p></div></section>'
     h += pied()
@@ -820,7 +830,7 @@ def page_reservation():
              f"Vitre simple cassée : choisissez votre verre, envoyez une photo, voyez le prix tout de suite et réservez votre créneau. Dès {mini} € fourni et posé.", chemin, ld)
     h += '<div class="wrap">' + fil(ariane) + '</div>'
     h += hero("Réservation en ligne · Verre simple", f"Votre vitre remplacée, dès {mini} €.",
-              "Verre clair, imprimé, cathédrale, G200, dépoli ou armé : nous le coupons sur place aux bonnes mesures. Choisissez votre verre, envoyez une photo, voyez le prix et réservez votre créneau.")
+              "Verre clair, imprimé, cathédrale, G200, dépoli ou armé : nous le coupons sur place aux bonnes mesures. Choisissez votre verre, envoyez une photo, voyez le prix et réservez votre créneau.", cta=None)
     verres = "".join(f'''<label class="choix-verre"><input type="radio" name="type_verre" value="{e(n)}" data-cle="{k}" required{" checked" if k=="clair" else ""}><span><b>{e(n)}</b><small>{e(d)}</small></span></label>''' for k,n,d,_p in RESA["verres"])
     creneaux = "".join(f'<label class="choix-creneau"><input type="radio" name="creneau" value="{e(c)}" required{" checked" if i==0 else ""}><span>{e(c)}</span></label>' for i,c in enumerate(RESA["creneaux"]))
     from urllib.parse import quote
@@ -922,7 +932,7 @@ def page_reservation():
 def page_merci():
     chemin = "/reservation-vitre/merci/"
     h = tete("Demande reçue | Miroiterie Winter", "Votre demande de rendez-vous est bien reçue.", chemin, robots="noindex")
-    h += hero("C'est envoyé", "Merci, votre demande est bien reçue.", "Nous regardons vos photos et nous vous appelons pour confirmer le rendez-vous. Pour une urgence, appelez-nous directement.", facts=False)
+    h += hero("C'est envoyé", "Merci, votre demande est bien reçue.", "Nous regardons vos photos et nous vous appelons pour confirmer le rendez-vous. Pour une urgence, appelez-nous directement.", facts=False, cta=None)
     h += pied()
     ecrire(chemin, h)
 

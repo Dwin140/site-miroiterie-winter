@@ -400,3 +400,8 @@ footer .lien-avis{color:#ffb07f}
 .reprise[hidden]{display:none}
 .reprise button{font:inherit;color:var(--lien);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;margin-left:6px}
 .choix-verre span{align-content:start}
+/* Deuxième bouton du bandeau : devis en ligne (vitrerie) ou devis sur mesure (autres services) */
+.btn-cta{display:inline-flex;align-items:center;gap:.5em;font-family:var(--display);font-weight:800;font-size:1.05rem;color:#fff;text-decoration:none;padding:.75em 1.1em;border-radius:12px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:2px solid rgba(255,194,158,.85);box-shadow:0 0 18px rgba(232,96,28,.25)}
+.btn-cta:hover{background:rgba(255,255,255,.2)}
+.hero .row .num{flex-basis:100%}
+.casse-case small{font-family:var(--body);font-weight:600;font-size:.78rem;opacity:.95}
