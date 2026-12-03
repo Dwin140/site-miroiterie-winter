@@ -13,4 +13,12 @@ async function codeMarchand() {
   const moi = await appel("/me");
   return (moi && (moi.merchant_profile && moi.merchant_profile.merchant_code)) || (moi && moi.merchant_code);
 }
-module.exports = { appel, codeMarchand, ACOMPTE, LIEN_SECOURS };
+// Mode test à 1 € : seulement sur le téléphone de Dwinter, activé depuis sa page privée (cookie secret, 24 h).
+const MONTANT_TEST = 1;
+const jetonTest = () => require("crypto").createHash("sha256").update("test-1-euro|" + (process.env.ADMIN_CLE || "").trim()).digest("hex");
+function modeTest(event) {
+  if (!(process.env.ADMIN_CLE || "").trim()) return false;
+  const c = (event.headers && (event.headers.cookie || event.headers.Cookie)) || "";
+  return c.split(/;\s*/).some((x) => x === "mw_test=" + jetonTest());
+}
+module.exports = { appel, codeMarchand, ACOMPTE, LIEN_SECOURS, MONTANT_TEST, jetonTest, modeTest };
