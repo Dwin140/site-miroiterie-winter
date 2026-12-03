@@ -765,7 +765,7 @@ RESA = dict(
   minimum=170,
   deux_a=200,      # cm : 2 compagnons dès ce côté
   max_cote=250,
-  acompte=0.5,     # prépaiement demandé après la réservation (lien SumUp)
+  acompte=170,     # acompte fixe après la réservation (un seul lien SumUp à 170 €, choix de Dwinter 03/12/2026)
   # Déplacement selon le code postal (aller-retour depuis Rosny : carburant, camion, temps de route)
   deplacement=[("Rosny-sous-Bois",["93110"],20),
                ("Moins de 10 km",["93130","93250","93100","94120","93140","93170","93230","93220","93340","93360","93330","94170","94130","94300","94160","93260","93310","93190","93390","93160","93320","93000","93500","94340","94100","94210","94360","75020","75019","75012","75011"],30),
@@ -901,7 +901,7 @@ def page_reservation():
   <h2>Merci, votre demande est bien reçue.</h2>
   <p>Nous regardons vos photos et nous vous appelons pour confirmer le rendez-vous.</p>
   <p class="merci-prix" id="merci-prix"></p>
-  <div class="prepaiement" id="prepaiement"><h3>Prépaiement</h3><p id="merci-acompte">Acompte de {round(RESA["acompte"]*100)} % à régler pour bloquer votre créneau, le reste à la fin de l'intervention.</p>
+  <div class="prepaiement" id="prepaiement"><h3>Prépaiement</h3><p id="merci-acompte">Acompte de {RESA["acompte"]} € à régler pour bloquer votre créneau, le reste à la fin de l'intervention.</p>
   {f'<a class="btn" href="{SUMUP_LIEN}" rel="noopener" target="_blank">Payer l\'acompte en ligne</a><small>Paiement sécurisé par carte bancaire avec SumUp.</small>' if SUMUP_LIEN else '<small>Nous vous envoyons le lien de paiement par SMS quand nous confirmons le rendez-vous.</small>'}</div>
   <a class="btn btn-bleu" href="{TEL_LIEN}">{ICON_TEL} {TEL}</a>
 </div>
