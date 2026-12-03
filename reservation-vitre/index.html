@@ -47,9 +47,10 @@
   <a class="choix-grand" href="sms:+33783386824?&body=Bonjour%2C%20j%27ai%20un%20verre%20%C3%A0%20remplacer.%20Voici%20la%20photo%20et%20les%20mesures%20%3A"><span class="choix-ico" aria-hidden="true">💬</span><b>Envoyer une photo par SMS</b><span>Envoyez la photo et les mesures, nous vous répondons avec le prix.</span></a>
 </div>
 <p class="aide centre">Dès 170 € tout compris : verre, pose et déplacement. Vous préférez l'e-mail ? <a class="lien-mail" href="mailto:miroiterie.winter@gmail.com?subject=Demande%20de%20devis&body=Bonjour%2C%0A%0AJe%20voudrais%20un%20devis.%0AMa%20ville%20%3A%0ACe%20qu%27il%20faut%20faire%20%3A%0AMesures%20approximatives%20%3A%0A%0AJe%20joins%20les%20photos%20%28le%20verre%20ou%20l%27%C3%A9l%C3%A9ment%2C%20et%20l%27acc%C3%A8s%29.%0A%0AMon%20t%C3%A9l%C3%A9phone%20%3A%0A"><span aria-hidden="true">✉️</span> Devis par e-mail</a>. Ou appelez le <a href="tel:+33783386824">07 83 38 68 24</a>.</p>
+<p class="mode-test" id="mode-test" hidden>🧪 MODE TEST activé sur ce téléphone : l'acompte sera de 1&nbsp;€ (les clients paient 170&nbsp;€).</p>
 <p class="reprise" id="reprise" hidden>Nous avons gardé votre demande. <button type="button" id="effacer">Recommencer à zéro</button></p>
 <form name="demande-incomplete" data-netlify="true" netlify-honeypot="adresse_web" hidden><input name="nom"><input name="telephone"><input name="email"><input name="resume"><input name="adresse_web"></form>
-<form id="resa" class="resa-form" name="reservation-vitre" method="POST" action="/reservation-vitre/merci/" data-netlify="true" netlify-honeypot="adresse_web" enctype="multipart/form-data" data-grille='{&quot;prix&quot;: {&quot;clair&quot;: 70, &quot;imprime&quot;: 85, &quot;depoli&quot;: 95, &quot;arme&quot;: 120, &quot;inconnu&quot;: 85, &quot;double&quot;: null, &quot;miroir&quot;: null}, &quot;m2_min&quot;: 0.25, &quot;taux&quot;: 70, &quot;forfait&quot;: 70, &quot;min&quot;: 170, &quot;deux&quot;: 200, &quot;max&quot;: 250, &quot;acompte&quot;: 170, &quot;dep&quot;: [[1, 20], [6, 30], [12, 40], [18, 50], [24, 60], [30, 70], [40, 80], [50, 90], [60, 100], [999, 115]]}'>
+<form id="resa" class="resa-form" name="reservation-vitre" method="POST" action="/reservation-vitre/merci/" data-netlify="true" netlify-honeypot="adresse_web" enctype="multipart/form-data" data-grille='{&quot;prix&quot;: {&quot;clair&quot;: 70, &quot;imprime&quot;: 85, &quot;depoli&quot;: 95, &quot;arme&quot;: 120, &quot;inconnu&quot;: 85, &quot;double&quot;: null, &quot;miroir&quot;: null}, &quot;m2_min&quot;: 0.25, &quot;taux&quot;: 70, &quot;forfait&quot;: 70, &quot;min&quot;: 170, &quot;deux&quot;: 200, &quot;max&quot;: 250, &quot;acompte&quot;: 170, &quot;dep&quot;: [[1, 20], [6, 30], [12, 40], [18, 50], [24, 60], [30, 70], [40, 80], [50, 90], [60, 100], [999, 115]], &quot;haut&quot;: 40}'>
   <input type="hidden" name="form-name" value="reservation-vitre">
   <p class="cache"><label>Ne pas remplir : <input name="adresse_web"></label></p>
   <input type="hidden" name="prix_estime" id="prix_estime">
@@ -71,6 +72,7 @@
     <div class="coord">
       <label>Où est le verre ?<select name="emplacement" id="emplacement" required><option value="">Choisir…</option><option>Fenêtre</option><option>Porte-fenêtre</option><option>Porte</option><option>Vitrine de commerce</option><option>Imposte (au-dessus d'une porte)</option><option>Marquise ou verrière</option><option>Cloison ou pare-douche</option><option>Autre</option></select></label>
       <label>Ou décrivez (facultatif)<input name="emplacement_detail" placeholder="ex. porte de cuisine"></label>
+      <label class="large" id="bloc-hauteur" hidden>À quelle hauteur est le verre, à peu près ?<select name="hauteur_sol" id="hauteur_sol"><option value="">Choisir…</option><option>À hauteur d'homme (moins de 2 m)</option><option>2 à 3 m</option><option>3 à 4 m</option><option>Plus de 4 m</option></select></label>
     </div>
   </fieldset>
 
@@ -80,7 +82,7 @@
       <label>Largeur (cm)<input type="number" name="largeur_cm" id="largeur" inputmode="numeric" min="5" max="400" step="1" placeholder="ex. 60" required></label>
       <label>Hauteur (cm)<input type="number" name="hauteur_cm" id="hauteur" inputmode="numeric" min="5" max="400" step="1" placeholder="ex. 100" required></label>
       <label class="large">Ville de l'intervention<input name="ville_intervention" id="cp" list="liste-villes" autocomplete="address-level2" placeholder="ex. Rosny-sous-Bois ou 93110" required><datalist id="liste-villes"></datalist></label>
-      <label>Nombre de verres<select name="nombre_verres" id="nombre"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></label>
+      <label>Nombre de verres<select name="nombre_verres" id="nombre"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option></select></label>
     </div>
   </fieldset>
 
