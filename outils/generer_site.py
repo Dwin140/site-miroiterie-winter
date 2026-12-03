@@ -883,6 +883,7 @@ def page_reservation():
       <label class="large" id="bloc-hauteur" hidden>À quelle hauteur est le verre, à peu près ?<select name="hauteur_sol" id="hauteur_sol"><option value="">Choisir…</option><option>À hauteur d'homme (moins de 2 m)</option><option>2 à 3 m</option><option>3 à 4 m</option><option>Plus de 4 m</option></select></label>
       <label class="large" id="bloc-arc" hidden>Combien de verres ont un bout arrondi (en arc) ?<select name="verres_arrondis" id="arcs"><option value="0">Aucun, tous droits</option>{"".join(f'<option value="{i}">{i}</option>' for i in range(1,21))}</select></label>
       <label class="large">Faut-il un trou dans le verre ?<select name="trou" id="trou"><option value="">Non</option><option value="chatiere">Oui, pour une chatière</option><option value="clim">Oui, pour une clim ou un tuyau</option></select></label>
+      <p class="aide petit large" id="aide-trou" hidden>Le trou est fait sur place : vous nous montrez l'endroit le jour de l'intervention.</p>
     </div>
   </fieldset>
 
