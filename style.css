@@ -190,10 +190,12 @@ body{background:radial-gradient(1100px 600px at 90% 6%,var(--halo1) 0%,transpare
 /* En-tête en verre, avec un fin reflet argenté en bas */
 header.top{background:var(--entete);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:0}
 header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#c3cad6 20%,#ffffff 50%,#c3cad6 80%,transparent)}
-header.top .logo{background:#fff;border-radius:10px;padding:3px 6px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.top nav a,:root:not([data-theme="light"]) header.top a.tel{color:#eef1f5}}
 :root[data-theme="dark"] header.top nav a,:root[data-theme="dark"] header.top a.tel{color:#eef1f5}
 header.top nav{border-top-color:var(--line)}
+/* Logo sans fond blanc : version claire en mode sombre */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.top .logo img{content:url(/images/logo-entete-clair.png)}}
+:root[data-theme="dark"] header.top .logo img{content:url(/images/logo-entete-clair.png)}
 
 /* Bandeau : dégradé marine → acier, avec deux reflets de miroir */
 .hero{background:linear-gradient(135deg,#0f2447 0%,#1d3d70 45%,#4a5d7d 75%,#9aa6b8 100%);position:relative;overflow:hidden}
@@ -281,19 +283,3 @@ footer .lien-avis{color:#ffb07f}
   .casse-case:first-child .casse-ico{animation:clin 5s ease-in-out 2s infinite}
 }
 
-/* Portrait manga de Dwinter dans le bandeau de l'accueil */
-.portrait{margin:8px 0 0;position:relative;justify-self:center;width:min(100%,340px)}
-.portrait img{display:block;width:100%;height:auto;border-radius:22px;border:1px solid rgba(160,190,255,.45);box-shadow:0 0 0 6px rgba(255,255,255,.06),0 0 40px rgba(90,130,255,.45),0 24px 50px rgba(0,0,0,.45)}
-.portrait figcaption{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);white-space:nowrap;background:var(--orange);color:#fff;font-family:var(--display);font-weight:800;font-size:.95rem;padding:6px 14px;border-radius:999px;box-shadow:0 8px 20px rgba(232,96,28,.45)}
-.hero.avec-portrait .wrap{padding-bottom:64px}
-@media (min-width:900px){
-  .hero.avec-portrait .wrap{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);column-gap:48px;align-items:center}
-  .hero.avec-portrait .wrap>*{grid-column:1}
-  .hero.avec-portrait .portrait{grid-column:2;grid-row:1/span 6;margin:0;width:100%;max-width:380px}
-}
-@media (prefers-reduced-motion:no-preference){
-  @keyframes flotte{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-  .portrait img{animation:flotte 6s ease-in-out infinite}
-}
-.casse-tete{display:flex;align-items:center;gap:14px}
-.casse-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:3px solid #fff;box-shadow:0 0 0 2px var(--orange),0 8px 18px rgba(22,50,95,.25)}
