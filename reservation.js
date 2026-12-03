@@ -113,7 +113,7 @@
       var pr=parseInt(prixChamp.value,10);
       $('merci-prix').textContent=(pr?'Prix annoncé : '+pr+' € · ':'')+jourChamp.value+', '+(f.querySelector('input[name="creneau"]:checked')||{}).value;
       if(!pr){ $('prepaiement').hidden=true; $('merci-prix').textContent='Devis : nous regardons vos photos et nous vous répondons rapidement. Créneau souhaité : '+jourChamp.value+', '+(f.querySelector('input[name="creneau"]:checked')||{}).value; }
-      if(pr){var ac=Math.min(pr,G.acompte);$('merci-acompte').textContent='Acompte à régler : '+ac+' € pour bloquer votre créneau.'+(pr>ac?' Le reste ('+(pr-ac)+'\u00a0€) à la fin de l\'intervention.':'');}
+      if(pr){var ac=Math.min(pr,G.acompte);$('merci-acompte').textContent='Vous pouvez payer l\'acompte de '+ac+' € maintenant pour bloquer votre créneau, ou plus tard quand nous vous appelons.'+(pr>ac?' Le reste ('+(pr-ac)+'\u00a0€) se paie à la fin de l\'intervention.':'');}
       m.focus(); m.scrollIntoView({behavior:'smooth',block:'start'});
     }).catch(function(){
       btn.disabled=false; btn.textContent='Réserver mon rendez-vous';

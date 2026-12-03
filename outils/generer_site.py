@@ -921,11 +921,11 @@ def page_reservation():
   <p class="aide petit">Vos informations servent uniquement à préparer l'intervention. Le prix change seulement si les photos montrent autre chose : dans ce cas, nous vous appelons avant de venir.</p>
 </form>
 <div class="resa-merci" id="merci" hidden tabindex="-1">
-  <p class="eyebrow">C'est envoyé</p>
-  <h2>Merci, votre demande est bien reçue.</h2>
+  <p class="eyebrow">✓ C'est envoyé</p>
+  <h2>Votre demande est envoyée. C'est terminé de votre côté.</h2>
   <p>Nous regardons vos photos et nous vous appelons pour confirmer le rendez-vous.</p>
   <p class="merci-prix" id="merci-prix"></p>
-  <div class="prepaiement" id="prepaiement"><h3>Prépaiement</h3><p id="merci-acompte">Acompte de {RESA["acompte"]} € à régler pour bloquer votre créneau, le reste à la fin de l'intervention.</p>
+  <div class="prepaiement" id="prepaiement"><h3>Acompte (facultatif maintenant)</h3><p id="merci-acompte">Acompte de {RESA["acompte"]} € à régler pour bloquer votre créneau, le reste à la fin de l'intervention.</p>
   {f'<a class="btn" href="{SUMUP_LIEN}" rel="noopener" target="_blank">Payer l\'acompte en ligne</a><small>Paiement sécurisé par carte bancaire avec SumUp.</small>' if SUMUP_LIEN else '<small>Nous vous envoyons le lien de paiement par SMS quand nous confirmons le rendez-vous.</small>'}</div>
   <a class="btn btn-bleu" href="{TEL_LIEN}">{ICON_TEL} {TEL}</a>
 </div>
