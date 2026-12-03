@@ -29,6 +29,7 @@ Il n'est pas développeur : réponses courtes, simples, sans jargon. Toujours fi
 
 ## Design system
 - Couleurs : bleu marine `#16325f` (bandeau, titres), orange `#e8601c` (boutons d'appel, petites étiquettes, étoiles, bloc urgence), fond crème `#faf8f4`, blanc `#ffffff` pour les cartes, texte `#1d232c`, texte secondaire `#5b6472`, traits `#e3ded5`. Mode sombre déjà prévu dans les variables CSS de `index.html`.
+- Style « Verre & miroir » (choisi le 03/12/2026) : bandeau en dégradé marine → gris acier avec reflets de miroir, en-tête et cartes en verre dépoli (fond translucide + flou), photos dans un cadre blanc avec ombre, pied de page marine. Bloc en fin de `style.css`.
 - Polices : Archivo (titres, gras 700-800, souvent en MAJUSCULES) et Public Sans (texte). Sur les flyers imprimés, l'équivalent est Anton + Barlow.
 - Logo : `images/logo-entete.png` (en-tête), `images/icone-512.png` et favicons (trois fenêtres avec triangles orange, « MIROITERIE WINTER / VITRIER SERRURIER »).
 - Structure de la page : en-tête blanc (logo + téléphone) → bandeau bleu (accroche « Vitre cassée ? On intervient 24h/24. », bouton orange « Appeler maintenant », chiffres clés) → grille des services (la case « Urgence vitre cassée » en orange) → avant / après → avis Google + zone d'intervention → bandeau orange de contact → pied de page.
