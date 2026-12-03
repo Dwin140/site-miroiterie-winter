@@ -784,8 +784,8 @@ RESA = dict(
   deux_a=200,      # cm : 2 compagnons dès ce côté
   max_cote=250,
   hauteur=40,      # € par verre dès que le travail est en hauteur (marquise, verrière, échelle) : risque + accès (demande de Dwinter du 03/12/2026)
-  arrondi=30,      # € par verre de marquise/verrière dont le bout est arrondi (en arc) : découpe courbe (demande du 03/12/2026, montant proposé par Claude)
-  trou={"chatiere":90,"clim":60},  # € pour percer le verre simple (1 trou) : chatière / clim ou tuyau (prix de base proposés par Claude, 03/12/2026)
+  arrondi=20,      # € par verre de marquise/verrière dont le bout est arrondi (en arc) : découpe courbe (montant de Dwinter, 03/12/2026)
+  trou={"chatiere":70,"clim":70},  # € pour percer le verre simple (1 trou) : chatière / clim ou tuyau (montants de Dwinter, 03/12/2026)
   marge_marquise=0.30,  # +30 % sur tout le prix pour les marquises et verrières, invisible pour le client (demande du 03/12/2026)
   acompte=170,     # acompte fixe après la réservation (un seul lien SumUp à 170 €, choix de Dwinter 03/12/2026)
   # Déplacement selon la VILLE (demande de Dwinter du 03/12/2026 : Massy est plus près que Saint-Germain-lès-Arpajon,
