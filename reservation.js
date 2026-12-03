@@ -24,13 +24,13 @@
     var s=Math.max(l*h/1e4,G.m2_min), c=Math.max(l,h)>=G.deux?2:1;
     var t=Math.max(1,Math.ceil((0.5+n*(0.25+0.5*s))*2)/2), verre=n*s*pm, pose=t*G.taux*c;
     var tps=(t+' h').replace('.5',' h 30').replace(' h 30 h',' h 30');
-    var lignes='Verre '+Math.round(verre)+' € · pose '+tps+(c===2?' à 2':'')+' '+Math.round(pose)+' € · intervention '+G.forfait+' €';
-    if(!z){var sans=Math.ceil((verre+pose+G.forfait)/5)*5;montant.textContent=Math.max(G.min,sans)+' € + déplacement';detail.textContent=dim+' · '+lignes+' · indiquez le code postal pour le déplacement';prixChamp.value='';detailChamp.value='';return;}
+    var lignes='Verre '+Math.round(verre)+' € · pose ('+tps+(c===2?' à 2':'')+') '+Math.round(pose)+' € · intervention '+G.forfait+' €';
+    if(!z){var sans=Math.ceil((verre+pose+G.forfait)/5)*5;montant.textContent=Math.max(G.min,sans)+' € + déplacement';detail.textContent=dim+' · indiquez le code postal pour le déplacement';prixChamp.value='';detailChamp.value='';return;}
     var total=Math.max(G.min,Math.ceil((verre+pose+G.forfait+z[2])/5)*5);
     montant.textContent=total+' €';
-    detail.textContent=dim+' · '+lignes+' · déplacement '+z[2]+' €';
+    detail.textContent=dim+(c===2?' · 2 compagnons':'');
     prixChamp.value=total+' € (acompte '+Math.min(total,G.acompte)+' €)';
-    detailChamp.value=dim+' · '+(s*n).toFixed(2)+' m² · '+lignes+' · déplacement ('+z[0]+') '+z[2]+' €'+(c===2?' · 2 compagnons':'');
+    detailChamp.value=dim+' · '+(s*n).toFixed(2)+' m² · '+lignes+' · déplacement ('+z[0]+') '+z[2]+' €'+(c===2?' · 2 compagnons':'')+' · total arrondi aux 5 € supérieurs : '+total+' €';
   }
   f.addEventListener('input',calcul); f.addEventListener('change',calcul); calcul();
 
