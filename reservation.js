@@ -24,6 +24,7 @@
     for(i=0;i<VILLES.length;i++){if(norm(VILLES[i][0]).indexOf(n)===0)return null;} // encore en train d'écrire
     return n.length<3?null:false; // ville inconnue (hors Île-de-France ou mal écrite)
   }
+  function acompteDe(p){return p<=(G.seuil||340)?Math.min(p,G.acompte):Math.ceil(p/2/5)*5;} // 170 € jusqu'à 340 €, sinon la moitié
   function depl(km){for(var i=0;i<G.dep.length;i++){if(km<=G.dep[i][0])return G.dep[i][1];}return G.dep[G.dep.length-1][1];}
   function calcul(){
     var l=parseFloat($('largeur').value)||0, h=parseFloat($('hauteur').value)||0, n=parseInt($('nombre').value,10)||1, cp=($('cp').value||'').trim();
@@ -49,7 +50,7 @@
     var dp=depl(z[2]), total=Math.max(G.min,Math.ceil((verre+pose+G.forfait+dp+maj+arc+tr)*(1+marge)/5)*5);
     montant.textContent=total+' €';
     detail.textContent=dim+(c===2?' · 2 compagnons':'');
-    prixChamp.value=total+' € (acompte '+Math.min(total,G.acompte)+' €)';
+    prixChamp.value=total+' € (acompte '+acompteDe(total)+' €)';
     detailChamp.value=dim+' · '+(s*n).toFixed(2)+' m² · '+lignes+' · déplacement ('+z[0]+' '+z[1]+', '+Math.round(z[2])+' km de Rosny) '+dp+' €'+(c===2?' · 2 compagnons':'')+(marge?' · marge marquise/verrière +'+Math.round(marge*100)+' % sur le tout':'')+' · total arrondi aux 5 € supérieurs : '+total+' €';
   }
   f.addEventListener('input',calcul); f.addEventListener('change',calcul); calcul();
@@ -153,7 +154,7 @@
       var pr=parseInt(prixChamp.value,10);
       $('merci-prix').textContent=(pr?'Prix annoncé : '+pr+' € · ':'')+jourChamp.value+', '+(f.querySelector('input[name="creneau"]:checked')||{}).value;
       if(!pr){ $('prepaiement').hidden=true; $('merci-titre').textContent='Votre demande est envoyée.'; $('merci-prix').textContent='Devis : nous regardons vos photos et nous vous rappelons avec un prix. Créneau souhaité : '+jourChamp.value+', '+(f.querySelector('input[name="creneau"]:checked')||{}).value; }
-      if(pr){var ac=TEST?1:Math.min(pr,G.acompte); if($('merci-ac'))$('merci-ac').textContent=ac; if($('btn-payer'))$('btn-payer').href='/.netlify/functions/payer?ref='+encodeURIComponent($('reference').value); $('merci-acompte').textContent='Votre créneau est réservé dès le paiement. Sans acompte, il n\'est pas réservé.'+(pr>ac?' Le reste ('+(pr-ac)+'\u00a0€) se paie à la fin de l\'intervention.':'');}
+      if(pr){var ac=TEST?1:acompteDe(pr); if($('merci-ac'))$('merci-ac').textContent=ac; if($('btn-payer'))$('btn-payer').href='/.netlify/functions/payer?ref='+encodeURIComponent($('reference').value)+'&p='+pr; $('merci-acompte').textContent='Votre créneau est réservé dès le paiement. Sans acompte, il n\'est pas réservé.'+(pr>ac?' Le reste ('+(pr-ac)+'\u00a0€) se paie à la fin de l\'intervention.':'');}
       m.focus(); m.scrollIntoView({behavior:'smooth',block:'start'});
     }).catch(function(){
       btn.disabled=false; btn.textContent='Réserver mon rendez-vous';
