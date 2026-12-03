@@ -34,20 +34,20 @@ exports.handler = async (event) => {
   const html = `<div style="font-family:Arial,sans-serif;font-size:15px;color:#1d232c;max-width:560px">
 <p style="color:#e8601c;font-weight:bold;text-transform:uppercase;font-size:12px;letter-spacing:.05em">Miroiterie Winter · Demande reçue</p>
 <h2 style="color:#16325f;margin:6px 0 12px">Bonjour ${esc(prenom)}, votre demande est bien reçue.</h2>
-<p>Nous regardons vos photos et nous vous appelons pour confirmer l'heure du rendez-vous.</p>
+<p>Nous regardons vos photos.${prix ? " <b>Votre rendez-vous sera réservé dès le paiement de l'acompte</b> : sans acompte, le créneau n'est pas réservé." : ""} Nous vous appelons ensuite pour fixer l'heure.</p>
 <table style="border-collapse:collapse;width:100%;margin:12px 0">${lignes.map(([k, v]) => `<tr><td style="padding:6px 8px;border-bottom:1px solid #e3ded5;color:#5b6472;white-space:nowrap">${esc(k)}</td><td style="padding:6px 8px;border-bottom:1px solid #e3ded5"><b>${esc(v)}</b></td></tr>`).join("")}</table>
-${acompte ? `<p><b>Pour confirmer votre rendez-vous, réglez l'acompte de ${acompte} €</b>${prix > acompte ? ` (le reste, ${prix - acompte} €, se paie à la fin de l'intervention)` : ""} :</p>
+${acompte ? `<p><b>Pour réserver votre rendez-vous, réglez l'acompte de ${acompte} €</b>${prix > acompte ? ` (le reste, ${prix - acompte} €, se paie à la fin de l'intervention)` : ""} :</p>
 <p><a href="${SUMUP}" style="display:inline-block;background:#e8601c;color:#fff;text-decoration:none;font-weight:bold;padding:12px 20px;border-radius:8px">Payer l'acompte de ${acompte} €</a></p>
 <p style="color:#5b6472;font-size:13px">Paiement sécurisé par carte avec SumUp. Vous recevez le reçu de paiement par e-mail.</p>` : ""}
 <p>Une question ? Appelez-nous au <a href="${TEL_LIEN}" style="color:#16325f;font-weight:bold">${TEL}</a> ou répondez à cet e-mail.</p>
 <p style="color:#5b6472;font-size:13px">Miroiterie Winter · 141 rue du Général Leclerc, 93110 Rosny-sous-Bois · miroiterie-winter.fr</p></div>`;
-  const texte = `Bonjour ${prenom}, votre demande est bien reçue.\nNous regardons vos photos et nous vous appelons pour confirmer l'heure du rendez-vous.\n\n${lignes.map(([k, v]) => `${k} : ${v}`).join("\n")}\n\n${acompte ? `Pour confirmer votre rendez-vous, réglez l'acompte de ${acompte} € : ${SUMUP}\n\n` : ""}Une question ? ${TEL}\nMiroiterie Winter, 141 rue du Général Leclerc, 93110 Rosny-sous-Bois`;
+  const texte = `Bonjour ${prenom}, votre demande est bien reçue.\nNous regardons vos photos.${prix ? " Votre rendez-vous sera réservé dès le paiement de l'acompte : sans acompte, le créneau n'est pas réservé." : ""} Nous vous appelons ensuite pour fixer l'heure.\n\n${lignes.map(([k, v]) => `${k} : ${v}`).join("\n")}\n\n${acompte ? `Pour réserver votre rendez-vous, réglez l'acompte de ${acompte} € : ${SUMUP}\n\n` : ""}Une question ? ${TEL}\nMiroiterie Winter, 141 rue du Général Leclerc, 93110 Rosny-sous-Bois`;
 
   const r = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: { "api-key": process.env.BREVO_API_KEY, "content-type": "application/json", accept: "application/json" },
     body: JSON.stringify({ sender: EXPEDITEUR, replyTo: EXPEDITEUR, to: [{ email: to, name: d.nom || to }],
-      subject: "Votre demande de rendez-vous · Miroiterie Winter", htmlContent: html, textContent: texte }),
+      subject: prix ? "Dernière étape : réglez l'acompte pour réserver · Miroiterie Winter" : "Votre demande de devis · Miroiterie Winter", htmlContent: html, textContent: texte }),
   });
   if (!r.ok) console.log("Brevo a refusé l'envoi :", r.status, await r.text());
   return { statusCode: 200, body: "ok" };
