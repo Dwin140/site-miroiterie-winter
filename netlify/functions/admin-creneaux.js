@@ -3,10 +3,16 @@
 // « Supprimer » = retirer une demande (client qui ne paie pas). Adresse : /.netlify/functions/admin-creneaux?cle=XXX
 // (XXX = variable ADMIN_CLE dans Netlify).
 const { lire, ecrire, URGENCE } = require("../lib/creneaux");
+const page = (corps, code) => ({ statusCode: code || 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
+  body: `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Réservations en ligne</title>
+<style>body{font-family:system-ui,sans-serif;margin:16px;color:#1d232c;background:#faf8f4}h1{color:#16325f;font-size:1.3rem}button{color:#fff;border:0;border-radius:8px;padding:12px;font-weight:bold;width:100%;font-size:16px}.err{color:#b3261e;font-weight:bold}</style></head><body><h1>Réservations en ligne</h1>${corps}</body></html>` });
 const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 exports.handler = async (event) => {
-  const cle = (event.queryStringParameters || {}).cle || "";
-  if (!process.env.ADMIN_CLE || cle !== process.env.ADMIN_CLE) return { statusCode: 403, body: "Accès refusé." };
+  const cle = ((event.queryStringParameters || {}).cle || "").trim();
+  const attendu = (process.env.ADMIN_CLE || "").trim();
+  if (!attendu) return page("<p>La variable ADMIN_CLE n'est pas encore active sur le site. Vérifiez qu'elle existe dans Netlify (portée « Functions »), puis relancez un déploiement.</p>", 403);
+  if (cle !== attendu) return page(`${cle ? '<p class="err">Mot de passe incorrect. Attention aux majuscules.</p>' : ""}
+<form method="get"><label>Mot de passe<br><input name="cle" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" style="font-size:18px;padding:10px;width:100%;box-sizing:border-box;margin:6px 0 12px"></label><button style="background:#e8601c">Entrer</button></form>`, cle ? 403 : 200);
   let l = await lire(event), msg = "";
   if (event.httpMethod === "POST") {
     const q = new URLSearchParams(event.body || ""), id = q.get("id"), action = q.get("action");
