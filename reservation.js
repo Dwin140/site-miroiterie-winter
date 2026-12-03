@@ -15,20 +15,22 @@
   function calcul(){
     var l=parseFloat($('largeur').value)||0, h=parseFloat($('hauteur').value)||0, n=parseInt($('nombre').value,10)||1, cp=($('cp').value||'').trim();
     var v=f.querySelector('input[name="type_verre"]:checked'), cle=v?v.getAttribute('data-cle'):'clair', nomV=v?v.value:'Verre';
-    var tab=G.prix[cle], z=zone(cp);
-    if(!l||!h){montant.textContent='dès '+G.prix.clair[0]+' €';detail.textContent='Indiquez vos mesures pour voir le prix.';prixChamp.value='';detailChamp.value='';return;}
-    if(!tab){montant.textContent='Sur devis';detail.textContent=nomV+' '+l+' × '+h+' cm : nous regardons vos photos et nous vous répondons avec un devis.';prixChamp.value='Sur devis';detailChamp.value=nomV+' '+l+' x '+h+' cm, '+n+' élément(s), CP '+cp;return;}
-    var cote=Math.max(l,h), i=-1;
-    for(var k=0;k<G.tranches.length;k++){if(cote<=G.tranches[k][0]){i=k;break;}}
-    if(i<0||z===false){montant.textContent='Sur devis';detail.textContent=(i<0?'Verre de plus de 2,50 m':'Hors Île-de-France')+' : envoyez quand même votre demande, nous vous appelons avec le prix.';prixChamp.value='Sur devis';detailChamp.value=nomV+' '+l+' x '+h+' cm, '+n+' verre(s), CP '+cp;return;}
-    var unite=tab[i], verres=unite+(n-1)*arrondi5(unite*G.sup);
-    var txt=nomV+' '+l+' × '+h+' cm'+(n>1?', '+n+' verres':'')+(G.tranches[i][1]===2?' · 2 compagnons':'');
-    if(!z){montant.textContent=verres+' € + déplacement';detail.textContent=txt+' · indiquez le code postal pour le déplacement';prixChamp.value='';detailChamp.value='';return;}
-    var total=verres+z[2];
+    var pm=G.prix[cle], z=zone(cp), dim=nomV+' '+l+' × '+h+' cm'+(n>1?', '+n+' verres':'');
+    var devis=function(t){montant.textContent='Sur devis';detail.textContent=t;prixChamp.value='Sur devis';detailChamp.value=dim+', CP '+cp;};
+    if(!l||!h){montant.textContent='dès '+G.min+' €';detail.textContent='Indiquez vos mesures pour voir le prix.';prixChamp.value='';detailChamp.value='';return;}
+    if(!pm) return devis(dim+' : nous regardons vos photos et nous vous répondons avec un devis.');
+    if(Math.max(l,h)>G.max) return devis('Verre de plus de 2,50 m : envoyez quand même votre demande, nous vous appelons avec le prix.');
+    if(z===false) return devis('Hors Île-de-France : envoyez quand même votre demande, nous vous appelons avec le prix.');
+    var s=Math.max(l*h/1e4,G.m2_min), c=Math.max(l,h)>=G.deux?2:1;
+    var t=Math.max(1,Math.ceil((0.5+n*(0.25+0.5*s))*2)/2), verre=n*s*pm, pose=t*G.taux*c;
+    var tps=(t+' h').replace('.5',' h 30').replace(' h 30 h',' h 30');
+    var lignes='Verre '+Math.round(verre)+' € · pose '+tps+(c===2?' à 2':'')+' '+Math.round(pose)+' € · intervention '+G.forfait+' €';
+    if(!z){var sans=Math.ceil((verre+pose+G.forfait)/5)*5;montant.textContent=Math.max(G.min,sans)+' € + déplacement';detail.textContent=dim+' · '+lignes+' · indiquez le code postal pour le déplacement';prixChamp.value='';detailChamp.value='';return;}
+    var total=Math.max(G.min,Math.ceil((verre+pose+G.forfait+z[2])/5)*5);
     montant.textContent=total+' €';
-    detail.textContent=txt+' : '+verres+' € · déplacement ('+z[0]+') : '+z[2]+' €';
+    detail.textContent=dim+' · '+lignes+' · déplacement '+z[2]+' €';
     prixChamp.value=total+' € (acompte '+arrondi5(total*G.acompte)+' €)';
-    detailChamp.value=txt+' · verre(s) fourni(s) et posé(s) '+verres+' € + déplacement '+z[0]+' '+z[2]+' €';
+    detailChamp.value=dim+' · '+(s*n).toFixed(2)+' m² · '+lignes+' · déplacement ('+z[0]+') '+z[2]+' €'+(c===2?' · 2 compagnons':'');
   }
   f.addEventListener('input',calcul); f.addEventListener('change',calcul); calcul();
 
