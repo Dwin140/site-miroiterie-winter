@@ -131,6 +131,7 @@
     ev.preventDefault(); calcul();
     if(!f.reportValidity()) return;
     btn.disabled=true; btn.textContent='Envoi en cours…'; etat.textContent='';
+    $('reference').value='R'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();
     var data=new FormData(f);
     Promise.all(['photo','photo_acces'].map(function(id){return reduites[id]||Promise.resolve(null);})).then(function(ph){
       if(ph[0]) data.set('photo_verre',ph[0]);
@@ -143,7 +144,7 @@
       var pr=parseInt(prixChamp.value,10);
       $('merci-prix').textContent=(pr?'Prix annoncé : '+pr+' € · ':'')+jourChamp.value+', '+(f.querySelector('input[name="creneau"]:checked')||{}).value;
       if(!pr){ $('prepaiement').hidden=true; $('merci-titre').textContent='Votre demande est envoyée.'; $('merci-prix').textContent='Devis : nous regardons vos photos et nous vous rappelons avec un prix. Créneau souhaité : '+jourChamp.value+', '+(f.querySelector('input[name="creneau"]:checked')||{}).value; }
-      if(pr){var ac=Math.min(pr,G.acompte); if($('merci-ac'))$('merci-ac').textContent=ac; $('merci-acompte').textContent='Votre créneau est réservé dès le paiement. Sans acompte, il n\'est pas réservé.'+(pr>ac?' Le reste ('+(pr-ac)+'\u00a0€) se paie à la fin de l\'intervention.':'');}
+      if(pr){var ac=Math.min(pr,G.acompte); if($('merci-ac'))$('merci-ac').textContent=ac; if($('btn-payer'))$('btn-payer').href='/.netlify/functions/payer?ref='+encodeURIComponent($('reference').value); $('merci-acompte').textContent='Votre créneau est réservé dès le paiement. Sans acompte, il n\'est pas réservé.'+(pr>ac?' Le reste ('+(pr-ac)+'\u00a0€) se paie à la fin de l\'intervention.':'');}
       m.focus(); m.scrollIntoView({behavior:'smooth',block:'start'});
     }).catch(function(){
       btn.disabled=false; btn.textContent='Réserver mon rendez-vous';

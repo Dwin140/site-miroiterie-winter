@@ -853,6 +853,7 @@ def page_reservation():
   <p class="cache"><label>Ne pas remplir : <input name="adresse_web"></label></p>
   <input type="hidden" name="prix_estime" id="prix_estime">
   <input type="hidden" name="detail_calcul" id="detail_calcul">
+  <input type="hidden" name="reference" id="reference">
 
   <fieldset class="etape"><legend><span>1</span> Vos coordonnées</legend>
     <div class="coord">
@@ -921,7 +922,7 @@ def page_reservation():
   <h2 id="merci-titre">Dernière étape : payez l'acompte pour réserver votre créneau.</h2>
   <p class="merci-prix" id="merci-prix"></p>
   <div class="prepaiement" id="prepaiement">
-  {f'<a class="btn btn-payer" href="{SUMUP_LIEN}" rel="noopener" target="_blank"><span>💳 Payer l\'acompte de <span id="merci-ac">{RESA["acompte"]}</span>&nbsp;€</span></a><small>Paiement sécurisé par carte bancaire avec SumUp.</small>' if SUMUP_LIEN else '<small>Nous vous envoyons le lien de paiement par SMS.</small>'}
+  {f'<a class="btn btn-payer" id="btn-payer" href="{SUMUP_LIEN}"><span>💳 Payer l\'acompte de <span id="merci-ac">{RESA["acompte"]}</span>&nbsp;€</span></a><small>Paiement sécurisé par carte bancaire avec SumUp.</small>' if SUMUP_LIEN else '<small>Nous vous envoyons le lien de paiement par SMS.</small>'}
   <p id="merci-acompte">Votre créneau est réservé dès le paiement. Sans acompte, il n'est pas réservé. Le reste se paie à la fin de l'intervention.</p></div>
   <p class="aide" id="merci-intro">Si nous sommes encore sur une autre intervention à l'heure de votre créneau, nous vous appelons pour vous prévenir de notre heure d'arrivée.</p>
   <a class="btn btn-bleu" href="{TEL_LIEN}">{ICON_TEL} {TEL}</a>
@@ -936,7 +937,13 @@ def page_reservation():
 def page_merci():
     chemin = "/reservation-vitre/merci/"
     h = tete("Demande reçue | Miroiterie Winter", "Votre demande de rendez-vous est bien reçue.", chemin, robots="noindex")
-    h += hero("C'est envoyé", "Merci, votre demande est bien reçue.", "Nous regardons vos photos et nous vous appelons pour confirmer le rendez-vous. Pour une urgence, appelez-nous directement.", facts=False, cta=None)
+    h += hero("C'est envoyé", "Merci, votre demande est bien reçue.", "Nous regardons vos photos. Votre créneau est réservé dès le paiement de l'acompte. Pour une urgence, appelez-nous directement.", facts=False, cta=None)
+    h += pied()
+    ecrire(chemin, h)
+    # Page affichée par SumUp après le paiement de l'acompte (redirect_url de netlify/functions/payer.js)
+    chemin = "/reservation-vitre/paye/"
+    h = tete("Acompte payé | Miroiterie Winter", "Votre acompte est payé, votre rendez-vous est réservé.", chemin, robots="noindex")
+    h += hero("✓ Acompte payé", "Merci, votre rendez-vous est réservé.", f"Vous recevez la confirmation du rendez-vous et le reçu de paiement par e-mail. Le reste se paie à la fin de l'intervention. Si nous sommes encore sur une autre intervention à l'heure de votre créneau, nous vous appelons pour vous prévenir de notre heure d'arrivée.", facts=False, cta=None)
     h += pied()
     ecrire(chemin, h)
 

@@ -54,6 +54,7 @@
   <p class="cache"><label>Ne pas remplir : <input name="adresse_web"></label></p>
   <input type="hidden" name="prix_estime" id="prix_estime">
   <input type="hidden" name="detail_calcul" id="detail_calcul">
+  <input type="hidden" name="reference" id="reference">
 
   <fieldset class="etape"><legend><span>1</span> Vos coordonnées</legend>
     <div class="coord">
@@ -122,7 +123,7 @@
   <h2 id="merci-titre">Dernière étape : payez l'acompte pour réserver votre créneau.</h2>
   <p class="merci-prix" id="merci-prix"></p>
   <div class="prepaiement" id="prepaiement">
-  <a class="btn btn-payer" href="https://pay.sumup.com/p/s/XDQAHTFFK4" rel="noopener" target="_blank"><span>💳 Payer l'acompte de <span id="merci-ac">170</span>&nbsp;€</span></a><small>Paiement sécurisé par carte bancaire avec SumUp.</small>
+  <a class="btn btn-payer" id="btn-payer" href="https://pay.sumup.com/p/s/XDQAHTFFK4"><span>💳 Payer l'acompte de <span id="merci-ac">170</span>&nbsp;€</span></a><small>Paiement sécurisé par carte bancaire avec SumUp.</small>
   <p id="merci-acompte">Votre créneau est réservé dès le paiement. Sans acompte, il n'est pas réservé. Le reste se paie à la fin de l'intervention.</p></div>
   <p class="aide" id="merci-intro">Si nous sommes encore sur une autre intervention à l'heure de votre créneau, nous vous appelons pour vous prévenir de notre heure d'arrivée.</p>
   <a class="btn btn-bleu" href="tel:+33783386824"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg> 07 83 38 68 24</a>
