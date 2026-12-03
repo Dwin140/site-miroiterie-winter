@@ -45,7 +45,7 @@ ${l.length ? `<table>${lignes}</table>` : "<p>Aucune demande pour le moment.</p>
 <div class="test"><h2>Mon agenda iPhone</h2><p>Les rendez-vous payés arrivent tout seuls dans le Calendrier, avec un rappel la veille et 1 h avant. À faire une seule fois, sur l'iPhone :</p>
 <a class="btn-agenda" href="webcal://${esc((event.headers && event.headers.host) || "miroiterie-winter.fr")}/.netlify/functions/agenda?jeton=${jeton()}">📅 Ajouter à mon agenda iPhone</a></div>
 <div class="test"><h2>Mode test à 1 €</h2>${test
-  ? `<p><b>Activé sur ce téléphone.</b> Vous paierez 1 € au lieu de 170 €. Les clients, eux, paient toujours 170 €.</p>
+  ? `<p><b>Activé sur ce téléphone.</b> Vous paierez 1 € au lieu de l'acompte normal. Les clients, eux, paient l'acompte normal (170 €, ou la moitié au-dessus de 500 €).</p>
 <p><b>Important :</b> faites la réservation dans le même navigateur que cette page (ouvrez-la avec le bouton ci-dessous). Un bandeau « MODE TEST » doit apparaître en haut de la réservation.</p>
 <p><a class="btn-agenda" style="background:#e8601c;margin-bottom:10px" href="/reservation-vitre/">Faire une réservation test</a></p>
 <p>Connexion SumUp : ${await etatSumup()}</p><form method="post"><input type="hidden" name="action" value="test-off"><button style="background:#16325f">Désactiver le mode test</button></form>`

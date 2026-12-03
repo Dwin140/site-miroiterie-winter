@@ -5,7 +5,7 @@
 const { lire, ecrire, lireIncompletes, ecrireIncompletes } = require("../lib/creneaux");
 const { brevo, envoyer, esc, emailOk, cadre, tableau } = require("../lib/mail");
 const SITE = "https://miroiterie-winter.fr";
-const ACOMPTE = 170;
+const { acompteDe } = require("../lib/sumup");
 
 // Client parti sans finir : on garde son e-mail ; la fonction « relances » lui écrit 20 minutes après (demande de Dwinter, 03/12/2026).
 async function incomplete(event, d) {
@@ -56,7 +56,7 @@ exports.handler = async (event) => {
     ["Créneau souhaité", [d.jour, d.creneau].filter(Boolean).join(", ")],
     ["Prix annoncé", prix ? `${prix} €, verre, pose et déplacement compris` : "sur devis : nous regardons vos photos et nous vous répondons avec un prix"],
   ].filter((l) => l[1]);
-  const acompte = prix ? Math.min(prix, ACOMPTE) : 0;
+  const acompte = prix ? acompteDe(prix) : 0;
   const html = cadre("Demande reçue", `Bonjour ${esc(prenom)}, votre demande est bien reçue.`,
     `<p>${prix ? "<b>Votre créneau est réservé dès le paiement de l'acompte</b> : sans acompte, il n'est pas réservé." : "Nous regardons vos photos et nous vous rappelons avec un prix."}</p>${tableau(lignes)}
 ${acompte ? `<p><b>Pour réserver votre rendez-vous, réglez l'acompte de ${acompte} €</b>${prix > acompte ? ` (le reste, ${prix - acompte} €, se paie à la fin de l'intervention)` : ""} :</p>
