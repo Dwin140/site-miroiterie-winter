@@ -25,15 +25,18 @@ async function confirmation(r) {
   if (!r || !r.jour) return; // la réservation n'est pas encore arrivée : submission-created enverra l'e-mail
   const prenom = (r.nom || "").trim().split(/\s+/)[0];
   const quand = [r.jour, r.creneau].filter(Boolean).join(", ");
-  const lignes = [["Rendez-vous", quand], ["Adresse", r.adresse || r.ville], ["Prix annoncé", r.prix], ["Acompte payé", "170 €"]].filter((l) => l[1]);
-  if (emailOk(r.email)) await brevo(r.email.trim(), r.nom, "Rendez-vous confirmé · Miroiterie Winter",
+  const m = Number(r.paiement && r.paiement.montant) || 170;
+  const montant = (Number.isInteger(m) ? m : m.toFixed(2).replace(".", ",")) + " €";
+  const test = r.test ? "[TEST] " : "";
+  const lignes = [["Rendez-vous", quand], ["Adresse", r.adresse || r.ville], ["Prix annoncé", r.prix], ["Acompte payé", montant]].filter((l) => l[1]);
+  if (emailOk(r.email)) await brevo(r.email.trim(), r.nom, test + "Rendez-vous confirmé · Miroiterie Winter",
     cadre("Rendez-vous confirmé", `Merci ${esc(prenom)}, votre rendez-vous est réservé.`,
-      `<p>Nous avons bien reçu votre acompte de 170 €. Votre créneau est réservé.</p>${tableau(lignes)}
+      `<p>Nous avons bien reçu votre acompte de ${montant}. Votre créneau est réservé.</p>${tableau(lignes)}
 <p>Le reste se paie à la fin de l'intervention. Vous recevez le reçu de paiement de SumUp dans un e-mail séparé.</p>
 <p style="color:#5b6472;font-size:13px">Si nous sommes encore sur une autre intervention à l'heure de votre créneau, nous vous appelons pour vous prévenir de notre heure d'arrivée.</p>`),
-    `Merci ${prenom}, votre rendez-vous est réservé.\nNous avons bien reçu votre acompte de 170 €.\n\n${lignes.map(([k, v]) => `${k} : ${v}`).join("\n")}\n\nLe reste se paie à la fin de l'intervention.\n${TEL}`);
-  await brevo(EXPEDITEUR.email, "Miroiterie Winter", `Acompte reçu : ${r.nom || "client"}, ${quand}`,
+    `Merci ${prenom}, votre rendez-vous est réservé.\nNous avons bien reçu votre acompte de ${montant}.\n\n${lignes.map(([k, v]) => `${k} : ${v}`).join("\n")}\n\nLe reste se paie à la fin de l'intervention.\n${TEL}`);
+  await brevo(EXPEDITEUR.email, "Miroiterie Winter", `${test}Acompte reçu : ${r.nom || "client"}, ${quand}`,
     cadre("Acompte reçu", "Un client a payé l'acompte en ligne.", `${tableau([["Client", r.nom], ["Téléphone", r.telephone], ...lignes])}<p>Le créneau est bloqué automatiquement sur le site.</p>`),
-    `Acompte reçu (170 €) : ${r.nom}, ${r.telephone}, ${quand}, ${r.adresse || r.ville || ""}. Le créneau est bloqué automatiquement.`);
+    `${test}Acompte reçu (${montant}) : ${r.nom}, ${r.telephone}, ${quand}, ${r.adresse || r.ville || ""}. Le créneau est bloqué automatiquement.`);
 }
 module.exports = { brevo, envoyer: { confirmation }, esc, emailOk, cadre, tableau, TEL };
