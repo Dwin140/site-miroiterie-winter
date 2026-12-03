@@ -5,6 +5,8 @@
   var G=JSON.parse(f.getAttribute('data-grille'));
   var $=function(id){return document.getElementById(id);};
   var montant=$('prix-montant'), detail=$('prix-detail'), prixChamp=$('prix_estime'), detailChamp=$('detail_calcul');
+  // Mode test à 1 € (téléphone de Dwinter seulement, activé sur sa page privée) : bandeau + montant affiché 1 €.
+  var TEST=/(?:^|;\s*)mw_test_vue=1/.test(document.cookie); if(TEST&&$('mode-test'))$('mode-test').hidden=false;
   var arrondi5=function(x){return Math.round(x/5)*5;};
 
   // Villes d'Île-de-France : [nom, code postal, km depuis Rosny] (fichier /villes-idf.json)
@@ -26,6 +28,9 @@
   function calcul(){
     var l=parseFloat($('largeur').value)||0, h=parseFloat($('hauteur').value)||0, n=parseInt($('nombre').value,10)||1, cp=($('cp').value||'').trim();
     var v=f.querySelector('input[name="type_verre"]:checked'), cle=v?v.getAttribute('data-cle'):'clair', nomV=v?v.value:'Verre';
+    // Verre en hauteur (2 m et plus, marquise, verrière ou échelle) : supplément par verre compté dans le prix, sans le détailler au client.
+    var emp=$('emplacement').value, ech=(f.querySelector('select[name="acces"]')||{}).value||'', hs=$('hauteur_sol').value;
+    var haut=/Marquise/.test(emp)||/hauteur/i.test(ech)||/^(2|3|Plus)/.test(hs), maj=haut?n*(G.haut||40):0;
     var pm=G.prix[cle], z=zone(cp), dim=nomV+' '+l+' × '+h+' cm'+(n>1?', '+n+' verres':'');
     var devis=function(t){montant.textContent='Sur devis';detail.textContent=t;prixChamp.value='Sur devis';detailChamp.value=dim+', ville : '+cp;};
     if(!l||!h){montant.textContent='dès '+G.min+' €';detail.textContent='Indiquez vos mesures pour voir le prix.';prixChamp.value='';detailChamp.value='';return;}
@@ -35,9 +40,9 @@
     var s=Math.max(l*h/1e4,G.m2_min), c=Math.max(l,h)>=G.deux?2:1;
     var t=Math.max(1,Math.ceil((0.5+n*(0.25+0.5*s))*2)/2), verre=n*s*pm, pose=t*G.taux*c;
     var tps=(t+' h').replace('.5',' h 30').replace(' h 30 h',' h 30');
-    var lignes='Verre '+Math.round(verre)+' € · pose ('+tps+(c===2?' à 2':'')+') '+Math.round(pose)+' € · intervention '+G.forfait+' €';
-    if(!z){var sans=Math.ceil((verre+pose+G.forfait)/5)*5;montant.textContent=Math.max(G.min,sans)+' € + déplacement';detail.textContent=dim+' · choisissez votre ville pour le déplacement';prixChamp.value='';detailChamp.value='';return;}
-    var dp=depl(z[2]), total=Math.max(G.min,Math.ceil((verre+pose+G.forfait+dp)/5)*5);
+    var lignes='Verre '+Math.round(verre)+' € · pose ('+tps+(c===2?' à 2':'')+') '+Math.round(pose)+' € · intervention '+G.forfait+' €'+(maj?' · travail en hauteur'+(hs?' ('+hs+')':'')+' '+n+' × '+(G.haut||40)+' € = '+maj+' €':'');
+    if(!z){var sans=Math.ceil((verre+pose+G.forfait+maj)/5)*5;montant.textContent=Math.max(G.min,sans)+' € + déplacement';detail.textContent=dim+' · choisissez votre ville pour le déplacement';prixChamp.value='';detailChamp.value='';return;}
+    var dp=depl(z[2]), total=Math.max(G.min,Math.ceil((verre+pose+G.forfait+dp+maj)/5)*5);
     montant.textContent=total+' €';
     detail.textContent=dim+(c===2?' · 2 compagnons':'');
     prixChamp.value=total+' € (acompte '+Math.min(total,G.acompte)+' €)';
@@ -144,7 +149,7 @@
       var pr=parseInt(prixChamp.value,10);
       $('merci-prix').textContent=(pr?'Prix annoncé : '+pr+' € · ':'')+jourChamp.value+', '+(f.querySelector('input[name="creneau"]:checked')||{}).value;
       if(!pr){ $('prepaiement').hidden=true; $('merci-titre').textContent='Votre demande est envoyée.'; $('merci-prix').textContent='Devis : nous regardons vos photos et nous vous rappelons avec un prix. Créneau souhaité : '+jourChamp.value+', '+(f.querySelector('input[name="creneau"]:checked')||{}).value; }
-      if(pr){var ac=Math.min(pr,G.acompte); if($('merci-ac'))$('merci-ac').textContent=ac; if($('btn-payer'))$('btn-payer').href='/.netlify/functions/payer?ref='+encodeURIComponent($('reference').value); $('merci-acompte').textContent='Votre créneau est réservé dès le paiement. Sans acompte, il n\'est pas réservé.'+(pr>ac?' Le reste ('+(pr-ac)+'\u00a0€) se paie à la fin de l\'intervention.':'');}
+      if(pr){var ac=TEST?1:Math.min(pr,G.acompte); if($('merci-ac'))$('merci-ac').textContent=ac; if($('btn-payer'))$('btn-payer').href='/.netlify/functions/payer?ref='+encodeURIComponent($('reference').value); $('merci-acompte').textContent='Votre créneau est réservé dès le paiement. Sans acompte, il n\'est pas réservé.'+(pr>ac?' Le reste ('+(pr-ac)+'\u00a0€) se paie à la fin de l\'intervention.':'');}
       m.focus(); m.scrollIntoView({behavior:'smooth',block:'start'});
     }).catch(function(){
       btn.disabled=false; btn.textContent='Réserver mon rendez-vous';
