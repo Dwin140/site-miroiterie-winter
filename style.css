@@ -406,3 +406,4 @@ footer .lien-avis{color:#ffb07f}
 .btn-cta:hover{background:rgba(255,255,255,.2)}
 .hero .row .num{flex-basis:100%}
 .casse-case small{font-family:var(--body);font-weight:600;font-size:.78rem;opacity:.95}
+.lien-mail{color:var(--lien);font-weight:700}
