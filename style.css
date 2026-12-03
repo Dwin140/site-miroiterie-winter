@@ -387,3 +387,16 @@ footer .lien-avis{color:#ffb07f}
   @keyframes apparait{from{opacity:0;transform:scale(1.04)}to{transform:none}}
   .hero-portrait{animation:apparait 2.4s ease-out both}
 }
+.deux-choix{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choix-grand{display:grid;gap:6px;align-content:start;padding:18px 16px;border-radius:18px;text-decoration:none;color:var(--fg);background:var(--verre);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--verre-bord);box-shadow:var(--verre-ombre)}
+.choix-grand b{font-family:var(--display);font-size:1.1rem;line-height:1.15}
+.choix-grand span:last-child{color:var(--muted);font-size:.88rem}
+.choix-ligne{background:linear-gradient(140deg,#f07a3a,#d8540f);color:#fff;border-color:rgba(255,255,255,.35);box-shadow:0 12px 28px rgba(232,96,28,.35)}
+.choix-ligne span:last-child{color:#fff;opacity:.92}
+.choix-ico{font-size:1.8rem;line-height:1}
+@media (max-width:420px){.choix-grand{padding:14px 12px}.choix-grand b{font-size:1rem}}
+.centre{text-align:center}
+.reprise{padding:12px 16px;border-radius:12px;background:var(--verre);border:1px dashed var(--orange);font-weight:600;font-size:.93rem}
+.reprise[hidden]{display:none}
+.reprise button{font:inherit;color:var(--lien);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;margin-left:6px}
+.choix-verre span{align-content:start}
