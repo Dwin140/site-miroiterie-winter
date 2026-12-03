@@ -43,10 +43,10 @@
     if(z===false) return devis('Ville hors Île-de-France ou pas trouvée : choisissez-la dans la liste, ou envoyez quand même votre demande, nous vous appelons avec le prix.');
     var s=Math.max(l*h/1e4,G.m2_min), c=Math.max(l,h)>=G.deux?2:1;
     // Marquise/verrière : supplément par verre arrondi + marge de 30 % ; trou (chatière, clim) : prix de base. Rien de tout ça n'est détaillé au client.
-    var na=!mq?0:fo==='arrondi'?n:fo==='melange'?Math.min(parseInt($('arcs').value,10)||1,n):0, arc=na*(G.arc||20), tk=$('trou').value, _a=($('aide-trou')&&($('aide-trou').hidden=!tk)), tr=tk?((G.trou||{})[tk]||0):0, marge=mq?(G.marge||0.3):0;
+    var na=!mq?0:fo==='arrondi'?n:fo==='melange'?Math.min(parseInt($('arcs').value,10)||1,n):0, arc=na*(G.arc||10), tk=$('trou').value, _a=($('aide-trou')&&($('aide-trou').hidden=!tk)), tr=tk?((G.trou||{})[tk]||0):0, marge=mq?(G.marge||0.3):0;
     var t=Math.max(1,Math.ceil((0.5+n*(0.25+0.5*s))*2)/2), verre=n*s*pm, pose=t*G.taux*c;
     var tps=(t+' h').replace('.5',' h 30').replace(' h 30 h',' h 30');
-    var lignes='Verre '+Math.round(verre)+' € · pose ('+tps+(c===2?' à 2':'')+') '+Math.round(pose)+' € · intervention '+G.forfait+' €'+(maj?' · travail en hauteur'+(hs?' ('+hs+')':'')+' '+n+' × '+(G.haut||40)+' € = '+maj+' €':'')+(arc?' · '+na+' verre(s) arrondi(s) × '+(G.arc||20)+' € = '+arc+' €':'')+(tr?' · trou '+(tk==='chatiere'?'chatière':'clim/tuyau')+' '+tr+' €':'');
+    var lignes='Verre '+Math.round(verre)+' € · pose ('+tps+(c===2?' à 2':'')+') '+Math.round(pose)+' € · intervention '+G.forfait+' €'+(maj?' · travail en hauteur'+(hs?' ('+hs+')':'')+' '+n+' × '+(G.haut||40)+' € = '+maj+' €':'')+(arc?' · '+na+' verre(s) arrondi(s) × '+(G.arc||10)+' € = '+arc+' €':'')+(tr?' · trou '+(tk==='chatiere'?'chatière':'clim/tuyau')+' '+tr+' €':'');
     if(!z){var sans=Math.ceil((verre+pose+G.forfait+maj+arc+tr)*(1+marge)/5)*5;montant.textContent=Math.max(G.min,sans)+' € + déplacement';detail.textContent=dim+' · choisissez votre ville pour le déplacement';prixChamp.value='';detailChamp.value='';return;}
     var dp=depl(z[2]), total=Math.max(G.min,Math.ceil((verre+pose+G.forfait+dp+maj+arc+tr)*(1+marge)/5)*5);
     montant.textContent=total+' €';
