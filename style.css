@@ -376,18 +376,6 @@ footer .lien-avis{color:#ffb07f}
 .grille-prix tbody th small{display:block;color:var(--muted);font-weight:400;font-size:.78rem;white-space:normal}
 .grille-prix td:nth-child(2){color:var(--muted);font-family:var(--body);font-weight:600;font-size:.85rem}
 
-/* Portrait de Dwinter en transparence dans le bandeau de l'accueil (on le devine derrière le texte) */
-.hero-portrait{position:absolute;top:0;right:0;bottom:0;width:78%;pointer-events:none;
-  background:url(/images/portrait-dwinter-fond.jpg) 70% 12%/cover no-repeat;
-  background-image:image-set(url(/images/portrait-dwinter-fond.webp) type("image/webp"),url(/images/portrait-dwinter-fond.jpg) type("image/jpeg"));
-  opacity:.25;mix-blend-mode:screen;
-  -webkit-mask-image:linear-gradient(to left,#000 30%,rgba(0,0,0,.5) 60%,transparent 95%);mask-image:linear-gradient(to left,#000 30%,rgba(0,0,0,.5) 60%,transparent 95%)}
-@media (max-width:899px){.hero-portrait{width:100%;opacity:.38;background-position:62% 8%;-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.7) 45%,transparent 85%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.7) 45%,transparent 85%)}}
-@media (min-width:900px){.hero-portrait{width:52%;opacity:.3;background-position:center 18%}}
-@media (prefers-reduced-motion:no-preference){
-  @keyframes apparait{from{opacity:0;transform:scale(1.04)}to{transform:none}}
-  .hero-portrait{animation:apparait 2.4s ease-out both}
-}
 .deux-choix{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .choix-grand{display:grid;gap:6px;align-content:start;padding:18px 16px;border-radius:18px;text-decoration:none;color:var(--fg);background:var(--verre);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--verre-bord);box-shadow:var(--verre-ombre)}
 .choix-grand b{font-family:var(--display);font-size:1.1rem;line-height:1.15}
