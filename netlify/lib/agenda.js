@@ -2,7 +2,7 @@
 // 1) Calendrier « abonné » : lien webcal secret (jeton tiré de ADMIN_CLE), affiché sur la page privée, mis à jour tout seul.
 // 2) Fichier .ics joint à l'e-mail « Acompte reçu » : un appui → « Ajouter au calendrier » tout de suite.
 const crypto = require("crypto");
-const { URGENCE } = require("./creneaux");
+const { URGENCE, bloques } = require("./creneaux");
 const MOIS = ["janv", "févr", "mars", "avr", "mai", "juin", "juil", "août", "sept", "oct", "nov", "déc"];
 const jeton = () => crypto.createHash("sha256").update("agenda|" + (process.env.ADMIN_CLE || "").trim()).digest("hex").slice(0, 32);
 const p2 = (n) => String(n).padStart(2, "0");
@@ -17,10 +17,11 @@ function horaires(r) {
     const d = paris(t), f = paris(t + 2 * 36e5); return [fmt(d), fmt(f)];
   }
   const m = String(r.jour || "").match(/(\d{1,2})\s+([a-zéû]+)\.?\s+(\d{4})/i), h = String(r.creneau || "").match(/(\d{1,2})h\D+(\d{1,2})h/);
+  const b = bloques(r), f = b.length > 1 && String(b[b.length - 1]).match(/(\d{1,2})h\D+(\d{1,2})h/);
   if (!m || !h) return null;
   const mois = MOIS.findIndex((x) => m[2].toLowerCase().startsWith(x.slice(0, 3))) + 1;
   if (!mois) return null;
-  return [fmt([+m[3], mois, +m[1], +h[1], 0]), fmt([+m[3], mois, +m[1], +h[2], 0])];
+  return [fmt([+m[3], mois, +m[1], +h[1], 0]), fmt([+m[3], mois, +m[1], +(f || h)[2], 0])]; // chantier long : jusqu'à la fin du dernier créneau bloqué
 }
 const txt = (s) => String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
 const plier = (l) => { const o = []; while (Buffer.byteLength(l) > 74) { let n = 74; while (Buffer.byteLength(l.slice(0, n)) > 74) n--; o.push(l.slice(0, n)); l = " " + l.slice(n); } o.push(l); return o.join("\r\n"); };

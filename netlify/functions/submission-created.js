@@ -31,7 +31,7 @@ exports.handler = async (event) => {
   const email = (d.email || p.email || "").trim();
   const fiche = { ref, jour: d.jour, creneau: d.creneau, nom: d.nom, telephone: d.telephone, email,
     adresse: [d.adresse, d.ville || d.ville_intervention].filter(Boolean).join(", "), ville: d.ville || d.ville_intervention,
-    prix: d.prix_estime || "sur devis" };
+    prix: d.prix_estime || "sur devis", emplacement: d.emplacement || "", verres: parseInt(d.nombre_verres, 10) || 1 };
   let dejaPaye = false;
   try {
     if (d.jour && d.creneau) {

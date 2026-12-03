@@ -32,7 +32,8 @@
     // Verre en hauteur (2 m et plus, marquise, verrière ou échelle) : supplément par verre compté dans le prix, sans le détailler au client.
     var emp=$('emplacement').value, ech=(f.querySelector('select[name="acces"]')||{}).value||'', hs=$('hauteur_sol').value;
     var mq=/Marquise/.test(emp); $('bloc-hauteur').hidden=!mq; $('hauteur_sol').required=mq; if(!mq)$('hauteur_sol').value=''; // question posée seulement pour marquise ou verrière
-    $('bloc-arc').hidden=!mq; if(!mq)$('arcs').value='0';
+    var fo=$('forme').value; $('bloc-forme').hidden=!mq; $('forme').required=mq; if(!mq)$('forme').value='';
+    $('bloc-arc').hidden=!(mq&&fo==='melange');
     var haut=/Marquise/.test(emp)||/hauteur/i.test(ech)||/^(2|3|Plus)/.test(hs), maj=haut?n*(G.haut||40):0;
     var pm=G.prix[cle], z=zone(cp), dim=nomV+' '+l+' × '+h+' cm'+(n>1?', '+n+' verres':'');
     var devis=function(t){montant.textContent='Sur devis';detail.textContent=t;prixChamp.value='Sur devis';detailChamp.value=dim+', ville : '+cp;};
@@ -40,12 +41,14 @@
     if(!pm) return devis(dim+' : nous regardons vos photos et nous vous répondons avec un devis.');
     if(Math.max(l,h)>G.max) return devis('Verre de plus de 2,50 m : envoyez quand même votre demande, nous vous appelons avec le prix.');
     if(z===false) return devis('Ville hors Île-de-France ou pas trouvée : choisissez-la dans la liste, ou envoyez quand même votre demande, nous vous appelons avec le prix.');
-    var s=Math.max(l*h/1e4,G.m2_min), c=Math.max(l,h)>=G.deux?2:1;
+    // 2 compagnons : un côté de 2 m ou plus, toute marquise/verrière, ou 3 verres et plus de 1,50 × 1,50 m (demande de Dwinter du 03/12/2026).
+    var s=Math.max(l*h/1e4,G.m2_min), c=(Math.max(l,h)>=G.deux||mq||(n>=3&&Math.min(l,h)>=150))?2:1;
     // Marquise/verrière : supplément par verre arrondi + marge de 30 % ; trou (chatière, clim) : prix de base. Rien de tout ça n'est détaillé au client.
-    var na=mq?Math.min(parseInt($('arcs').value,10)||0,n):0, arc=na*(G.arc||20), tk=$('trou').value, _a=($('aide-trou')&&($('aide-trou').hidden=!tk)), tr=tk?((G.trou||{})[tk]||0):0, marge=mq?(G.marge||0.3):0;
-    var t=Math.max(1,Math.ceil((0.5+n*(0.25+0.5*s))*2)/2), verre=n*s*pm, pose=t*G.taux*c;
+    var na=!mq?0:fo==='arrondi'?n:fo==='melange'?Math.min(parseInt($('arcs').value,10)||1,n):0, arc=na*(G.arc||10), tk=$('trou').value, _a=($('aide-trou')&&($('aide-trou').hidden=!tk)), tr=tk?((G.trou||{})[tk]||0):0, marge=mq?(G.marge||0.3):0;
+    // Chantier long : demi-journée (marquise/verrière, 4 verres et plus) = au moins G.demi h de pose ; journée (10 verres et plus) = au moins G.jour h. Rien n'est dit au client.
+    var lg=n>=10?2:(mq||n>=4)?1:0, t=Math.max(lg===2?(G.jour||8):lg?(G.demi||4):1,Math.ceil((0.5+n*(0.25+0.5*s))*2)/2), verre=n*s*pm, pose=t*G.taux*c;
     var tps=(t+' h').replace('.5',' h 30').replace(' h 30 h',' h 30');
-    var lignes='Verre '+Math.round(verre)+' € · pose ('+tps+(c===2?' à 2':'')+') '+Math.round(pose)+' € · intervention '+G.forfait+' €'+(maj?' · travail en hauteur'+(hs?' ('+hs+')':'')+' '+n+' × '+(G.haut||40)+' € = '+maj+' €':'')+(arc?' · '+na+' verre(s) arrondi(s) × '+(G.arc||20)+' € = '+arc+' €':'')+(tr?' · trou '+(tk==='chatiere'?'chatière':'clim/tuyau')+' '+tr+' €':'');
+    var lignes='Verre '+Math.round(verre)+' € · pose ('+tps+(lg===2?', journée bloquée':lg?', demi-journée bloquée':'')+(c===2?' à 2':'')+') '+Math.round(pose)+' € · intervention '+G.forfait+' €'+(maj?' · travail en hauteur'+(hs?' ('+hs+')':'')+' '+n+' × '+(G.haut||40)+' € = '+maj+' €':'')+(arc?' · '+na+' verre(s) arrondi(s) × '+(G.arc||10)+' € = '+arc+' €':'')+(tr?' · trou '+(tk==='chatiere'?'chatière':'clim/tuyau')+' '+tr+' €':'');
     if(!z){var sans=Math.ceil((verre+pose+G.forfait+maj+arc+tr)*(1+marge)/5)*5;montant.textContent=Math.max(G.min,sans)+' € + déplacement';detail.textContent=dim+' · choisissez votre ville pour le déplacement';prixChamp.value='';detailChamp.value='';return;}
     var dp=depl(z[2]), total=Math.max(G.min,Math.ceil((verre+pose+G.forfait+dp+maj+arc+tr)*(1+marge)/5)*5);
     montant.textContent=total+' €';
@@ -71,18 +74,26 @@
   }
 
   // Créneaux déjà réservés par d'autres clients : ils sont grisés (« Déjà réservé ») pour le jour choisi.
-  var PRIS=[];
+  var PRIS=[], PLAGES=['8h – 10h','10h – 12h','14h – 16h','16h – 18h','18h – 20h'];
+  function DUREE(){ var n=parseInt(($('nombre')||{}).value,10)||1; return n>=10?2:(/Marquise/.test(($('emplacement')||{}).value||'')||n>=4)?1:0; } // 0 = 2 h, 1 = demi-journée, 2 = journée
+  ['emplacement','nombre'].forEach(function(k){ if($(k)) $(k).addEventListener('change',function(){majCreneaux();}); });
   function majCreneaux(){
     var radios=f.querySelectorAll('input[name="creneau"]'), libre=null, perdu=false;
     radios.forEach(function(r){
       var fin=parseInt((r.value.match(/–\s*(\d+)h/)||[])[1],10), auj=jours.firstChild&&jourChamp.value===jours.firstChild.dataset.val;
       var passe=auj&&fin&&new Date().getHours()>=fin-1; // aujourd'hui : on ne propose plus un créneau qui se termine dans moins d'une heure
-      var pris=passe||(!/^Dès que possible/.test(r.value)&&PRIS.some(function(x){return x[0]===jourChamp.value&&x[1]===r.value;}));
+      // Durée du chantier (invisible pour le client) : 10 verres et plus = la journée (seul 8h – 10h proposé, si la journée est libre) ;
+      // marquise/verrière ou 4 verres et plus = demi-journée (le créneau suivant doit être libre, pas de 18h – 20h).
+      var du=DUREE(), i=PLAGES.indexOf(r.value), occupe=function(c){return PRIS.some(function(x){return x[0]===jourChamp.value&&x[1]===c;});};
+      var bloque=du===2?(i!==0||PLAGES.some(occupe)):du===1?(i===PLAGES.length-1||(i>=0&&occupe(PLAGES[i+1]))):false;
+      var pris=passe||(!/^Dès que possible/.test(r.value)&&(occupe(r.value)||bloque));
       r.disabled=pris; r.parentElement.classList.toggle('pris',pris);
       var sp=r.parentElement.querySelector('span'); if(sp){if(!sp.dataset.t)sp.dataset.t=sp.textContent; sp.textContent=pris?sp.dataset.t+(passe?' · passé':' · déjà réservé'):sp.dataset.t;}
       if(pris&&r.checked){r.checked=false;perdu=true;} if(!pris&&!libre)libre=r;
     });
     if(perdu&&libre) libre.checked=true;
+    // Jour complet (gros chantier, ou tout est pris) : les autres clients peuvent quand même réserver un autre jour, ou en urgence.
+    var jc=$('jour-complet'); if(jc) jc.hidden=!Array.prototype.every.call(radios,function(r){return /^Dès que possible/.test(r.value)||r.disabled;});
   }
   majCreneaux();
   fetch('/.netlify/functions/creneaux',{cache:'no-store'}).then(function(r){return r.ok?r.json():[];}).then(function(l){PRIS=l||[];majCreneaux();}).catch(function(){});

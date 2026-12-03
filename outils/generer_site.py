@@ -784,8 +784,10 @@ RESA = dict(
   deux_a=200,      # cm : 2 compagnons dès ce côté
   max_cote=250,
   hauteur=40,      # € par verre dès que le travail est en hauteur (marquise, verrière, échelle) : risque + accès (demande de Dwinter du 03/12/2026)
-  arrondi=20,      # € par verre de marquise/verrière dont le bout est arrondi (en arc) : découpe courbe (montant de Dwinter, 03/12/2026)
+  arrondi=10,      # € par verre de marquise/verrière dont le bout est arrondi (en arc) : découpe courbe (montant de Dwinter, 03/12/2026)
   trou={"chatiere":70,"clim":70},  # € pour percer le verre simple (1 trou) : chatière / clim ou tuyau (montants de Dwinter, 03/12/2026)
+  journee=8,       # h de pose comptées au minimum à partir de 10 verres : la journée entière est bloquée (demande du 03/12/2026)
+  demi_journee=4,  # h de pose comptées au minimum quand le chantier bloque une demi-journée (marquise/verrière, 4 verres et plus), demande de Dwinter du 03/12/2026
   marge_marquise=0.30,  # +30 % sur tout le prix pour les marquises et verrières, invisible pour le client (demande du 03/12/2026)
   acompte=170,     # acompte jusqu'à 500 € de prix (choix de Dwinter 03/12/2026)
   acompte_seuil=500,  # au-dessus : acompte = la moitié du prix, arrondie aux 5 € (demande de Dwinter du 03/12/2026, gros chantiers / marquises). Même règle dans netlify/lib/sumup.js
@@ -802,8 +804,8 @@ def resa_prix(l, h, cle, km, n=1, haut=False, marquise=False, arcs=0, trou=None)
     if pm is None or max(l,h) > RESA["max_cote"]: return None, "sur devis"
     dep = next(p for d,p in RESA["deplacement_km"] if km <= d)
     s = max(l*h/1e4, RESA["m2_min"])
-    c = 2 if max(l,h) >= RESA["deux_a"] else 1
-    t = max(1, math.ceil((0.5+n*(0.25+0.5*s))*2)/2)
+    c = 2 if (max(l,h) >= RESA["deux_a"] or marquise or (n >= 3 and min(l,h) >= 150)) else 1  # 2 compagnons (règles du 03/12/2026)
+    t = max(RESA["journee"] if n >= 10 else RESA["demi_journee"] if (marquise or n >= 4) else 1, math.ceil((0.5+n*(0.25+0.5*s))*2)/2)
     verre = n*s*pm; pose = t*RESA["taux"]*c
     maj = n*RESA["hauteur"] if (haut or marquise) else 0
     arc = min(arcs, n)*RESA["arrondi"] if marquise else 0
@@ -853,7 +855,7 @@ def page_reservation():
   <a class="choix-grand" href="{sms}"><span class="choix-ico" aria-hidden="true">💬</span><b>Envoyer une photo par SMS</b><span>Envoyez la photo et les mesures, nous vous répondons avec le prix.</span></a>
 </div>
 <p class="aide centre">Dès {RESA["minimum"]}\u00a0€ tout compris : verre, pose et déplacement. Vous préférez l'e-mail ? {mail_devis("lien-mail")}. Ou appelez le <a href="{TEL_LIEN}">{TEL}</a>.</p>'''
-    data = json.dumps({"prix":{k:p for k,_n,_d,p in RESA["verres"]},"m2_min":RESA["m2_min"],"taux":RESA["taux"],"forfait":RESA["forfait"],"min":RESA["minimum"],"deux":RESA["deux_a"],"max":RESA["max_cote"],"acompte":RESA["acompte"],"seuil":RESA["acompte_seuil"],"dep":RESA["deplacement_km"],"haut":RESA["hauteur"],"arc":RESA["arrondi"],"trou":RESA["trou"],"marge":RESA["marge_marquise"]}, ensure_ascii=False)
+    data = json.dumps({"prix":{k:p for k,_n,_d,p in RESA["verres"]},"m2_min":RESA["m2_min"],"taux":RESA["taux"],"forfait":RESA["forfait"],"min":RESA["minimum"],"deux":RESA["deux_a"],"max":RESA["max_cote"],"acompte":RESA["acompte"],"seuil":RESA["acompte_seuil"],"dep":RESA["deplacement_km"],"haut":RESA["hauteur"],"arc":RESA["arrondi"],"trou":RESA["trou"],"marge":RESA["marge_marquise"],"demi":RESA["demi_journee"],"jour":RESA["journee"]}, ensure_ascii=False)
     h += f'''<section><div class="wrap resa">
 {grille}
 <p class="mode-test" id="mode-test" hidden>🧪 MODE TEST activé sur ce téléphone : l'acompte sera de 1&nbsp;€ (les clients paient l'acompte normal).</p>
@@ -882,7 +884,8 @@ def page_reservation():
       <label>Où est le verre ?<select name="emplacement" id="emplacement" required><option value="">Choisir…</option><option>Fenêtre</option><option>Porte-fenêtre</option><option>Porte</option><option>Vitrine de commerce</option><option>Imposte (au-dessus d'une porte)</option><option>Marquise ou verrière</option><option>Cloison ou pare-douche</option><option>Autre</option></select></label>
       <label>Ou décrivez (facultatif)<input name="emplacement_detail" placeholder="ex. porte de cuisine"></label>
       <label class="large" id="bloc-hauteur" hidden>À quelle hauteur est le verre, à peu près ?<select name="hauteur_sol" id="hauteur_sol"><option value="">Choisir…</option><option>À hauteur d'homme (moins de 2 m)</option><option>2 à 3 m</option><option>3 à 4 m</option><option>Plus de 4 m</option></select></label>
-      <label class="large" id="bloc-arc" hidden>Combien de verres ont un bout arrondi (en arc) ?<select name="verres_arrondis" id="arcs"><option value="0">Aucun, tous droits</option>{"".join(f'<option value="{i}">{i}</option>' for i in range(1,21))}</select></label>
+      <label class="large" id="bloc-forme" hidden>Forme des verres<select name="forme_verres" id="forme"><option value="">Choisir…</option><option value="droit">Verres droits</option><option value="arrondi">Verres arrondis (bout en arc)</option><option value="melange">Droits et arrondis mélangés</option></select></label>
+      <label class="large" id="bloc-arc" hidden>Combien de verres sont arrondis ?<select name="verres_arrondis" id="arcs">{"".join(f'<option value="{i}">{i}</option>' for i in range(1,21))}</select></label>
       <label class="large">Faut-il un trou dans le verre ?<select name="trou" id="trou"><option value="">Non</option><option value="chatiere">Oui, pour une chatière</option><option value="clim">Oui, pour une clim ou un tuyau</option></select></label>
       <p class="aide petit large" id="aide-trou" hidden>Le trou est fait sur place : vous nous montrez l'endroit le jour de l'intervention.</p>
     </div>
@@ -917,6 +920,7 @@ def page_reservation():
     <div class="jours" id="jours" role="radiogroup" aria-label="Jour du rendez-vous"></div>
     <input type="hidden" name="jour" id="jour">
     <div class="creneaux">{creneaux}</div>
+    <p id="jour-complet" class="aide" hidden>Ce jour est complet. Choisissez un autre jour, par exemple le lendemain. C'est une urgence ? Choisissez « Dès que possible » : nous vous appelons.</p>
     <p class="aide">Votre créneau est réservé dès le paiement de l'acompte. Si nous sommes encore sur une autre intervention à ce moment-là, nous vous appelons pour vous prévenir de notre heure d'arrivée.</p>
   </fieldset>
 

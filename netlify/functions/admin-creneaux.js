@@ -2,7 +2,7 @@
 // « Payé » = l'acompte est reçu : le créneau disparaît pour les autres clients. « Libérer » = le créneau redevient libre.
 // « Supprimer » = retirer une demande (client qui ne paie pas). Adresse : /.netlify/functions/admin-creneaux?cle=XXX
 // (XXX = variable ADMIN_CLE dans Netlify).
-const { lire, ecrire, URGENCE } = require("../lib/creneaux");
+const { lire, ecrire, URGENCE, bloques } = require("../lib/creneaux");
 const { jetonTest, modeTest, appel, codeMarchand } = require("../lib/sumup");
 // Vérifie que la clé SumUp marche (sinon le client est envoyé vers l'ancien lien fixe à 170 € et le créneau ne se bloque pas tout seul).
 async function etatSumup() {
@@ -34,7 +34,7 @@ exports.handler = async (event) => {
     if (r) await ecrire(event, l);
   }
   const bouton = (r, action, texte, couleur) => `<form method="post"><input type="hidden" name="id" value="${esc(r.id)}"><input type="hidden" name="action" value="${action}"><button style="background:${couleur}">${texte}</button></form>`;
-  const lignes = l.slice().reverse().map((r) => `<tr><td><b>${esc(r.jour)}</b><br>${esc(r.creneau)}<br>${r.paye ? `<span class="paye">✓ Payé${r.payeAuto ? " en ligne" : ""}, créneau pris</span>` : URGENCE.test(r.creneau) ? '<span class="att">Urgence</span>' : '<span class="att">En attente de paiement</span>'}</td>
+  const lignes = l.slice().reverse().map((r) => `<tr><td><b>${esc(r.jour)}</b><br>${esc(r.creneau)}${bloques(r).length > 2 ? "<br><small>Journée entière bloquée</small>" : bloques(r).length > 1 ? `<br><small>+ ${esc(bloques(r)[1])} bloqué (demi-journée)</small>` : ""}<br>${r.paye ? `<span class="paye">✓ Payé${r.payeAuto ? " en ligne" : ""}, créneau pris</span>` : URGENCE.test(r.creneau) ? '<span class="att">Urgence</span>' : '<span class="att">En attente de paiement</span>'}</td>
 <td>${r.test ? '<span class="att">TEST 1 €</span><br>' : ""}${esc(r.nom)}<br><a href="tel:${esc(r.telephone)}">${esc(r.telephone)}</a><br>${esc(r.ville)} · ${esc(r.prix)}</td>
 <td class="act">${r.paye ? bouton(r, "liberer", "Libérer", "#16325f") : bouton(r, "paye", "Payé ✓", "#1f8a4c")}${bouton(r, "supprimer", "Supprimer", "#9aa1ab")}</td></tr>`).join("");
   const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Réservations en ligne</title>
