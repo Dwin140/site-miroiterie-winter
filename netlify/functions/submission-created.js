@@ -16,13 +16,13 @@ exports.handler = async (event) => {
   try { p = JSON.parse(event.body).payload; } catch (e) { return { statusCode: 200, body: "ignoré" }; }
   if (!p || p.form_name !== "reservation-vitre") return { statusCode: 200, body: "autre formulaire" };
   const d = p.data || {};
-  // Bloquer le créneau choisi (sauf urgence « Dès que possible ») : il disparaît de la liste pour les autres clients.
+  // Noter la demande sur la page privée de Dwinter. Le créneau disparaît pour les autres clients quand il clique « Payé » (choix du 03/12/2026).
   try {
     if (d.jour && d.creneau && !URGENCE.test(d.creneau)) {
       const l = await lire(event);
-      if (!l.some((r) => r.jour === d.jour && r.creneau === d.creneau)) {
+      {
         l.push({ id: String(Date.now()) + Math.random().toString(36).slice(2, 6), jour: d.jour, creneau: d.creneau, nom: d.nom, telephone: d.telephone,
-          ville: d.ville || d.ville_intervention, prix: d.prix_estime || "sur devis", ajoute: Date.now() });
+          ville: d.ville || d.ville_intervention, prix: d.prix_estime || "sur devis", paye: false, ajoute: Date.now() });
         await ecrire(event, l);
       }
     }
