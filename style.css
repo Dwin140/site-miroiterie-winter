@@ -190,10 +190,12 @@ body{background:radial-gradient(1100px 600px at 90% 6%,var(--halo1) 0%,transpare
 /* En-tête en verre, avec un fin reflet argenté en bas */
 header.top{background:var(--entete);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:0}
 header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#c3cad6 20%,#ffffff 50%,#c3cad6 80%,transparent)}
-header.top .logo{background:#fff;border-radius:10px;padding:3px 6px}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.top nav a,:root:not([data-theme="light"]) header.top a.tel{color:#eef1f5}}
 :root[data-theme="dark"] header.top nav a,:root[data-theme="dark"] header.top a.tel{color:#eef1f5}
 header.top nav{border-top-color:var(--line)}
+/* Logo sans fond blanc : version claire en mode sombre */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.top .logo img{content:url(/images/logo-entete-clair.png)}}
+:root[data-theme="dark"] header.top .logo img{content:url(/images/logo-entete-clair.png)}
 
 /* Bandeau : dégradé marine → acier, avec deux reflets de miroir */
 .hero{background:linear-gradient(135deg,#0f2447 0%,#1d3d70 45%,#4a5d7d 75%,#9aa6b8 100%);position:relative;overflow:hidden}
@@ -224,8 +226,8 @@ section.fond{background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,25
 :root[data-theme="dark"] .services>div::before{opacity:.12}
 
 /* Photos et vidéos posées comme sous verre */
-.proof img,.real img,.visuel img{border:6px solid #fff;border-radius:14px;box-shadow:0 20px 40px rgba(22,50,95,.18)}
-.video video{border:6px solid #fff;border-radius:16px;box-shadow:0 20px 40px rgba(22,50,95,.18)}
+.proof img,.real img,.visuel img{border:1px solid rgba(150,180,255,.45);border-radius:14px;box-shadow:0 0 0 5px rgba(11,22,48,.9),0 0 28px rgba(90,130,255,.35),0 20px 40px rgba(11,22,48,.3)}
+.video video{border:1px solid rgba(150,180,255,.45);border-radius:16px;box-shadow:0 0 0 5px rgba(11,22,48,.9),0 0 28px rgba(90,130,255,.35),0 20px 40px rgba(11,22,48,.3)}
 
 /* Pastilles des villes */
 .villes a{background:var(--verre);border-color:var(--verre-bord);box-shadow:0 4px 12px rgba(22,50,95,.06)}
@@ -243,3 +245,41 @@ footer a:hover{color:#ffc29e}
 footer .lien-avis{color:#ffb07f}
 
 .appel-fixe{box-shadow:0 10px 28px rgba(232,96,28,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+
+/* Bandeau « nuit » : la lumière sort de l'obscurité (idée de Dwinter, 03/12/2026) */
+.hero{background:radial-gradient(70% 90% at 50% 125%,rgba(86,120,255,.42) 0%,transparent 60%),radial-gradient(55% 70% at 8% -10%,rgba(124,96,236,.28) 0%,transparent 60%),radial-gradient(40% 60% at 100% 10%,rgba(70,140,255,.18) 0%,transparent 60%),linear-gradient(180deg,#050a17 0%,#0a1530 55%,#13254d 100%)}
+.hero::before{left:-60%;width:40%;background:linear-gradient(100deg,transparent 0%,rgba(170,195,255,.14) 45%,rgba(255,255,255,.06) 55%,transparent 100%)}
+.hero::after{top:auto;left:0;right:0;bottom:0;width:auto;height:2px;transform:none;background:linear-gradient(90deg,transparent,rgba(120,160,255,.9) 30%,#fff 50%,rgba(150,120,255,.9) 70%,transparent);box-shadow:0 0 18px 2px rgba(110,150,255,.55)}
+.hero h1{text-shadow:0 0 28px rgba(120,160,255,.35)}
+.hero .num{text-shadow:0 0 22px rgba(120,160,255,.45)}
+.facts span{border-color:rgba(150,180,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 14px rgba(100,140,255,.18)}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes reflet-passe{0%{transform:translateX(0) rotate(18deg)}55%,100%{transform:translateX(420%) rotate(18deg)}}
+  @keyframes eveil{from{opacity:0;filter:brightness(.15) blur(6px)}to{opacity:1;filter:none}}
+  @keyframes respire{0%,100%{box-shadow:0 0 14px 1px rgba(110,150,255,.4)}50%{box-shadow:0 0 26px 4px rgba(140,120,255,.7)}}
+  .hero::before{animation:reflet-passe 7s ease-in-out 1.2s infinite}
+  .hero::after{animation:respire 4s ease-in-out infinite}
+  .hero .wrap>*{animation:eveil 1.1s ease-out both}
+}
+
+/* Petit jeu « Montrez-nous la casse » (accueil) */
+.casse{padding-block:40px 8px}
+.casse h2{font-size:clamp(1.5rem,4.5vw,2.1rem)}
+.casse-etapes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-weight:600;font-size:.95rem}
+.casse-etapes li{display:flex;align-items:center;gap:8px}
+.casse-etapes span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--display);font-weight:800;font-size:.85rem;box-shadow:0 0 12px rgba(90,130,255,.45)}
+.casse-grille{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:760px){.casse-grille{grid-template-columns:repeat(4,1fr)}}
+.casse-case{display:grid;justify-items:center;gap:8px;padding:20px 10px;text-align:center;text-decoration:none;color:var(--fg);font-family:var(--display);font-size:1.05rem;border-radius:18px;background:var(--verre);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--verre-bord);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),var(--verre-ombre);position:relative;overflow:hidden}
+.casse-case:first-child{background:linear-gradient(140deg,#f07a3a,#d8540f);color:#fff;border-color:rgba(255,255,255,.35)}
+.casse-ico{font-size:2.1rem;line-height:1;width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(220,228,245,.6));box-shadow:0 6px 16px rgba(22,50,95,.15)}
+.casse-case:first-child .casse-ico{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(255,255,255,.15))}
+@media (prefers-reduced-motion:no-preference){
+  .casse-case{transition:transform .18s ease,box-shadow .18s ease}
+  .casse-case:hover,.casse-case:active{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 30px rgba(22,50,95,.18),0 0 0 2px rgba(232,96,28,.5)}
+  .casse-case::after{content:"";position:absolute;top:-60%;left:-60%;width:40%;height:220%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:rotate(18deg);transition:left .5s ease}
+  .casse-case:hover::after{left:130%}
+  @keyframes clin{0%,92%,100%{transform:none}96%{transform:scale(1.15) rotate(-6deg)}}
+  .casse-case:first-child .casse-ico{animation:clin 5s ease-in-out 2s infinite}
+}
+
