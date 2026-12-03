@@ -7,32 +7,45 @@
   var montant=$('prix-montant'), detail=$('prix-detail'), prixChamp=$('prix_estime'), detailChamp=$('detail_calcul');
   var arrondi5=function(x){return Math.round(x/5)*5;};
 
-  function zone(cp){
-    if(!/^\d{5}$/.test(cp)) return null;
-    for(var i=0;i<G.dep.length;i++){var z=G.dep[i];for(var j=0;j<z[1].length;j++){if(cp.indexOf(z[1][j])===0) return z;}}
-    return false; // hors Île-de-France
+  // Villes d'Île-de-France : [nom, code postal, km depuis Rosny] (fichier /villes-idf.json)
+  var VILLES=null, norm=function(x){return (x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\(.*?\)/g,' ').replace(/\bst\b/g,'saint').replace(/\bste\b/g,'sainte').replace(/[^a-z0-9]+/g,' ').trim();};
+  fetch('/villes-idf.json').then(function(r){return r.json();}).then(function(v){
+    VILLES=v; var dl=$('liste-villes'), h='';
+    v.forEach(function(x){h+='<option value="'+x[0]+' ('+x[1]+')">';}); dl.innerHTML=h; calcul();
+  }).catch(function(){});
+  function zone(txt){
+    txt=(txt||'').trim(); if(!txt) return null; if(!VILLES) return null;
+    var cp=(txt.match(/\b(\d{5})\b/)||[])[1], n=norm(txt.replace(/\b\d{5}\b/,'')), i, x;
+    if(n){for(i=0;i<VILLES.length;i++){x=VILLES[i];if(norm(x[0])===n&&(!cp||x[1].slice(0,2)===cp.slice(0,2)))return x;}}
+    if(n==='paris'){for(i=0;i<VILLES.length;i++){if(cp?VILLES[i][1]===cp:VILLES[i][1]==='75001')return VILLES[i];}}
+    if(cp&&!n){for(i=0;i<VILLES.length;i++){if(VILLES[i][1]===cp)return VILLES[i];} if(/^7[5789]|^9[1-5]/.test(cp)) return null; return false;}
+    for(i=0;i<VILLES.length;i++){if(norm(VILLES[i][0]).indexOf(n)===0)return null;} // encore en train d'écrire
+    return n.length<3?null:false; // ville inconnue (hors Île-de-France ou mal écrite)
   }
+  function depl(km){for(var i=0;i<G.dep.length;i++){if(km<=G.dep[i][0])return G.dep[i][1];}return G.dep[G.dep.length-1][1];}
   function calcul(){
     var l=parseFloat($('largeur').value)||0, h=parseFloat($('hauteur').value)||0, n=parseInt($('nombre').value,10)||1, cp=($('cp').value||'').trim();
     var v=f.querySelector('input[name="type_verre"]:checked'), cle=v?v.getAttribute('data-cle'):'clair', nomV=v?v.value:'Verre';
     var pm=G.prix[cle], z=zone(cp), dim=nomV+' '+l+' × '+h+' cm'+(n>1?', '+n+' verres':'');
-    var devis=function(t){montant.textContent='Sur devis';detail.textContent=t;prixChamp.value='Sur devis';detailChamp.value=dim+', CP '+cp;};
+    var devis=function(t){montant.textContent='Sur devis';detail.textContent=t;prixChamp.value='Sur devis';detailChamp.value=dim+', ville : '+cp;};
     if(!l||!h){montant.textContent='dès '+G.min+' €';detail.textContent='Indiquez vos mesures pour voir le prix.';prixChamp.value='';detailChamp.value='';return;}
     if(!pm) return devis(dim+' : nous regardons vos photos et nous vous répondons avec un devis.');
     if(Math.max(l,h)>G.max) return devis('Verre de plus de 2,50 m : envoyez quand même votre demande, nous vous appelons avec le prix.');
-    if(z===false) return devis('Hors Île-de-France : envoyez quand même votre demande, nous vous appelons avec le prix.');
+    if(z===false) return devis('Ville hors Île-de-France ou pas trouvée : choisissez-la dans la liste, ou envoyez quand même votre demande, nous vous appelons avec le prix.');
     var s=Math.max(l*h/1e4,G.m2_min), c=Math.max(l,h)>=G.deux?2:1;
     var t=Math.max(1,Math.ceil((0.5+n*(0.25+0.5*s))*2)/2), verre=n*s*pm, pose=t*G.taux*c;
     var tps=(t+' h').replace('.5',' h 30').replace(' h 30 h',' h 30');
     var lignes='Verre '+Math.round(verre)+' € · pose ('+tps+(c===2?' à 2':'')+') '+Math.round(pose)+' € · intervention '+G.forfait+' €';
-    if(!z){var sans=Math.ceil((verre+pose+G.forfait)/5)*5;montant.textContent=Math.max(G.min,sans)+' € + déplacement';detail.textContent=dim+' · indiquez le code postal pour le déplacement';prixChamp.value='';detailChamp.value='';return;}
-    var total=Math.max(G.min,Math.ceil((verre+pose+G.forfait+z[2])/5)*5);
+    if(!z){var sans=Math.ceil((verre+pose+G.forfait)/5)*5;montant.textContent=Math.max(G.min,sans)+' € + déplacement';detail.textContent=dim+' · choisissez votre ville pour le déplacement';prixChamp.value='';detailChamp.value='';return;}
+    var dp=depl(z[2]), total=Math.max(G.min,Math.ceil((verre+pose+G.forfait+dp)/5)*5);
     montant.textContent=total+' €';
     detail.textContent=dim+(c===2?' · 2 compagnons':'');
     prixChamp.value=total+' € (acompte '+Math.min(total,G.acompte)+' €)';
-    detailChamp.value=dim+' · '+(s*n).toFixed(2)+' m² · '+lignes+' · déplacement ('+z[0]+') '+z[2]+' €'+(c===2?' · 2 compagnons':'')+' · total arrondi aux 5 € supérieurs : '+total+' €';
+    detailChamp.value=dim+' · '+(s*n).toFixed(2)+' m² · '+lignes+' · déplacement ('+z[0]+' '+z[1]+', '+Math.round(z[2])+' km de Rosny) '+dp+' €'+(c===2?' · 2 compagnons':'')+' · total arrondi aux 5 € supérieurs : '+total+' €';
   }
   f.addEventListener('input',calcul); f.addEventListener('change',calcul); calcul();
+  // La ville choisie remplit aussi la ville de l'adresse (étape 6) si elle est vide
+  $('cp').addEventListener('change',function(){var z=zone(this.value),vi=f.querySelector('input[name="ville"]');if(z&&vi&&!vi.value){vi.value=z[0];}});
 
   // Jours : aujourd'hui + 13 jours
   var jours=$('jours'), jourChamp=$('jour');

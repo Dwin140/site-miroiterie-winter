@@ -784,28 +784,24 @@ RESA = dict(
   deux_a=200,      # cm : 2 compagnons dès ce côté
   max_cote=250,
   acompte=170,     # acompte fixe après la réservation (un seul lien SumUp à 170 €, choix de Dwinter 03/12/2026)
-  # Déplacement selon le code postal (aller-retour depuis Rosny : carburant, camion, temps de route)
-  deplacement=[("Rosny-sous-Bois",["93110"],20),
-               ("Moins de 10 km",["93130","93250","93100","94120","93140","93170","93230","93220","93340","93360","93330","94170","94130","94300","94160","93260","93310","93190","93390","93160","93320","93000","93500","94340","94100","94210","94360","75020","75019","75012","75011"],30),
-               ("Paris, Seine-Saint-Denis, Val-de-Marne",["75","93","94"],40),
-               ("Hauts-de-Seine (92)",["92"],50),
-               ("Val-d'Oise (95)",["95"],60),
-               ("Seine-et-Marne (77), Essonne (91), Yvelines (78)",["77","91","78"],70)],
-  exemples=[(40,50,"clair","93110"),(80,150,"clair","93130"),(55,180,"imprime","75011"),(120,145,"depoli","93200"),(100,200,"clair","94000"),(200,200,"clair","91000")],
+  # Déplacement selon la VILLE (demande de Dwinter du 03/12/2026 : Massy est plus près que Saint-Germain-lès-Arpajon,
+  # même département). Distance à vol d'oiseau depuis Rosny, dans /villes-idf.json (outils/construire_villes_idf.py).
+  # (jusqu'à X km, prix en €) : environ +10 € tous les 6 à 10 km.
+  deplacement_km=[(1,20),(6,30),(12,40),(18,50),(24,60),(30,70),(40,80),(50,90),(60,100),(999,115)],
   creneaux=["Dès que possible (urgence)","8h – 10h","10h – 12h","14h – 16h","16h – 18h","18h – 20h"])
 
-def resa_prix(l, h, cle, cp, n=1):
-    """Même calcul que reservation.js. Renvoie (total, détail) ou (None, raison)."""
+def resa_prix(l, h, cle, km, n=1):
+    """Même calcul que reservation.js (km = distance depuis Rosny). Renvoie (total, détail) ou (None, raison)."""
     import math
     pm = {k: p for k,_n,_d,p in RESA["verres"]}[cle]
     if pm is None or max(l,h) > RESA["max_cote"]: return None, "sur devis"
-    z = next((z for z in RESA["deplacement"] if any(cp.startswith(x) for x in z[1])), None)
+    dep = next(p for d,p in RESA["deplacement_km"] if km <= d)
     s = max(l*h/1e4, RESA["m2_min"])
     c = 2 if max(l,h) >= RESA["deux_a"] else 1
     t = max(1, math.ceil((0.5+n*(0.25+0.5*s))*2)/2)
     verre = n*s*pm; pose = t*RESA["taux"]*c
-    tot = max(RESA["minimum"], math.ceil((verre+pose+RESA["forfait"]+z[2])/5)*5)
-    return tot, dict(verre=round(verre), temps=t, comp=c, pose=round(pose), dep=z[2], zone=z[0])
+    tot = max(RESA["minimum"], math.ceil((verre+pose+RESA["forfait"]+dep)/5)*5)
+    return tot, dict(verre=round(verre), temps=t, comp=c, pose=round(pose), dep=dep)
 # Lien de paiement SumUp : le coller ici quand le compte est prêt (le bouton « Payer en ligne » apparaît alors)
 SUMUP_LIEN = "https://pay.sumup.com/p/s/XDQAHTFFK4"
 
@@ -847,7 +843,7 @@ def page_reservation():
   <a class="choix-grand" href="{sms}"><span class="choix-ico" aria-hidden="true">💬</span><b>Envoyer une photo par SMS</b><span>Envoyez la photo et les mesures, nous vous répondons avec le prix.</span></a>
 </div>
 <p class="aide centre">Dès {RESA["minimum"]}\u00a0€ tout compris : verre, pose et déplacement. Vous préférez l'e-mail ? {mail_devis("lien-mail")}. Ou appelez le <a href="{TEL_LIEN}">{TEL}</a>.</p>'''
-    data = json.dumps({"prix":{k:p for k,_n,_d,p in RESA["verres"]},"m2_min":RESA["m2_min"],"taux":RESA["taux"],"forfait":RESA["forfait"],"min":RESA["minimum"],"deux":RESA["deux_a"],"max":RESA["max_cote"],"acompte":RESA["acompte"],"dep":[[n,l,p] for n,l,p in RESA["deplacement"]]}, ensure_ascii=False)
+    data = json.dumps({"prix":{k:p for k,_n,_d,p in RESA["verres"]},"m2_min":RESA["m2_min"],"taux":RESA["taux"],"forfait":RESA["forfait"],"min":RESA["minimum"],"deux":RESA["deux_a"],"max":RESA["max_cote"],"acompte":RESA["acompte"],"dep":RESA["deplacement_km"]}, ensure_ascii=False)
     h += f'''<section><div class="wrap resa">
 {grille}
 <p class="reprise" id="reprise" hidden>Nous avons gardé votre demande. <button type="button" id="effacer">Recommencer à zéro</button></p>
@@ -881,7 +877,7 @@ def page_reservation():
     <div class="mesures">
       <label>Largeur (cm)<input type="number" name="largeur_cm" id="largeur" inputmode="numeric" min="5" max="400" step="1" placeholder="ex. 60" required></label>
       <label>Hauteur (cm)<input type="number" name="hauteur_cm" id="hauteur" inputmode="numeric" min="5" max="400" step="1" placeholder="ex. 100" required></label>
-      <label>Code postal de l'intervention<input name="code_postal" id="cp" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{{5}}" maxlength="5" placeholder="ex. 93110" required></label>
+      <label class="large">Ville de l'intervention<input name="ville_intervention" id="cp" list="liste-villes" autocomplete="address-level2" placeholder="ex. Rosny-sous-Bois ou 93110" required><datalist id="liste-villes"></datalist></label>
       <label>Nombre de verres<select name="nombre_verres" id="nombre">{"".join(f'<option value="{i}">{i}</option>' for i in range(1,7))}</select></label>
     </div>
   </fieldset>
