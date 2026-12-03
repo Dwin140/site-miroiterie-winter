@@ -72,13 +72,17 @@
   }
 
   // Créneaux déjà réservés par d'autres clients : ils sont grisés (« Déjà réservé ») pour le jour choisi.
-  var PRIS=[];
+  var PRIS=[], PLAGES=['8h – 10h','10h – 12h','14h – 16h','16h – 18h','18h – 20h'];
+  function LONG(){ return /Marquise/.test(($('emplacement')||{}).value||'')||(parseInt(($('nombre')||{}).value,10)||1)>=4; }
+  ['emplacement','nombre'].forEach(function(k){ if($(k)) $(k).addEventListener('change',function(){majCreneaux();}); });
   function majCreneaux(){
     var radios=f.querySelectorAll('input[name="creneau"]'), libre=null, perdu=false;
     radios.forEach(function(r){
       var fin=parseInt((r.value.match(/–\s*(\d+)h/)||[])[1],10), auj=jours.firstChild&&jourChamp.value===jours.firstChild.dataset.val;
       var passe=auj&&fin&&new Date().getHours()>=fin-1; // aujourd'hui : on ne propose plus un créneau qui se termine dans moins d'une heure
-      var pris=passe||(!/^Dès que possible/.test(r.value)&&PRIS.some(function(x){return x[0]===jourChamp.value&&x[1]===r.value;}));
+      // Chantier long (marquise/verrière, 4 verres et plus) = une demi-journée : il prend aussi le créneau suivant, qui doit donc être libre (pas de 18h – 20h).
+      var lg=LONG(), i=PLAGES.indexOf(r.value), suiv=lg&&i>=0?PLAGES[i+1]:null, dernier=lg&&i===PLAGES.length-1, occupe=function(c){return PRIS.some(function(x){return x[0]===jourChamp.value&&x[1]===c;});};
+      var pris=passe||(!/^Dès que possible/.test(r.value)&&(dernier||occupe(r.value)||(suiv&&occupe(suiv))));
       r.disabled=pris; r.parentElement.classList.toggle('pris',pris);
       var sp=r.parentElement.querySelector('span'); if(sp){if(!sp.dataset.t)sp.dataset.t=sp.textContent; sp.textContent=pris?sp.dataset.t+(passe?' · passé':' · déjà réservé'):sp.dataset.t;}
       if(pris&&r.checked){r.checked=false;perdu=true;} if(!pris&&!libre)libre=r;
