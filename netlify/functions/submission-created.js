@@ -2,14 +2,29 @@
 // 1) La réservation est notée (Netlify Blobs) avec sa référence : elle apparaît sur la page privée de Dwinter.
 // 2) Le client reçoit un e-mail récapitulatif avec le bouton pour payer l'acompte (Brevo, choix de Dwinter du 03/12/2026).
 // Quand le client paie en ligne, sumup-webhook marque la réservation « payée » et bloque le créneau tout seul.
-const { lire, ecrire } = require("../lib/creneaux");
+const { lire, ecrire, lireIncompletes, ecrireIncompletes } = require("../lib/creneaux");
 const { brevo, envoyer, esc, emailOk, cadre, tableau } = require("../lib/mail");
 const SITE = "https://miroiterie-winter.fr";
 const ACOMPTE = 170;
 
+// Client parti sans finir : on garde son e-mail ; la fonction « relances » lui écrit 20 minutes après (demande de Dwinter, 03/12/2026).
+async function incomplete(event, d) {
+  const email = String(d.email || "").trim(), tel = String(d.telephone || "").replace(/\D/g, "");
+  if (!emailOk(email)) return { statusCode: 200, body: "incomplète sans e-mail" };
+  try {
+    const l = await lireIncompletes(event);
+    const deja = l.find((x) => x.email.toLowerCase() === email.toLowerCase() || (tel && x.tel === tel));
+    if (deja) Object.assign(deja, { email, tel, nom: d.nom || deja.nom, ajoute: Date.now() });
+    else l.push({ id: "I" + Date.now().toString(36), email, tel, nom: d.nom || "", ajoute: Date.now() });
+    await ecrireIncompletes(event, l);
+  } catch (e) { console.log("Demande incomplète non gardée :", e.message); }
+  return { statusCode: 200, body: "incomplète gardée" };
+}
+
 exports.handler = async (event) => {
   let p;
   try { p = JSON.parse(event.body).payload; } catch (e) { return { statusCode: 200, body: "ignoré" }; }
+  if (p && p.form_name === "demande-incomplete") return incomplete(event, p.data || {});
   if (!p || p.form_name !== "reservation-vitre") return { statusCode: 200, body: "autre formulaire" };
   const d = p.data || {};
   const ref = String(d.reference || "").replace(/[^A-Z0-9]/gi, "") || "R" + Date.now().toString(36).toUpperCase();

@@ -11,4 +11,13 @@ async function lire(event) {
   return l.filter((r) => r.ajoute > limite);
 }
 async function ecrire(event, l) { await store(event).setJSON("creneaux", l); }
-module.exports = { lire, ecrire, URGENCE };
+// Clients partis sans finir le formulaire (pour la relance par e-mail 20 min après). Gardés 2 jours.
+async function lireIncompletes(event) {
+  const l = (await store(event).get("incompletes", { type: "json" })) || [];
+  return l.filter((r) => r.ajoute > Date.now() - 2 * 864e5);
+}
+async function ecrireIncompletes(event, l) { await store(event).setJSON("incompletes", l); }
+// Relances déjà envoyées (id → date), à part pour ne jamais écraser une réservation payée en même temps.
+async function lireRelances(event) { return (await store(event).get("relances", { type: "json" })) || {}; }
+async function ecrireRelances(event, o) { await store(event).setJSON("relances", o); }
+module.exports = { lire, ecrire, URGENCE, lireIncompletes, ecrireIncompletes, lireRelances, ecrireRelances };
