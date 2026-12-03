@@ -284,6 +284,98 @@ footer .lien-avis{color:#ffb07f}
 }
 
 
+/* Réservation en ligne d'un verre simple (/reservation-vitre/, demande de Dwinter 03/12/2026) */
+.resa-promo{padding-block:20px 8px}
+.resa-carte{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:18px 20px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0a1530,#16325f 60%,#2a4a80);border:1px solid rgba(150,180,255,.4);box-shadow:0 0 26px rgba(90,130,255,.25),var(--verre-ombre)}
+.resa-prix{display:grid;justify-items:center;line-height:1;font-family:var(--display);font-weight:800;font-size:2.2rem;color:#fff;background:var(--orange);border-radius:14px;padding:10px 12px;box-shadow:0 8px 20px rgba(232,96,28,.4)}
+.resa-prix small{font-size:.8rem;font-weight:700}
+.resa-txt{display:grid;gap:4px}
+.resa-txt b{font-family:var(--display);font-size:1.15rem}
+.resa-txt span{opacity:.88;font-size:.95rem}
+.resa-go{font-size:1.6rem;color:#ffc29e}
+@media (max-width:480px){.resa-carte{grid-template-columns:auto 1fr}.resa-go{display:none}}
+.resa{max-width:760px}
+.grille-prix{background:var(--verre);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--verre-bord);border-radius:16px;padding:20px;display:grid;gap:12px;box-shadow:var(--verre-ombre)}
+.grille-prix h2{font-size:clamp(1.25rem,3.5vw,1.5rem)}
+.grille-prix table{width:100%;border-collapse:collapse;font-size:.98rem}
+.grille-prix th,.grille-prix td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+.grille-prix thead th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+
+
+.resa-form{display:grid;gap:18px}
+.resa-form .cache{position:absolute;left:-9999px}
+.etape{margin:0;border:1px solid var(--verre-bord);background:var(--verre);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:16px;padding:18px;display:grid;gap:12px;box-shadow:var(--verre-ombre);min-width:0}
+.etape legend{font-family:var(--display);font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:10px;padding:0 6px;float:left;width:100%;margin-bottom:4px}
+.etape legend span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:.9rem;box-shadow:0 0 12px rgba(90,130,255,.45)}
+.aide{color:var(--muted);font-size:.93rem}
+.aide a{color:var(--lien);font-weight:600}
+.aide.petit{font-size:.82rem}
+.grille-verres{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:640px){.grille-verres{grid-template-columns:repeat(3,1fr)}}
+.choix-verre,.choix-creneau{position:relative;cursor:pointer}
+.choix-verre input,.choix-creneau input{position:absolute;opacity:0;pointer-events:none}
+.choix-verre span{display:grid;gap:4px;height:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--surface)}
+.choix-verre b{font-family:var(--display);font-size:1rem}
+.choix-verre small{color:var(--muted);font-size:.82rem;line-height:1.35}
+.choix-verre input:checked+span,.choix-creneau input:checked+span{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,96,28,.18)}
+.choix-verre input:focus-visible+span,.choix-creneau input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.mesures{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+@media (min-width:640px){.mesures{grid-template-columns:repeat(4,1fr)}}
+.resa-form label{display:grid;gap:6px;font-weight:600;font-size:.93rem}
+.resa-form input:not([type=radio]):not([type=file]),.resa-form select,.resa-form textarea{font:inherit;font-size:16px;font-weight:400;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:100%}
+.resa-form input:focus,.resa-form select:focus,.resa-form textarea:focus{outline:2px solid var(--orange);outline-offset:1px}
+.prix-live{border-radius:18px;padding:18px 20px;color:#fff;background:linear-gradient(135deg,#f07a3a,#d8540f);box-shadow:0 12px 28px rgba(232,96,28,.35);display:grid;gap:4px;position:sticky;top:110px;z-index:5}
+.prix-etiquette{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;opacity:.92}
+.prix-montant{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,9vw,3rem);line-height:1}
+.prix-detail{font-size:.92rem;opacity:.95}
+@media (max-width:759px){.prix-live{position:static}}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.photo-zone{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;text-align:center;min-height:130px;padding:14px 10px;border-radius:14px;border:2px dashed rgba(140,151,168,.6);background:var(--surface);cursor:pointer;overflow:hidden}
+.photo-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.photo-btn{font-family:var(--display);font-weight:800;font-size:1rem}
+.photo-zone small{color:var(--muted);font-weight:400;font-size:.8rem}
+.photo-zone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.photo-zone.ok{border-style:solid;border-color:var(--orange)}
+.jours{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
+.jour{flex:0 0 auto;scroll-snap-align:start;display:grid;justify-items:center;gap:2px;min-width:72px;padding:10px 8px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;cursor:pointer}
+.jour b{font-family:var(--display);font-size:1.4rem;line-height:1}
+.jour small{font-size:.75rem;color:var(--muted)}
+.jour[aria-checked=true]{border-color:var(--orange);background:var(--orange);color:#fff}
+.jour[aria-checked=true] small{color:#fff}
+.creneaux{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (min-width:640px){.creneaux{grid-template-columns:repeat(3,1fr)}}
+.choix-creneau span{display:block;text-align:center;padding:11px 6px;border-radius:10px;border:2px solid var(--line);background:var(--surface);font-weight:600;font-size:.92rem}
+.choix-creneau:first-child{grid-column:1/-1}
+.choix-creneau:first-child span{color:var(--orange);font-family:var(--display);font-weight:800}
+.coord{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.coord .large{grid-column:1/-1}
+@media (max-width:480px){.coord{grid-template-columns:1fr}}
+.btn-resa{justify-content:center;border:0;cursor:pointer;width:100%;font-size:1.2rem}
+.btn-resa:disabled{opacity:.7;cursor:wait}
+.resa-merci{display:grid;gap:14px;justify-items:start;padding:24px;border-radius:18px;background:var(--verre);border:1px solid var(--verre-bord);box-shadow:var(--verre-ombre)}
+.merci-prix{font-weight:700}
+.btn-bleu{background:var(--navy)}
+.resa-merci[hidden],.resa-form[hidden]{display:none}
+.grille-prix h3{font-family:var(--display);font-size:1.1rem}
+.table-defile{overflow-x:auto;margin:0 -6px}
+.grille-prix th small{display:block;white-space:nowrap;font-weight:600;color:var(--orange);font-size:.75rem}
+.grille-prix td{font-family:var(--display);font-weight:800;color:var(--orange);white-space:nowrap}
+.grille-prix thead th{font-size:.72rem;vertical-align:bottom}
+@media (max-width:480px){.grille-prix th,.grille-prix td{padding:8px 3px;font-size:.84rem}.grille-prix tbody th{font-size:.8rem}}
+.deplacement{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.deplacement li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.deplacement b{font-family:var(--display);color:var(--orange);white-space:nowrap}
+.prepaiement{display:grid;gap:8px;justify-items:start;padding:16px;border-radius:14px;border:2px solid var(--orange);width:100%}
+.prepaiement h3{font-family:var(--display);font-size:1.1rem}
+.prepaiement small{color:var(--muted)}
+.prepaiement[hidden]{display:none}
+.formule{margin:0;padding-left:1.3em;display:grid;gap:12px}
+.formule li::marker{color:var(--orange);font-family:var(--display);font-weight:800}
+.formule .deplacement{margin-top:6px}
+.grille-prix tbody th small{display:block;color:var(--muted);font-weight:400;font-size:.78rem;white-space:normal}
+.grille-prix td:nth-child(2){color:var(--muted);font-family:var(--body);font-weight:600;font-size:.85rem}
+
 /* Portrait de Dwinter en transparence dans le bandeau de l'accueil (on le devine derrière le texte) */
 .hero-portrait{position:absolute;top:0;right:0;bottom:0;width:78%;pointer-events:none;
   background:url(/images/portrait-dwinter-fond.jpg) 70% 12%/cover no-repeat;

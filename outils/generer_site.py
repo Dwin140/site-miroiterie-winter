@@ -368,7 +368,7 @@ def pied():
     <div><p class="ftitre">Miroiterie Winter</p><p>Vitrier, miroitier et serrurier à Rosny-sous-Bois (93), intervention 24h/24 dans toute l'Île-de-France.</p>
       <p class="reseaux"><a href="{INSTAGRAM}" rel="noopener" target="_blank" aria-label="Instagram Miroiterie Winter">{ICON_IG}<span>Instagram</span></a><a href="{MAPS}" rel="noopener" target="_blank" aria-label="Miroiterie Winter sur Google Maps">{ICON_MAP}<span>Google Maps</span></a></p>
       <p><a class="lien-avis" href="{AVIS}" rel="noopener" target="_blank">★ Laisser un avis Google</a></p></div>
-    <div><p class="ftitre">Sur le site</p><ul><li><a href="/#services">Nos services</a></li><li><a href="/vitrier-urgence/">Vitrier d'urgence 24h/24</a></li><li><a href="/pose-de-fenetres/">Pose de fenêtres</a></li><li><a href="/pose-de-volets-roulants/">Pose de volets roulants</a></li><li><a href="/miroir-sur-mesure/">Miroir sur mesure</a></li><li><a href="/paroi-de-douche/">Paroi de douche</a></li><li><a href="/verriere-marquise/">Verrière et marquise</a></li><li><a href="/serrurerie-cremone/">Serrurerie et crémones</a></li><li><a href="/pose-de-chatiere/">Pose de chatière</a></li><li><a href="/#avis">Avis clients</a></li><li><a href="/#zone">Zone d'intervention</a></li><li><a href="/#faq">Questions fréquentes</a></li><li><a href="/#contact">Contact et devis</a></li></ul></div>
+    <div><p class="ftitre">Sur le site</p><ul><li><a href="/#services">Nos services</a></li><li><a href="/vitrier-urgence/">Vitrier d'urgence 24h/24</a></li><li><a href="/reservation-vitre/">Réserver en ligne, dès 170 €</a></li><li><a href="/pose-de-fenetres/">Pose de fenêtres</a></li><li><a href="/pose-de-volets-roulants/">Pose de volets roulants</a></li><li><a href="/miroir-sur-mesure/">Miroir sur mesure</a></li><li><a href="/paroi-de-douche/">Paroi de douche</a></li><li><a href="/verriere-marquise/">Verrière et marquise</a></li><li><a href="/serrurerie-cremone/">Serrurerie et crémones</a></li><li><a href="/pose-de-chatiere/">Pose de chatière</a></li><li><a href="/#avis">Avis clients</a></li><li><a href="/#zone">Zone d'intervention</a></li><li><a href="/#faq">Questions fréquentes</a></li><li><a href="/#contact">Contact et devis</a></li></ul></div>
     <div><p class="ftitre">Villes</p><ul class="villes-pied"><li><a href="/">Vitrier Rosny-sous-Bois</a></li>{"".join(f'<li><a href="/{v["slug"]}/">Vitrier {e(v["nom"])}</a></li>' for v in VILLES if v["slug"] in VILLES_PIED)}</ul></div>
     <div><p class="ftitre">Départements</p><ul><li><a href="/vitrier-paris/">Vitrier Paris (75)</a></li>{"".join(f'<li><a href="/{d["slug"]}/">Vitrier {e(d["nom"])} ({d["num"]})</a></li>' for d in DEPARTEMENTS)}</ul></div>
   </div>
@@ -477,6 +477,7 @@ def page_accueil():
     h += hero("Vitrier · Miroitier · Serrurier à Rosny-sous-Bois", "Vitre cassée ? On intervient 24h/24.",
               "Vitrier à Rosny-sous-Bois : urgence casse, miroirs sur mesure, crédences, parois de douche, fenêtres et volets. Devis immédiat et remplacement le jour même dès que possible, partout en Île-de-France.", portrait=True)
     h += bloc_casse()
+    h += bloc_resa()
     h += f'''<section id="services"><div class="wrap">
   <div><p class="eyebrow">Nos services</p><h2>Verre, miroir, fenêtres et serrurerie</h2></div>
   {cartes_services()}
@@ -586,7 +587,7 @@ def page_pose(key):
     villes = "".join(f'<a href="/{S["slug"]}/{vs}/">{e(S["court"])} {e(n)}</a>' for vs,n,_c,_a,_f,_v,_l in VILLES_POSE)
     deps = "".join(f'<a href="/{d["slug"]}/">{e(d["nom"])} ({d["num"]})</a>' for d in DEPARTEMENTS)
     h += f'''<section><div class="wrap"><div class="blocs deux">{image + blocs if key == "chatieres" else blocs + image}</div></div></section>
-{galerie}{bloc_videos(key)}<section class="fond"><div class="wrap"><div><p class="eyebrow">Près de chez vous</p><h2>{e(S["court"])} dans votre ville</h2></div><div class="villes">{villes}</div>
+{galerie}{bloc_resa() if key == "urgences" else ""}{bloc_videos(key)}<section class="fond"><div class="wrap"><div><p class="eyebrow">Près de chez vous</p><h2>{e(S["court"])} dans votre ville</h2></div><div class="villes">{villes}</div>
 <p>Nous intervenons aussi dans toute l'Île-de-France :</p><div class="villes">{deps}</div>
 {liens_autres_services(key)}</div></section>
 {bloc_avis()}
@@ -630,7 +631,7 @@ def page_pose_ville(key, vv):
   {liens_autres_services(key, vs, an)}
   <p><a class="lien-fort" href="{lien_vitrier}">Vitrier {e(an)} : vitre cassée, miroirs, parois de douche →</a></p></div>
 </div></div></section>
-{bloc_attente(S) if key == "urgences" else ""}{bloc_galerie(S, fond=True) if key == "chatieres" else ""}{bloc_videos(key, fond=True)}{bloc_avis()}
+{bloc_attente(S) + bloc_resa() if key == "urgences" else ""}{bloc_galerie(S, fond=True) if key == "chatieres" else ""}{bloc_videos(key, fond=True)}{bloc_avis()}
 {bloc_faq(faq, f'{S["court"]} {an} : vos questions')}
 <section class="fond"><div class="wrap"><div><p class="eyebrow">Autres villes</p><h2>{e(S["court"])} près de chez vous</h2></div><div class="villes"><a href="/{S["slug"]}/">{e(S["court"])} en Île-de-France</a>{autres}</div></div></section>
 '''
@@ -741,6 +742,185 @@ def page_realisations():
     h += pied()
     ecrire(chemin, h); PAGES.append((chemin, "0.7"))
 
+# ---------------------------------------------------------------- réservation en ligne (verres simples)
+# Demande de Dwinter du 03/12/2026 : réserver en ligne le remplacement d'un verre SIMPLE (clair, imprimé,
+# cathédrale, dépoli, armé) coupé sur place. Pas de double vitrage, pas de miroir. Photos du verre et de l'accès obligatoires.
+# Prix = verre au m² + pose selon le temps + forfait + déplacement (formule dans RESA, calcul repris dans /reservation.js).
+# À partir de 2 m : 2 compagnons obligatoires (déjà compris dans le prix de la tranche).
+RESA = dict(
+  # Formule (demande de Dwinter 03/12/2026) : prix = verre (m² x prix au m²) + pose (temps x taux x compagnons)
+  # + forfait intervention + déplacement par zone, arrondi aux 5 € au-dessus, jamais moins que « minimum ».
+  # Temps de pose = 30 min de préparation + par verre (15 min + 30 min par m²), arrondi à la demi-heure, 1 h minimum.
+  # 2 compagnons dès qu'un côté fait 2 m ou plus. Au-delà de 2,50 m de côté : sur devis.
+  # (clé, nom, description, prix du verre au m² fourni et coupé, ou None = sur devis)
+  verres=[("clair","Verre clair","Transparent, le plus courant",70),
+          ("imprime","Imprimé, cathédrale, G200","À motifs : laisse passer la lumière sans voir à travers",85),
+          ("depoli","Dépoli / opale","Blanc laiteux ou sablé (salle de bain, porte)",95),
+          ("arme","Verre armé","Avec un grillage dans le verre (cave, marquise, porte de service)",120),
+          ("inconnu","Je ne sais pas","On le verra sur votre photo",85),
+          ("double","Double vitrage","Sur devis : nous vous répondons avec un prix d'après vos photos",None),
+          ("miroir","Miroir","Sur devis : nous vous répondons avec un prix d'après vos photos",None)],
+  m2_min=0.25,     # surface minimum comptée par verre
+  taux=70,         # € de l'heure par compagnon
+  forfait=70,      # préparation, mastic ou joints, nettoyage, évacuation du verre cassé
+  minimum=170,
+  deux_a=200,      # cm : 2 compagnons dès ce côté
+  max_cote=250,
+  acompte=170,     # acompte fixe après la réservation (un seul lien SumUp à 170 €, choix de Dwinter 03/12/2026)
+  # Déplacement selon le code postal (aller-retour depuis Rosny : carburant, camion, temps de route)
+  deplacement=[("Rosny-sous-Bois",["93110"],20),
+               ("Moins de 10 km",["93130","93250","93100","94120","93140","93170","93230","93220","93340","93360","93330","94170","94130","94300","94160","93260","93310","93190","93390","93160","93320","93000","93500","94340","94100","94210","94360","75020","75019","75012","75011"],30),
+               ("Paris, Seine-Saint-Denis, Val-de-Marne",["75","93","94"],40),
+               ("Hauts-de-Seine (92)",["92"],50),
+               ("Val-d'Oise (95)",["95"],60),
+               ("Seine-et-Marne (77), Essonne (91), Yvelines (78)",["77","91","78"],70)],
+  exemples=[(40,50,"clair","93110"),(80,150,"clair","93130"),(55,180,"imprime","75011"),(120,145,"depoli","93200"),(100,200,"clair","94000"),(200,200,"clair","91000")],
+  creneaux=["Dès que possible (urgence)","8h – 10h","10h – 12h","14h – 16h","16h – 18h","18h – 20h"])
+
+def resa_prix(l, h, cle, cp, n=1):
+    """Même calcul que reservation.js. Renvoie (total, détail) ou (None, raison)."""
+    import math
+    pm = {k: p for k,_n,_d,p in RESA["verres"]}[cle]
+    if pm is None or max(l,h) > RESA["max_cote"]: return None, "sur devis"
+    z = next((z for z in RESA["deplacement"] if any(cp.startswith(x) for x in z[1])), None)
+    s = max(l*h/1e4, RESA["m2_min"])
+    c = 2 if max(l,h) >= RESA["deux_a"] else 1
+    t = max(1, math.ceil((0.5+n*(0.25+0.5*s))*2)/2)
+    verre = n*s*pm; pose = t*RESA["taux"]*c
+    tot = max(RESA["minimum"], math.ceil((verre+pose+RESA["forfait"]+z[2])/5)*5)
+    return tot, dict(verre=round(verre), temps=t, comp=c, pose=round(pose), dep=z[2], zone=z[0])
+# Lien de paiement SumUp : le coller ici quand le compte est prêt (le bouton « Payer en ligne » apparaît alors)
+SUMUP_LIEN = "https://pay.sumup.com/p/s/XDQAHTFFK4"
+
+def bloc_resa():
+    m = RESA["minimum"]
+    return f'''<section class="resa-promo"><div class="wrap">
+  <a class="resa-carte" href="/reservation-vitre/">
+    <span class="resa-prix"><small>dès</small>{m}<small>€</small></span>
+    <span class="resa-txt"><b>Verre simple cassé ? Réservez en ligne.</b><span>Choisissez votre verre, envoyez une photo, voyez le prix tout de suite et choisissez votre créneau.</span></span>
+    <span class="resa-go" aria-hidden="true">→</span>
+  </a>
+</div></section>
+'''
+
+def page_reservation():
+    chemin = "/reservation-vitre/"
+    ariane = [("Accueil","/"),("Réserver en ligne",chemin)]
+    mini = RESA["minimum"]
+    svc = {"@context":"https://schema.org","@type":"Service","name":"Remplacement de verre simple sur rendez-vous","serviceType":"Remplacement de vitre","provider":{"@id":DOMAINE+"/#entreprise"},"areaServed":"Île-de-France","url":DOMAINE+chemin,
+           "offers":{"@type":"Offer","priceCurrency":"EUR","price":str(mini),"description":f"Remplacement d'un verre simple, fourni et posé, à partir de {mini} €"}}
+    faq = [("Quels verres ont un prix immédiat ?","Les verres simples que nous coupons sur place : clair, imprimé, cathédrale, G200, dépoli et armé. Pour un double vitrage ou un miroir, c'est sur devis : envoyez vos photos et vos mesures, nous vous répondons avec un prix, puis nous venons prendre les mesures exactes si besoin."),
+           ("Pourquoi des photos sont obligatoires ?","La photo du verre nous montre le cadre et le type de verre. La photo de l'accès nous montre l'étage, l'escalier ou la hauteur. Nous vérifions que tout est possible avant de venir, et nous préparons le bon verre."),
+           ("Le prix affiché est-il le prix final ?","C'est le prix pour les mesures que vous donnez, verre fourni et posé, déplacement compris. Si les photos ou les mesures réelles montrent autre chose, nous vous appelons avant de venir et vous validez le nouveau prix."),
+           ("Pourquoi deux personnes pour un grand verre ?","À partir de 2 mètres de côté, un verre est lourd et fragile à porter. Pour votre sécurité et celle du verre, nous venons toujours à deux. Le calcul en tient compte automatiquement."),
+           ("Comment le créneau est-il confirmé ?","Nous vous appelons ou vous envoyons un SMS pour confirmer l'heure. Pour une urgence, appelez directement le "+TEL+".")]
+    ld = [ENTREPRISE, svc, fil_ld(ariane), faq_ld(faq)]
+    h = tete(f"Réserver un vitrier en ligne, dès {mini} € | Miroiterie Winter",
+             f"Vitre simple cassée : choisissez votre verre, envoyez une photo, voyez le prix tout de suite et réservez votre créneau. Dès {mini} € fourni et posé.", chemin, ld)
+    h += '<div class="wrap">' + fil(ariane) + '</div>'
+    h += hero("Réservation en ligne · Verre simple", f"Votre vitre remplacée, dès {mini} €.",
+              "Verre clair, imprimé, cathédrale, G200, dépoli ou armé : nous le coupons sur place aux bonnes mesures. Choisissez votre verre, envoyez une photo, voyez le prix et réservez votre créneau.")
+    verres = "".join(f'''<label class="choix-verre"><input type="radio" name="type_verre" value="{e(n)}" data-cle="{k}" required{" checked" if k=="clair" else ""}><span><b>{e(n)}</b><small>{e(d)}</small></span></label>''' for k,n,d,_p in RESA["verres"])
+    creneaux = "".join(f'<label class="choix-creneau"><input type="radio" name="creneau" value="{e(c)}" required{" checked" if i==0 else ""}><span>{e(c)}</span></label>' for i,c in enumerate(RESA["creneaux"]))
+    nomv = {k: n for k,n,_d,_p in RESA["verres"]}
+    m2 = "".join(f'<li><span>{e(n)}</span><b>{p}\u00a0€/m²</b></li>' for k,n,_d,p in RESA["verres"] if p and k != "inconnu")
+    dep = "".join(f'<li><span>{e(n)}</span><b>{p}\u00a0€</b></li>' for n,_l,p in RESA["deplacement"])
+    ex = ""
+    for l,hh,k,cp in RESA["exemples"]:
+        tot, d = resa_prix(l,hh,k,cp)
+        ex += f'<tr><th scope="row">{e(nomv[k])}<small>{l}\u00a0×\u00a0{hh}\u00a0cm · {e(d["zone"])}</small></th><td>{d["comp"]}\u00a0pers. · {int(d["temps"])}\u00a0h{" 30" if d["temps"]%1 else ""}</td><td>{tot}\u00a0€</td></tr>'
+    grille = f'''<div class="grille-prix"><h2>Comment le prix est calculé</h2>
+  <ol class="formule"><li><b>Le verre</b> : sa surface (largeur × hauteur) × le prix au m².<ul class="deplacement">{m2}</ul></li>
+  <li><b>La pose</b> : {RESA["taux"]}\u00a0€ de l'heure par compagnon, 1\u00a0heure minimum. Plus le verre est grand, plus c'est long. À partir de 2\u00a0m de côté, nous venons toujours à deux.</li>
+  <li><b>L'intervention</b> : {RESA["forfait"]}\u00a0€ (préparation, mastic ou joints, nettoyage, évacuation du verre cassé).</li>
+  <li><b>Le déplacement</b>, selon votre ville :<ul class="deplacement">{dep}</ul></li></ol>
+  <p class="aide">Minimum {RESA["minimum"]}\u00a0€ tout compris. Au-delà de 2,50\u00a0m de côté : <a href="{TEL_LIEN}">appelez-nous</a>.</p>
+  <h3>Exemples, tout compris</h3>
+  <div class="table-defile"><table><thead><tr><th scope="col">Verre</th><th scope="col">Pose</th><th scope="col">Prix</th></tr></thead><tbody>{ex}</tbody></table></div></div>'''
+    data = json.dumps({"prix":{k:p for k,_n,_d,p in RESA["verres"]},"m2_min":RESA["m2_min"],"taux":RESA["taux"],"forfait":RESA["forfait"],"min":RESA["minimum"],"deux":RESA["deux_a"],"max":RESA["max_cote"],"acompte":RESA["acompte"],"dep":[[n,l,p] for n,l,p in RESA["deplacement"]]}, ensure_ascii=False)
+    h += f'''<section><div class="wrap resa">
+{grille}
+<form id="resa" class="resa-form" name="reservation-vitre" method="POST" action="/reservation-vitre/merci/" data-netlify="true" netlify-honeypot="adresse_web" enctype="multipart/form-data" data-grille='{e(data)}'>
+  <input type="hidden" name="form-name" value="reservation-vitre">
+  <p class="cache"><label>Ne pas remplir : <input name="adresse_web"></label></p>
+  <input type="hidden" name="prix_estime" id="prix_estime">
+  <input type="hidden" name="detail_calcul" id="detail_calcul">
+
+  <fieldset class="etape"><legend><span>1</span> Votre verre</legend>
+    <p class="aide">Prix immédiat pour les verres simples. Double vitrage et miroir : sur devis, envoyez quand même vos photos et vos mesures, nous vous répondons avec un prix.</p>
+    <div class="grille-verres">{verres}</div>
+  </fieldset>
+
+  <fieldset class="etape"><legend><span>2</span> Les mesures, à peu près</legend>
+    <p class="aide">Mesurez le verre en centimètres. Une mesure à peu près suffit : nous apportons toujours un verre un peu plus grand et nous le coupons sur place à la bonne taille.</p>
+    <div class="mesures">
+      <label>Largeur (cm)<input type="number" name="largeur_cm" id="largeur" inputmode="numeric" min="5" max="400" step="1" placeholder="ex. 60" required></label>
+      <label>Hauteur (cm)<input type="number" name="hauteur_cm" id="hauteur" inputmode="numeric" min="5" max="400" step="1" placeholder="ex. 100" required></label>
+      <label>Code postal de l'intervention<input name="code_postal" id="cp" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{{5}}" maxlength="5" placeholder="ex. 93110" required></label>
+      <label>Nombre de verres<select name="nombre_verres" id="nombre">{"".join(f'<option value="{i}">{i}</option>' for i in range(1,7))}</select></label>
+    </div>
+  </fieldset>
+
+  <div class="prix-live" id="prix-live" aria-live="polite">
+    <p class="prix-etiquette">Votre prix tout compris : verre, pose, déplacement</p>
+    <p class="prix-montant" id="prix-montant">dès {mini} €</p>
+    <p class="prix-detail" id="prix-detail">Indiquez vos mesures pour voir le prix.</p>
+  </div>
+
+  <fieldset class="etape"><legend><span>3</span> Les photos (obligatoires)</legend>
+    <div class="photos">
+      <label class="photo-zone"><input type="file" name="photo_verre" id="photo" accept="image/*" required><span class="photo-btn">📷 Photo du verre</span><small>La vitre en entier, avec le cadre</small><img id="apercu-photo" alt="" hidden></label>
+      <label class="photo-zone"><input type="file" name="photo_acces" id="photo_acces" accept="image/*" required><span class="photo-btn">🪜 Photo de l'accès</span><small>Escalier, couloir, ou la fenêtre vue de loin</small><img id="apercu-photo_acces" alt="" hidden></label>
+    </div>
+    <label class="acces">Où se trouve le verre ?<select name="acces" required>
+      <option value="">Choisir…</option><option>Rez-de-chaussée</option><option>Étage avec ascenseur</option><option>Étage sans ascenseur</option><option>En hauteur, il faut une échelle</option><option>Vitrine de commerce</option></select></label>
+  </fieldset>
+
+  <fieldset class="etape"><legend><span>4</span> Votre créneau</legend>
+    <div class="jours" id="jours" role="radiogroup" aria-label="Jour du rendez-vous"></div>
+    <input type="hidden" name="jour" id="jour">
+    <div class="creneaux">{creneaux}</div>
+    <p class="aide">Nous vous appelons pour confirmer l'heure exacte.</p>
+  </fieldset>
+
+  <fieldset class="etape"><legend><span>5</span> Vos coordonnées</legend>
+    <div class="coord">
+      <label>Prénom et nom<input name="nom" autocomplete="name" required></label>
+      <label>Téléphone<input type="tel" name="telephone" autocomplete="tel" inputmode="tel" required></label>
+      <label class="large">Adresse de l'intervention<input name="adresse" autocomplete="street-address" required></label>
+      <label>Ville<input name="ville" autocomplete="address-level2" required></label>
+      <label class="large">Étage, code d'entrée, précisions (facultatif)<textarea name="message" rows="3"></textarea></label>
+    </div>
+  </fieldset>
+
+  <button class="btn btn-resa" type="submit" id="envoyer">Réserver mon rendez-vous</button>
+  <p class="aide" id="etat" role="status"></p>
+  <p class="aide petit">Vos informations servent uniquement à préparer l'intervention. Le prix change seulement si les photos montrent autre chose : dans ce cas, nous vous appelons avant de venir.</p>
+</form>
+<div class="resa-merci" id="merci" hidden tabindex="-1">
+  <p class="eyebrow">C'est envoyé</p>
+  <h2>Merci, votre demande est bien reçue.</h2>
+  <p>Nous regardons vos photos et nous vous appelons pour confirmer le rendez-vous.</p>
+  <p class="merci-prix" id="merci-prix"></p>
+  <div class="prepaiement" id="prepaiement"><h3>Prépaiement</h3><p id="merci-acompte">Acompte de {RESA["acompte"]} € à régler pour bloquer votre créneau, le reste à la fin de l'intervention.</p>
+  {f'<a class="btn" href="{SUMUP_LIEN}" rel="noopener" target="_blank">Payer l\'acompte en ligne</a><small>Paiement sécurisé par carte bancaire avec SumUp.</small>' if SUMUP_LIEN else '<small>Nous vous envoyons le lien de paiement par SMS quand nous confirmons le rendez-vous.</small>'}</div>
+  <a class="btn btn-bleu" href="{TEL_LIEN}">{ICON_TEL} {TEL}</a>
+</div>
+</div></section>
+{bloc_faq(faq, "Réservation en ligne : vos questions")}
+<script src="/reservation.js" defer></script>
+'''
+    h += pied()
+    ecrire(chemin, h); PAGES.append((chemin, "0.9"))
+
+def page_merci():
+    chemin = "/reservation-vitre/merci/"
+    h = tete("Demande reçue | Miroiterie Winter", "Votre demande de rendez-vous est bien reçue.", chemin, robots="noindex")
+    h += hero("C'est envoyé", "Merci, votre demande est bien reçue.", "Nous regardons vos photos et nous vous appelons pour confirmer le rendez-vous. Pour une urgence, appelez-nous directement.", facts=False)
+    h += pied()
+    ecrire(chemin, h)
+
+
 # ---------------------------------------------------------------- mentions légales
 def page_mentions():
     chemin = "/mentions-legales/"
@@ -753,7 +933,7 @@ def page_mentions():
 <h2>Hébergement</h2>
 <p>Netlify, Inc., San Francisco, Californie, États-Unis · www.netlify.com</p>
 <h2>Données personnelles</h2>
-<p>Ce site ne dépose pas de cookie publicitaire et ne contient pas de formulaire. Les informations que vous nous transmettez par téléphone, SMS ou e-mail servent uniquement à répondre à votre demande et à établir votre devis. Vous pouvez demander leur suppression à tout moment à {MAIL}.</p>
+<p>Ce site ne dépose pas de cookie publicitaire. Le formulaire de réservation en ligne est géré par notre hébergeur Netlify : vos réponses et vos photos nous sont transmises par e-mail. Les informations que vous nous transmettez par ce formulaire, par téléphone, SMS ou e-mail servent uniquement à répondre à votre demande et à établir votre devis. Vous pouvez demander leur suppression à tout moment à {MAIL}.</p>
 <h2>Propriété</h2>
 <p>Les textes, photos et logos de ce site appartiennent à Miroiterie Winter. Toute reproduction sans autorisation est interdite.</p>
 <p>Seul le site miroiterie-winter.fr est édité par Miroiterie Winter.</p>
@@ -780,6 +960,8 @@ for k in SERVICES_POSE:
     page_pose(k)
     for vv in VILLES_POSE:
         page_pose_ville(k, vv)
+page_reservation()
+page_merci()
 page_mentions()
 page_404()
 
