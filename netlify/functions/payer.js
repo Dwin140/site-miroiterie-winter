@@ -1,7 +1,7 @@
 // Bouton « Payer l'acompte » : crée un paiement SumUp lié à la réservation (référence), puis envoie le client sur la page SumUp.
 // Quand le client a payé, SumUp prévient la fonction sumup-webhook, qui bloque le créneau tout seul.
 // Sans clé SumUp (ou si SumUp ne répond pas), on garde l'ancien lien de paiement fixe.
-const { appel, codeMarchand, ACOMPTE, acompteDe, LIEN_SECOURS, MONTANT_TEST, modeTest } = require("../lib/sumup");
+const { cle, appel, codeMarchand, ACOMPTE, acompteDe, LIEN_SECOURS, MONTANT_TEST, modeTest } = require("../lib/sumup");
 const { lire } = require("../lib/creneaux");
 // Prix de la réservation (gardé par submission-created) : on attend quelques secondes s'il n'est pas encore arrivé.
 async function prixDe(event, ref) {
@@ -27,7 +27,7 @@ exports.handler = async (event) => {
   // (bug vu par Dwinter le 04/12/2026 : acompte 1 500 € affiché, 170 € demandé sur SumUp). On explique au client d'appeler.
   const echec = (raison) => test || montant === ACOMPTE ? panne(raison) : { statusCode: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
     body: `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Paiement de l'acompte</title><body style="font-family:system-ui,sans-serif;margin:16px;color:#1d232c;background:#faf8f4"><h1 style="color:#16325f;font-size:1.3rem">Votre demande est bien reçue</h1><p>Le paiement en ligne de l'acompte de <b>${montant} €</b> ne fonctionne pas pour le moment.</p><p>Appelez-nous pour régler l'acompte et réserver votre créneau :</p><p><a href="tel:+33783386824" style="display:block;text-align:center;background:#e8601c;color:#fff;border-radius:10px;padding:14px;font-weight:bold;text-decoration:none;font-size:18px">📞 07 83 38 68 24</a></p><p>Référence : ${ref}</p></body></html>` };
-  if (!process.env.SUMUP_API_KEY) { console.log("Paiement : clé SUMUP_API_KEY absente"); return echec("La clé SUMUP_API_KEY n'est pas lue par le site."); }
+  if (!cle()) { console.log("Paiement : clé SUMUP_API_KEY absente"); return echec("La clé SUMUP_API_KEY n'est pas lue par le site."); }
   try {
     const c = await appel("/checkouts", { method: "POST", body: JSON.stringify({
       amount: montant, currency: "EUR", checkout_reference: ref + "-" + Date.now().toString(36), merchant_code: await codeMarchand(),

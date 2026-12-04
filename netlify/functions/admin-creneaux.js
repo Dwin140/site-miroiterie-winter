@@ -3,11 +3,13 @@
 // « Supprimer » = retirer une demande (client qui ne paie pas). Adresse : /.netlify/functions/admin-creneaux?cle=XXX
 // (XXX = variable ADMIN_CLE dans Netlify).
 const { lire, ecrire, URGENCE, bloques } = require("../lib/creneaux");
-const { jetonTest, modeTest, appel, codeMarchand } = require("../lib/sumup");
+const { jetonTest, modeTest, appel, codeMarchand, cle, nomCle, diagnostic } = require("../lib/sumup");
 // Vérifie que la clé SumUp marche (sinon le client est envoyé vers l'ancien lien fixe à 170 € et le créneau ne se bloque pas tout seul).
 async function etatSumup() {
-  if (!process.env.SUMUP_API_KEY) return '<b class="err">clé SUMUP_API_KEY absente</b> : le paiement passe par l\'ancien lien fixe à 170 €.';
-  try { const c = await codeMarchand(); return c ? `<b class="paye">OK</b> (compte ${esc(c)})` : '<b class="err">code marchand introuvable</b>'; }
+  if (!cle()) { const d = diagnostic();
+    return '<b class="err">clé SUMUP_API_KEY absente</b>' + (d.length ? ` · variables trouvées : ${d.map((v) => `« ${esc(v.nom)} » (${v.longueur} caractères)`).join(", ")}` : " · aucune variable « SumUp » n'arrive jusqu'au site (scope « Functions » non coché, ou pas de nouveau déploiement depuis l'ajout)"); }
+  const faute = nomCle() !== "SUMUP_API_KEY" ? ` · nom de la variable : « ${esc(nomCle())} » (accepté, mais le bon nom est SUMUP_API_KEY)` : "";
+  try { const c = await codeMarchand(); return c ? `<b class="paye">OK</b> (compte ${esc(c)})${faute}` : '<b class="err">code marchand introuvable</b>' + faute; }
   catch (e) { return `<b class="err">erreur</b> ${esc(e.message.slice(0, 160))}`; }
 }
 const { jeton } = require("../lib/agenda");
