@@ -26,12 +26,36 @@ async function ecrireRelances(event, o) { await store(event).setJSON("relances",
 // - sinon le créneau de 2 h choisi.
 const PLAGES = ["8h – 10h", "10h – 12h", "14h – 16h", "16h – 18h", "18h – 20h"];
 const nb = (r) => parseInt(r.verres, 10) || 1;
-const journee = (r) => nb(r) >= 10;
-const long = (r) => journee(r) || /marquise|verri[eè]re/i.test(r.emplacement || "") || nb(r) >= 4;
+// Volets roulants (demande de Dwinter du 04/12/2026) : 1 volet = 2 h, 2 volets = 4 h, 3 à 5 volets = 1 journée,
+// puis 1 journée de plus par tranche de 5 volets (10 volets = 2 jours, 15 = 3 jours). Les jours se suivent.
+const volet = (r) => r.type === "volet";
+const nbVolets = (r) => parseInt(r.volets, 10) || 1;
+const joursVolets = (n) => (n >= 3 ? Math.ceil(n / 5) : 0);
+const journee = (r) => (volet(r) ? nbVolets(r) >= 3 : nb(r) >= 10);
+const long = (r) => journee(r) || (volet(r) ? nbVolets(r) === 2 : /marquise|verri[eè]re/i.test(r.emplacement || "") || nb(r) >= 4);
+const nbJours = (r) => (volet(r) ? Math.max(1, joursVolets(nbVolets(r))) : 1);
+// Créneaux bloqués le jour choisi
 function bloques(r) {
   if (!r.creneau || URGENCE.test(r.creneau)) return [];
   if (journee(r)) return PLAGES.slice();
   const i = PLAGES.indexOf(r.creneau), suivant = long(r) && i >= 0 ? PLAGES[i + 1] : null;
   return suivant ? [r.creneau, suivant] : [r.creneau];
 }
-module.exports = { PLAGES, long, journee, bloques, lire, ecrire, URGENCE, lireIncompletes, ecrireIncompletes, lireRelances, ecrireRelances };
+// « ven. 4 déc. 2026 » + k jours → « sam. 5 déc. 2026 » (même écriture que la page de réservation)
+const JS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."], MS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+function dateDe(jour) {
+  const m = String(jour || "").match(/(\d{1,2})\s+([a-zéû]+)\.?\s+(\d{4})/i); if (!m) return null;
+  const mois = MS.findIndex((x) => m[2].toLowerCase().startsWith(x.slice(0, 3))); if (mois < 0) return null;
+  return new Date(Date.UTC(+m[3], mois, +m[1], 12));
+}
+function decaler(jour, k) {
+  const d = dateDe(jour); if (!d) return null; d.setUTCDate(d.getUTCDate() + k);
+  return `${JS[d.getUTCDay()]} ${d.getUTCDate()} ${MS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+// Tout ce qu'une réservation bloque : [[jour, créneau], …] (plusieurs jours pour 6 volets et plus)
+function occupations(r) {
+  const o = bloques(r).map((c) => [r.jour, c]);
+  for (let k = 1; k < nbJours(r) && o.length; k++) { const j = decaler(r.jour, k); if (j) PLAGES.forEach((c) => o.push([j, c])); }
+  return o;
+}
+module.exports = { PLAGES, long, journee, bloques, occupations, nbJours, decaler, dateDe, joursVolets, lire, ecrire, URGENCE, lireIncompletes, ecrireIncompletes, lireRelances, ecrireRelances };
