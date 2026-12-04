@@ -1,13 +1,13 @@
 // SumUp appelle cette adresse quand un paiement change d'état. On vérifie auprès de SumUp que c'est bien PAYÉ,
 // puis on marque la réservation « payée » : le créneau disparaît pour les autres clients, sans action de Dwinter.
 // Le client reçoit un e-mail « rendez-vous confirmé » et Dwinter un e-mail « acompte reçu » (Brevo).
-const { appel, MONTANT_TEST } = require("../lib/sumup");
+const { appel, MONTANT_TEST, cle } = require("../lib/sumup");
 const { lire, ecrire } = require("../lib/creneaux");
 const { envoyer } = require("../lib/mail");
 exports.handler = async (event) => {
   let id = null;
   try { id = JSON.parse(event.body || "{}").id; } catch (e) {}
-  if (!id || !process.env.SUMUP_API_KEY) return { statusCode: 200, body: "" };
+  if (!id || !cle()) return { statusCode: 200, body: "" };
   try {
     const c = await appel("/checkouts/" + encodeURIComponent(id));
     if (!c || c.status !== "PAID") return { statusCode: 200, body: "" };
