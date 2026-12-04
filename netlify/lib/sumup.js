@@ -2,9 +2,8 @@
 const API = "https://api.sumup.com/v0.1";
 const ACOMPTE = 170;
 // Acompte selon le prix (demande de Dwinter du 03/12/2026, pour ne pas avancer l'argent des verres sur les gros chantiers) :
-// jusqu'à 500 € → 170 € (ou le prix s'il est plus bas) ; au-dessus → la moitié du prix, arrondie aux 5 € supérieurs.
-const SEUIL_MOITIE = 500;
-const acompteDe = (prix) => { prix = Number(prix) || 0; if (!prix) return ACOMPTE; return prix <= SEUIL_MOITIE ? Math.min(prix, ACOMPTE) : Math.ceil(prix / 2 / 5) * 5; };
+// Depuis le 04/12/2026 (demande de Dwinter) : TOUJOURS la moitié du prix, arrondie aux 5 € supérieurs. Prix inconnu → 170 €.
+const acompteDe = (prix) => { prix = Number(prix) || 0; if (!prix) return ACOMPTE; return Math.ceil(prix / 2 / 5) * 5; };
 const LIEN_SECOURS = "https://pay.sumup.com/p/s/XDQAHTFFK4"; // lien fixe, utilisé si l'API ne répond pas
 async function appel(chemin, options = {}) {
   const r = await fetch(API + chemin, { ...options, headers: { authorization: "Bearer " + process.env.SUMUP_API_KEY, "content-type": "application/json", ...(options.headers || {}) } });

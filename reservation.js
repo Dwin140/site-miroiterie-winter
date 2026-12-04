@@ -24,7 +24,7 @@
     for(i=0;i<VILLES.length;i++){if(norm(VILLES[i][0]).indexOf(n)===0)return null;} // encore en train d'écrire
     return n.length<3?null:false; // ville inconnue (hors Île-de-France ou mal écrite)
   }
-  function acompteDe(p){return p<=(G.seuil||500)?Math.min(p,G.acompte):Math.ceil(p/2/5)*5;} // 170 € jusqu'à 500 €, sinon la moitié
+  function acompteDe(p){return Math.ceil(p/2/5)*5;} // toujours la moitié du prix (demande de Dwinter du 04/12/2026)
   function depl(km){for(var i=0;i<G.dep.length;i++){if(km<=G.dep[i][0])return G.dep[i][1];}return G.dep[G.dep.length-1][1];}
   function calcul(){
     var l=parseFloat($('largeur').value)||0, h=parseFloat($('hauteur').value)||0, n=parseInt($('nombre').value,10)||1, cp=($('cp').value||'').trim();

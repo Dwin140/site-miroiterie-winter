@@ -20,10 +20,10 @@ exports.handler = async (event) => {
   const panne = (raison) => test ? { statusCode: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
     body: `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><body style="font-family:system-ui;margin:16px"><h1 style="color:#b3261e;font-size:1.2rem">Mode test : SumUp n'a pas créé le paiement à 1 €</h1><p>${String(raison).replace(/[<>&]/g, "")}</p><p>Un client serait envoyé vers l'ancien lien fixe à 170 € (le créneau ne se bloquerait pas tout seul). Envoyez une capture de cet écran.</p></body>` } : vers(LIEN_SECOURS);
   if (!ref) return panne("Référence de réservation manquante.");
-  // Prix enregistré côté site (le client ne peut pas le changer) ; à défaut, celui de l'écran, mais jamais moins de 170 €.
+  // Prix enregistré côté site (le client ne peut pas le changer) ; à défaut, celui de l'écran (jamais moins de 85 €, la moitié du prix minimum).
   const prixSite = await prixDe(event, ref), prixEcran = parseInt((event.queryStringParameters || {}).p, 10) || 0;
-  const montant = test ? MONTANT_TEST : prixSite ? acompteDe(prixSite) : Math.max(ACOMPTE, acompteDe(prixEcran));
-  // Le lien fixe de secours est à 170 € : pour un autre acompte (gros chantier = moitié du prix), on ne l'utilise JAMAIS
+  const montant = test ? MONTANT_TEST : prixSite ? acompteDe(prixSite) : Math.max(85, acompteDe(prixEcran));
+  // Le lien fixe de secours est à 170 € : pour un autre acompte (moitié du prix), on ne l'utilise JAMAIS
   // (bug vu par Dwinter le 04/12/2026 : acompte 1 500 € affiché, 170 € demandé sur SumUp). On explique au client d'appeler.
   const echec = (raison) => test || montant === ACOMPTE ? panne(raison) : { statusCode: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" },
     body: `<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Paiement de l'acompte</title><body style="font-family:system-ui,sans-serif;margin:16px;color:#1d232c;background:#faf8f4"><h1 style="color:#16325f;font-size:1.3rem">Votre demande est bien reçue</h1><p>Le paiement en ligne de l'acompte de <b>${montant} €</b> ne fonctionne pas pour le moment.</p><p>Appelez-nous pour régler l'acompte et réserver votre créneau :</p><p><a href="tel:+33783386824" style="display:block;text-align:center;background:#e8601c;color:#fff;border-radius:10px;padding:14px;font-weight:bold;text-decoration:none;font-size:18px">📞 07 83 38 68 24</a></p><p>Référence : ${ref}</p></body></html>` };
