@@ -24,7 +24,7 @@ exports.handler = async (event) => {
   let l = await lire(event), msg = "", cookie = null, test = modeTest(event);
   if (event.httpMethod === "POST") {
     const q = new URLSearchParams(event.body || ""), id = q.get("id"), action = q.get("action");
-    // Mode test à 1 € : un cookie secret sur CE téléphone seulement (24 h). Les clients paient toujours 170 €.
+    // Mode test à 1 € : un cookie secret sur CE téléphone seulement (24 h). Les clients paient la moitié du prix.
     if (action === "test-on") { cookie = [`mw_test=${jetonTest()}; Path=/; Max-Age=86400; HttpOnly; Secure; SameSite=Lax`, "mw_test_vue=1; Path=/; Max-Age=86400; Secure; SameSite=Lax"]; test = true; msg = "Mode test activé sur ce téléphone pour 24 h : l'acompte sera de 1 €."; }
     if (action === "test-off") { cookie = ["mw_test=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax", "mw_test_vue=; Path=/; Max-Age=0; Secure; SameSite=Lax"]; test = false; msg = "Mode test désactivé : l'acompte est de nouveau 170 €."; }
     const r = l.find((x) => x.id === id);
@@ -42,10 +42,11 @@ exports.handler = async (event) => {
 <body><h1>Réservations en ligne</h1>${msg ? `<p class="ok">${msg}</p>` : ""}
 <p>Quand un client paie l'acompte en ligne, son créneau est bloqué tout seul. « Payé ✓ » sert seulement s'il a payé autrement (espèces, virement, lien SumUp envoyé à la main).</p>
 ${l.length ? `<table>${lignes}</table>` : "<p>Aucune demande pour le moment.</p>"}
+<div class="test"><h2>Paiement en ligne</h2><p>Connexion SumUp : ${await etatSumup()}</p><p>Si ce n'est pas « OK », les acomptes ne peuvent pas être payés en ligne (sauf ceux de 170 €, par l'ancien lien) : le client voit votre numéro pour vous appeler.</p></div>
 <div class="test"><h2>Mon agenda iPhone</h2><p>Les rendez-vous payés arrivent tout seuls dans le Calendrier, avec un rappel la veille et 1 h avant. À faire une seule fois, sur l'iPhone :</p>
 <a class="btn-agenda" href="webcal://${esc((event.headers && event.headers.host) || "miroiterie-winter.fr")}/.netlify/functions/agenda?jeton=${jeton()}">📅 Ajouter à mon agenda iPhone</a></div>
 <div class="test"><h2>Mode test à 1 €</h2>${test
-  ? `<p><b>Activé sur ce téléphone.</b> Vous paierez 1 € au lieu de l'acompte normal. Les clients, eux, paient l'acompte normal (170 €, ou la moitié au-dessus de 500 €).</p>
+  ? `<p><b>Activé sur ce téléphone.</b> Vous paierez 1 € au lieu de l'acompte normal. Les clients, eux, paient l'acompte normal (la moitié du prix).</p>
 <p><b>Important :</b> faites la réservation dans le même navigateur que cette page (ouvrez-la avec le bouton ci-dessous). Un bandeau « MODE TEST » doit apparaître en haut de la réservation.</p>
 <p><a class="btn-agenda" style="background:#e8601c;margin-bottom:10px" href="/reservation-vitre/">Faire une réservation test</a></p>
 <p>Connexion SumUp : ${await etatSumup()}</p><form method="post"><input type="hidden" name="action" value="test-off"><button style="background:#16325f">Désactiver le mode test</button></form>`

@@ -789,8 +789,8 @@ RESA = dict(
   journee=8,       # h de pose comptées au minimum à partir de 10 verres : la journée entière est bloquée (demande du 03/12/2026)
   demi_journee=4,  # h de pose comptées au minimum quand le chantier bloque une demi-journée (marquise/verrière, 4 verres et plus), demande de Dwinter du 03/12/2026
   marge_marquise=0.10,  # +10 % (30 % avant le 04/12/2026) sur tout le prix pour les marquises et verrières, invisible pour le client (demande du 03/12/2026)
-  acompte=170,     # acompte jusqu'à 500 € de prix (choix de Dwinter 03/12/2026)
-  acompte_seuil=500,  # au-dessus : acompte = la moitié du prix, arrondie aux 5 € (demande de Dwinter du 03/12/2026, gros chantiers / marquises). Même règle dans netlify/lib/sumup.js
+  acompte=170,     # acompte si le prix est inconnu ; sinon TOUJOURS la moitié du prix (demande de Dwinter du 04/12/2026)
+  acompte_seuil=0,  # plus de seuil depuis le 04/12/2026 : acompte = la moitié du prix, arrondie aux 5 €. Même règle dans netlify/lib/sumup.js et reservation.js
   # Déplacement selon la VILLE (demande de Dwinter du 03/12/2026 : Massy est plus près que Saint-Germain-lès-Arpajon,
   # même département). Distance à vol d'oiseau depuis Rosny, dans /villes-idf.json (outils/construire_villes_idf.py).
   # (jusqu'à X km, prix en €) : environ +10 € tous les 6 à 10 km.
@@ -839,7 +839,7 @@ def page_reservation():
            ("Le prix affiché est-il le prix final ?","C'est le prix pour les mesures que vous donnez, verre fourni et posé, déplacement compris. Si les photos ou les mesures réelles montrent autre chose, nous vous appelons avant de venir et vous validez le nouveau prix."),
            ("Pourquoi deux personnes pour un grand verre ?","À partir de 2 mètres de côté, un verre est lourd et fragile à porter. Pour votre sécurité et celle du verre, nous venons toujours à deux. Le calcul en tient compte automatiquement."),
            ("Puis-je reprendre ma demande plus tard ?","Oui. Vos réponses restent sur votre téléphone : revenez sur cette page et tout est déjà rempli, sauf les photos. Si vous nous avez laissé votre numéro, nous pouvons aussi vous rappeler."),
-           ("Comment le rendez-vous est-il confirmé ?","Votre rendez-vous est réservé dès que l'acompte est payé : "+str(RESA["acompte"])+" €, ou la moitié du prix pour les interventions de plus de "+str(RESA["acompte_seuil"])+" €. Si nous sommes encore sur une autre intervention à l'heure prévue, nous vous appelons pour vous prévenir de notre heure d'arrivée. Pour une urgence, appelez directement le "+TEL+".")]
+           ("Comment le rendez-vous est-il confirmé ?","Votre rendez-vous est réservé dès que l'acompte est payé : la moitié du prix annoncé. Le reste se paie à la fin de l'intervention. Si nous sommes encore sur une autre intervention à l'heure prévue, nous vous appelons pour vous prévenir de notre heure d'arrivée. Pour une urgence, appelez directement le "+TEL+".")]
     ld = [ENTREPRISE, svc, fil_ld(ariane), faq_ld(faq)]
     h = tete(f"Réserver un vitrier en ligne, dès {mini} € | Miroiterie Winter",
              f"Vitre simple cassée : choisissez votre verre, envoyez une photo, voyez le prix tout de suite et réservez votre créneau. Dès {mini} € fourni et posé.", chemin, ld)
