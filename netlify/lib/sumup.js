@@ -1,7 +1,7 @@
 // Petit client de l'API SumUp (paiement en ligne de l'acompte). Clé secrète dans la variable Netlify SUMUP_API_KEY.
 const API = "https://api.sumup.com/v0.1";
 // Clé SumUp : SUMUP_API_KEY, ou une variable au nom presque pareil (espace, minuscules, tiret…) pour ne pas bloquer sur une faute de frappe.
-const nomCle = () => process.env.SUMUP_API_KEY ? "SUMUP_API_KEY" : Object.keys(process.env).find((k) => k.replace(/[^a-z]/gi, "").toUpperCase() === "SUMUPAPIKEY");
+const nomCle = () => process.env.SUMUP_API_KEY ? "SUMUP_API_KEY" : Object.keys(process.env).find((k) => /^SUMUPAPI(KEY|CLE|CLEF)$/.test(k.replace(/[^a-z]/gi, "").toUpperCase()));
 const cle = () => { const n = nomCle(); return n ? String(process.env[n] || "").trim().replace(/^Bearer\s+/i, "") : ""; };
 // Diagnostic pour la page privée (jamais la valeur de la clé) : variables dont le nom contient « sumup ».
 const diagnostic = () => Object.keys(process.env).filter((k) => /sum\s*up/i.test(k)).map((k) => ({ nom: k, longueur: String(process.env[k] || "").trim().length }));
