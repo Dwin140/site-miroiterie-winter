@@ -56,6 +56,9 @@
     prixChamp.value=total+' € (acompte '+acompteDe(total)+' €)';
     detailChamp.value=dim+' · '+(s*n).toFixed(2)+' m² · '+lignes+' · déplacement ('+z[0]+' '+z[1]+', '+Math.round(z[2])+' km de Rosny) '+dp+' €'+(c===2?' · 2 compagnons':'')+(marge?' · marge marquise/verrière +'+Math.round(marge*100)+' % sur le tout':'')+' · total arrondi aux 5 € supérieurs : '+total+' €';
   }
+  // Arrivée depuis la page Marquises et verrières (?verre=marquise) : « Où est le verre ? » ne propose QUE « Marquise ou verrière »
+  // (demande de Dwinter du 04/12/2026).
+  try{ if(/^marquise/i.test(new URLSearchParams(location.search).get('verre')||'')){ var em=$('emplacement'); for(var o=em.options.length-1;o>=0;o--){ if(!/Marquise/.test(em.options[o].value||em.options[o].text)) em.remove(o); } em.selectedIndex=0; } }catch(e){}
   f.addEventListener('input',calcul); f.addEventListener('change',calcul); calcul();
   // La ville choisie remplit aussi la ville de l'adresse (étape 6) si elle est vide
   $('cp').addEventListener('change',function(){var z=zone(this.value),vi=f.querySelector('input[name="ville"]');if(z&&vi&&!vi.value){vi.value=z[0];}});
