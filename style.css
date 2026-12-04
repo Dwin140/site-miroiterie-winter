@@ -407,3 +407,11 @@ footer .lien-avis{color:#ffb07f}
 
 #jour-complet{margin:8px 0 0;color:#e8601c;font-weight:600}#jour-complet[hidden]{display:none!important}
 #duree-chantier{margin:8px 0 0;color:#16325f;font-weight:600}#duree-chantier[hidden]{display:none!important}
+
+/* Devis en ligne volets roulants (04/12/2026) */
+.grille-verres.travaux{grid-template-columns:1fr}
+@media (min-width:640px){.grille-verres.travaux{grid-template-columns:repeat(3,1fr)}}
+.volets-mesures{display:grid;gap:10px;margin-top:10px}
+.volet-ligne{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface)}
+.volet-ligne b{grid-column:1/-1;font-family:var(--display);font-size:.95rem;color:var(--fg)}
+.volet-ligne[hidden],#bloc-moteur[hidden],#bloc-manoeuvre[hidden],#bloc-prise[hidden],#bloc-pose[hidden],#bloc-depose[hidden],#bloc-couleur[hidden]{display:none!important}
