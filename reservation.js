@@ -44,7 +44,7 @@
     // 2 compagnons : un côté de 2 m ou plus, toute marquise/verrière, ou 3 verres et plus de 1,50 × 1,50 m (demande de Dwinter du 03/12/2026).
     var s=Math.max(l*h/1e4,G.m2_min), c=(Math.max(l,h)>=G.deux||mq||(n>=3&&Math.min(l,h)>=150))?2:1;
     // Marquise/verrière : supplément par verre arrondi + marge de 30 % ; trou (chatière, clim) : prix de base. Rien de tout ça n'est détaillé au client.
-    var na=!mq?0:fo==='arrondi'?n:fo==='melange'?Math.min(parseInt($('arcs').value,10)||1,n):0, arc=na*(G.arc||10), tk=$('trou').value, _a=($('aide-trou')&&($('aide-trou').hidden=!tk)), tr=tk?((G.trou||{})[tk]||0):0, marge=mq?(G.marge||0.3):0;
+    var na=!mq?0:fo==='arrondi'?n:fo==='melange'?Math.min(parseInt($('arcs').value,10)||1,n):0, arc=na*(G.arc||10), tk=$('trou').value, _a=($('aide-trou')&&($('aide-trou').hidden=!tk)), tr=tk?((G.trou||{})[tk]||0):0, marge=mq?(G.marge!=null?G.marge:0.1):0;
     // Chantier long : demi-journée (marquise/verrière, 4 verres et plus) = au moins G.demi h de pose ; journée (10 verres et plus) = au moins G.jour h. Rien n'est dit au client.
     var lg=n>=10?2:(mq||n>=4)?1:0, t=Math.max(lg===2?(G.jour||8):lg?(G.demi||4):1,Math.ceil((0.5+n*(0.25+0.5*s))*2)/2), verre=n*s*pm, pose=t*G.taux*c;
     var tps=(t+' h').replace('.5',' h 30').replace(' h 30 h',' h 30');
