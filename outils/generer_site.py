@@ -421,6 +421,8 @@ def bouton_cta(cta):
     from urllib.parse import quote
     if cta == "resa":
         return '<a class="btn-cta" href="/reservation-vitre/"><span aria-hidden="true">🧮</span> Vitre cassée : devis en ligne, dès 170\u00a0€</a>'
+    if cta == "marquise":  # demande de Dwinter du 04/12/2026 : devis en ligne aussi pour les marquises et verrières (verre simple)
+        return '<a class="btn-cta" href="/reservation-vitre/?verre=marquise"><span aria-hidden="true">🧮</span> Marquise, verrière : devis en ligne</a>' + bouton_cta("devis")
     if cta == "devis":
         return (f'<a class="btn-cta" href="{SMS_LIEN}?&body={quote("Bonjour, je voudrais un devis sur mesure. Voici la photo et les mesures :")}"><span aria-hidden="true">📷</span> Devis par SMS : photo + mesures</a>'
                 + mail_devis())
@@ -597,7 +599,7 @@ def page_pose(key):
     ld = [ENTREPRISE, svc, fil_ld(ariane), faq_ld(S["faq"])]
     h = tete(S["titre"], S["desc"], chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if S["image"] else "/images/avant-apres-vitre-cassee-nuit.jpg")
     h += '<div class="wrap">' + fil(ariane) + '</div>'
-    h += hero("Urgence · Miroiterie Winter · Île-de-France" if key == "urgences" else "Miroiterie Winter · Île-de-France", S["h1"], S["lead"], sms=key == "urgences", cta="resa" if key == "urgences" else "devis")
+    h += hero("Urgence · Miroiterie Winter · Île-de-France" if key == "urgences" else "Miroiterie Winter · Île-de-France", S["h1"], S["lead"], sms=key == "urgences", cta="resa" if key == "urgences" else "marquise" if key == "verrieres" else "devis")
     blocs = "".join(f'<div class="bloc"><h2>{e(t)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></div>' for t,l in S["blocs"])
     image = f'<div class="bloc">{img(S["image"][0], S["image"][1])}</div>' if S["image"] else ""
     galerie = bloc_galerie(S)
@@ -638,7 +640,7 @@ def page_pose_ville(key, vv):
     desc = f'{S["court"]} {an} ({cp}) : {quoi}. Devis immédiat au {TEL}.'
     h = tete(titre, desc, chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if key == "chatieres" else "/images/avant-apres-vitre-cassee-nuit.jpg")
     h += '<div class="wrap">' + fil(ariane) + '</div>'
-    h += hero(f"Miroiterie Winter · {n}", f'{S["court"]} {an}', S["lead"], sms=key == "urgences", cta="resa" if key == "urgences" else "devis")
+    h += hero(f"Miroiterie Winter · {n}", f'{S["court"]} {an}', S["lead"], sms=key == "urgences", cta="resa" if key == "urgences" else "marquise" if key == "verrieres" else "devis")
     liste = "".join(f"<li>{e(x)}</li>" for x in S["blocs"][0][1])
     etapes = "".join(f"<li>{e(x)}</li>" for x in S["blocs"][1][1])
     autres = "".join(f'<a href="/{S["slug"]}/{o[0]}/">{e(S["court"])} {e(o[1])}</a>' for o in VILLES_POSE if o[0] != vs)
