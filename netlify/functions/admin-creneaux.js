@@ -42,6 +42,7 @@ exports.handler = async (event) => {
 <body><h1>Réservations en ligne</h1>${msg ? `<p class="ok">${msg}</p>` : ""}
 <p>Quand un client paie l'acompte en ligne, son créneau est bloqué tout seul. « Payé ✓ » sert seulement s'il a payé autrement (espèces, virement, lien SumUp envoyé à la main).</p>
 ${l.length ? `<table>${lignes}</table>` : "<p>Aucune demande pour le moment.</p>"}
+<div class="test"><h2>Paiement en ligne</h2><p>Connexion SumUp : ${await etatSumup()}</p><p>Si ce n'est pas « OK », les acomptes au-dessus de 170 € ne peuvent pas être payés en ligne : le client voit votre numéro pour vous appeler.</p></div>
 <div class="test"><h2>Mon agenda iPhone</h2><p>Les rendez-vous payés arrivent tout seuls dans le Calendrier, avec un rappel la veille et 1 h avant. À faire une seule fois, sur l'iPhone :</p>
 <a class="btn-agenda" href="webcal://${esc((event.headers && event.headers.host) || "miroiterie-winter.fr")}/.netlify/functions/agenda?jeton=${jeton()}">📅 Ajouter à mon agenda iPhone</a></div>
 <div class="test"><h2>Mode test à 1 €</h2>${test
