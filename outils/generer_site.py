@@ -576,7 +576,7 @@ def bloc_galerie(S, fond=False):
     fig = lambda f, t, d: img(f, t + " : " + d).replace('width="800" height="1000"', 'width="640" height="800"')
     cartes = "".join(f'<figure class="real">{fig(f, t, d)}<figcaption><b>{e(t)}</b><span>{e(d)}</span></figcaption></figure>' for f,t,d in S["galerie"])
     return f'''<section{' class="fond"' if fond else ''}><div class="wrap">
-  <div><p class="eyebrow">Chantier réel</p><h2>Une chatière posée dans un double vitrage</h2></div>
+  <div><p class="eyebrow">Chantier réel</p><h2>{e(S.get("galerie_titre", "Une chatière posée dans un double vitrage"))}</h2></div>
   <div class="galerie">{cartes}</div>
 </div></section>
 '''
@@ -650,7 +650,7 @@ def page_pose_ville(key, vv):
   {liens_autres_services(key, vs, an)}
   <p><a class="lien-fort" href="{lien_vitrier}">Vitrier {e(an)} : vitre cassée, miroirs, parois de douche →</a></p></div>
 </div></div></section>
-{bloc_attente(S) + bloc_resa() if key == "urgences" else ""}{bloc_galerie(S, fond=True) if key == "chatieres" else ""}{bloc_videos(key, fond=True)}{bloc_avis()}
+{bloc_attente(S) + bloc_resa() if key == "urgences" else ""}{bloc_galerie(S, fond=True) if key in ("chatieres", "fenetres") else ""}{bloc_videos(key, fond=True)}{bloc_avis()}
 {bloc_faq(faq, f'{S["court"]} {an} : vos questions')}
 <section class="fond"><div class="wrap"><div><p class="eyebrow">Autres villes</p><h2>{e(S["court"])} près de chez vous</h2></div><div class="villes"><a href="/{S["slug"]}/">{e(S["court"])} en Île-de-France</a>{autres}</div></div></section>
 '''
