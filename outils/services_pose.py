@@ -29,6 +29,9 @@ SERVICES_POSE = {
     h1="Pose de fenêtres et portes-fenêtres",
     lead="Fenêtres, portes-fenêtres et baies en PVC ou en aluminium, double vitrage, fabriquées à vos mesures et posées par Miroiterie Winter. Devis immédiat.",
     image=("avant-apres-baie-vitree-nuit","Avant / après : ancienne baie 4 vantaux remplacée par une baie PVC blanc neuve"),
+    galerie_titre="Nos chantiers de fenêtres",
+    galerie=[("avant-apres-fenetre-salle-de-bain-nuit","Fenêtre de salle de bain","Au-dessus de la baignoire, l'ancienne fenêtre en bois avait pris l'eau : le bas était abîmé et noirci. Nouvelle fenêtre PVC posée en rénovation et cadre entièrement habillé en PVC : le bois est protégé, l'eau ne l'atteint plus."),
+             ("avant-apres-porte-fenetre-nuit","Porte-fenêtre","Pose d'une porte-fenêtre PVC blanc neuve, finitions propres.")],
     blocs=[
       ("Ce que nous posons",["Fenêtres 1, 2 ou 3 vantaux, oscillo-battantes ou à la française","Portes-fenêtres et baies, y compris grandes baies 4 vantaux","Coulissants en aluminium","Double vitrage, vitrage feuilleté ou dépoli pour la salle de bain","Fenêtres de salle de bain, de cuisine ou de chambre, à l'unité ou pour toute la maison"]),
       ("Comment ça se passe",["Vous nous appelez ou envoyez une photo : devis immédiat","Nous venons prendre les mesures exactes chez vous","Les fenêtres sont fabriquées sur mesure","Pose de la nouvelle fenêtre, réglages et finitions","Nous laissons le chantier propre"]),
