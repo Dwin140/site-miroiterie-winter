@@ -423,6 +423,8 @@ def bouton_cta(cta):
         return '<a class="btn-cta" href="/reservation-vitre/"><span aria-hidden="true">🧮</span> Vitre cassée : devis en ligne, dès 170\u00a0€</a>'
     if cta == "marquise":  # demande de Dwinter du 04/12/2026 : devis en ligne aussi pour les marquises et verrières (verre simple)
         return '<a class="btn-cta" href="/reservation-vitre/?verre=marquise"><span aria-hidden="true">🧮</span> Marquise, verrière : devis en ligne</a>' + bouton_cta("devis")
+    if cta == "volets":  # demande de Dwinter du 04/12/2026 : devis en ligne des volets roulants
+        return '<a class="btn-cta" href="/devis-volet-roulant/"><span aria-hidden="true">🧮</span> Volet roulant : devis en ligne</a>' + bouton_cta("devis")
     if cta == "devis":
         return (f'<a class="btn-cta" href="{SMS_LIEN}?&body={quote("Bonjour, je voudrais un devis sur mesure. Voici la photo et les mesures :")}"><span aria-hidden="true">📷</span> Devis par SMS : photo + mesures</a>'
                 + mail_devis())
@@ -599,7 +601,7 @@ def page_pose(key):
     ld = [ENTREPRISE, svc, fil_ld(ariane), faq_ld(S["faq"])]
     h = tete(S["titre"], S["desc"], chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if S["image"] else "/images/avant-apres-vitre-cassee-nuit.jpg")
     h += '<div class="wrap">' + fil(ariane) + '</div>'
-    h += hero("Urgence · Miroiterie Winter · Île-de-France" if key == "urgences" else "Miroiterie Winter · Île-de-France", S["h1"], S["lead"], sms=key == "urgences", cta="resa" if key == "urgences" else "marquise" if key == "verrieres" else "devis")
+    h += hero("Urgence · Miroiterie Winter · Île-de-France" if key == "urgences" else "Miroiterie Winter · Île-de-France", S["h1"], S["lead"], sms=key == "urgences", cta="resa" if key == "urgences" else "marquise" if key == "verrieres" else "volets" if key == "volets" else "devis")
     blocs = "".join(f'<div class="bloc"><h2>{e(t)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></div>' for t,l in S["blocs"])
     image = f'<div class="bloc">{img(S["image"][0], S["image"][1])}</div>' if S["image"] else ""
     galerie = bloc_galerie(S)
@@ -640,7 +642,7 @@ def page_pose_ville(key, vv):
     desc = f'{S["court"]} {an} ({cp}) : {quoi}. Devis immédiat au {TEL}.'
     h = tete(titre, desc, chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if key == "chatieres" else "/images/avant-apres-vitre-cassee-nuit.jpg")
     h += '<div class="wrap">' + fil(ariane) + '</div>'
-    h += hero(f"Miroiterie Winter · {n}", f'{S["court"]} {an}', S["lead"], sms=key == "urgences", cta="resa" if key == "urgences" else "marquise" if key == "verrieres" else "devis")
+    h += hero(f"Miroiterie Winter · {n}", f'{S["court"]} {an}', S["lead"], sms=key == "urgences", cta="resa" if key == "urgences" else "marquise" if key == "verrieres" else "volets" if key == "volets" else "devis")
     liste = "".join(f"<li>{e(x)}</li>" for x in S["blocs"][0][1])
     etapes = "".join(f"<li>{e(x)}</li>" for x in S["blocs"][1][1])
     autres = "".join(f'<a href="/{S["slug"]}/{o[0]}/">{e(S["court"])} {e(o[1])}</a>' for o in VILLES_POSE if o[0] != vs)
@@ -862,7 +864,7 @@ def page_reservation():
 {grille}
 <p class="mode-test" id="mode-test" hidden>🧪 MODE TEST activé sur ce téléphone : l'acompte sera de 1&nbsp;€ (les clients paient l'acompte normal).</p>
 <p class="reprise" id="reprise" hidden>Nous avons gardé votre demande. <button type="button" id="effacer">Recommencer à zéro</button></p>
-<form name="demande-incomplete" data-netlify="true" netlify-honeypot="adresse_web" hidden><input name="nom"><input name="telephone"><input name="email"><input name="resume"><input name="adresse_web"></form>
+<form name="demande-incomplete" data-netlify="true" netlify-honeypot="adresse_web" hidden><input name="nom"><input name="telephone"><input name="email"><input name="resume"><input name="page"><input name="adresse_web"></form>
 <form id="resa" class="resa-form" name="reservation-vitre" method="POST" action="/reservation-vitre/merci/" data-netlify="true" netlify-honeypot="adresse_web" enctype="multipart/form-data" data-grille='{e(data)}'>
   <input type="hidden" name="form-name" value="reservation-vitre">
   <p class="cache"><label>Ne pas remplir : <input name="adresse_web"></label></p>
@@ -956,6 +958,159 @@ def page_reservation():
     h += pied()
     ecrire(chemin, h); PAGES.append((chemin, "0.9"))
 
+# ---------------------------------------------------------------- devis en ligne : volets roulants
+# Demande de Dwinter du 04/12/2026. Prix validés par lui (calés sur le devis des 4 volets de Livry-Gargan) :
+# volet neuf = base selon la manœuvre + prix au m² ; autre couleur que blanc + « couleur » par volet ; dépose d'un ancien volet
+# + « depose » par volet ; 2 poseurs (150 € chacun) par JOURNÉE ; déplacement selon la ville (même grille que la vitrerie) par journée ;
+# puis + 10 % sur tout (comme les marquises), arrondi aux 5 € au-dessus. Le client ne voit QUE le prix global.
+# Durée : 1 volet = 2 h, 2 volets = 4 h, 3 à 5 volets = 1 journée, puis 1 journée par tranche de 5 (10 volets = 2 jours).
+# Remplacement du tablier seul (volet déjà en place) : prix tablier, sans manœuvre ni type de pose ni dépose.
+# Motorisation d'un volet manuel déjà posé (ajoutée le 04/12/2026 à la demande de Dwinter) : prix « moto » par volet.
+VOLETS = dict(
+  base={"electrique":400,"solaire":550,"manuel":350},  # € par volet (solaire +150, manuel −50, demande du 04/12/2026)
+  m2=325,          # € par m² de volet
+  couleur=100,     # € par volet, toute couleur autre que blanc (couleur rare : sur devis)
+  depose=70,       # € par ancien volet déposé et évacué
+  main_oeuvre=300, # 2 poseurs × 150 €, par journée
+  tablier_base=300, tablier_m2=200,  # remplacement du tablier seul (proposé le 04/12/2026, devis Rosny du 17/11/2026 : 950 €)
+  moto={"radio":350,"filaire":300,"solaire":500},  # motorisation d'un volet manuel déjà posé, € par volet (proposé le 04/12/2026)
+  marge=0.10,      # + 10 % sur tout (demande du 04/12/2026)
+  max_l=250, max_h=300, max_volets=15,
+  delai_jours=10,  # premier jour proposé pour la pose : 10 jours (fournisseur de Dwinter, moins de 10 jours, 04/12/2026)
+)
+
+def page_volets():
+    chemin = "/devis-volet-roulant/"
+    ariane = [("Accueil","/"),("Pose de volets roulants","/pose-de-volets-roulants/"),("Devis en ligne",chemin)]
+    svc = {"@context":"https://schema.org","@type":"Service","name":"Volet roulant sur mesure, fourni et posé","serviceType":"Pose de volets roulants","provider":{"@id":DOMAINE+"/#entreprise"},"areaServed":"Île-de-France","url":DOMAINE+chemin}
+    faq = [("Le prix affiché est-il le prix final ?","C'est le prix pour les mesures que vous donnez : volet fabriqué sur mesure, fourni et posé, déplacement compris. Si les photos ou les mesures montrent autre chose, nous vous appelons avant de lancer la fabrication."),
+           ("Comment mesurer ma fenêtre ?","Mesurez la largeur et la hauteur de l'ouverture en centimètres. Une mesure à peu près suffit pour le prix : nous vérifions les mesures exactes avant la fabrication."),
+           ("Un volet solaire peut-il se poser partout ?","Le panneau solaire doit recevoir la lumière du jour : il se pose donc avec un coffre à l'extérieur, sous le linteau ou en façade. Pas de pose à l'intérieur pour un volet solaire."),
+           ("Faut-il une prise électrique pour un volet électrique ?","Oui, il faut une arrivée électrique près de la fenêtre. Si vous n'en avez pas, choisissez le volet solaire : il n'a besoin d'aucun câble."),
+           ("Pouvez-vous changer seulement le tablier ?","Oui. Si le coffre, les coulisses et le moteur ou la manivelle sont bons, nous remplaçons seulement le tablier (les lames). Choisissez « Remplacer le tablier » en haut du formulaire."),
+           ("Pouvez-vous motoriser mon volet manuel ?","Oui. Nous gardons votre volet et nous remplaçons la sangle ou la manivelle par un moteur radio, filaire ou solaire. Choisissez « Motoriser mon volet » en haut du formulaire."),
+           ("Comment le rendez-vous est-il confirmé ?","Votre date de pose est réservée dès que l'acompte est payé : la moitié du prix annoncé. Nous vous envoyons ensuite le devis écrit. Le reste se paie à la fin de la pose.")]
+    ld = [ENTREPRISE, svc, fil_ld(ariane), faq_ld(faq)]
+    h = tete("Devis volet roulant en ligne, prix immédiat | Miroiterie Winter",
+             "Volet roulant électrique, solaire ou manuel sur mesure : donnez vos mesures, voyez le prix posé tout de suite et réservez votre date de pose en Île-de-France.", chemin, ld)
+    h += '<div class="wrap">' + fil(ariane) + '</div>'
+    h += hero("Devis en ligne · Volets roulants", "Votre volet roulant sur mesure, prix immédiat.",
+              "Électrique, solaire ou manuel, tablier à changer ou volet à motoriser : donnez vos mesures, voyez le prix posé tout de suite et réservez votre date de pose.", cta=None)
+    from urllib.parse import quote
+    sms = SMS_LIEN + "?&body=" + quote("Bonjour, je voudrais un devis pour un volet roulant. Voici la photo et les mesures :")
+    V = VOLETS
+    data = json.dumps({**{k: V[k] for k in ("base","m2","couleur","depose","main_oeuvre","tablier_base","tablier_m2","moto","marge","max_l","max_h","delai_jours")}, "dep": RESA["deplacement_km"]}, ensure_ascii=False)
+    nmax = V["max_volets"]
+    lignes = "".join(f'''<div class="volet-ligne" data-i="{i}"{" hidden" if i > 1 else ""}><b>Volet {i}</b><label>Largeur (cm)<input type="number" name="largeur_{i}" inputmode="numeric" min="30" max="400" step="1" placeholder="ex. 120"{" required" if i == 1 else ""}></label><label>Hauteur (cm)<input type="number" name="hauteur_{i}" inputmode="numeric" min="30" max="400" step="1" placeholder="ex. 135"{" required" if i == 1 else ""}></label></div>''' for i in range(1, nmax + 1))
+    creneaux = "".join(f'<label class="choix-creneau"><input type="radio" name="creneau" value="{e(c)}" required{" checked" if i==0 else ""}><span>{e(c)}</span></label>' for i,c in enumerate(RESA["creneaux"][1:]))
+    h += f'''<section><div class="wrap resa">
+<div class="deux-choix">
+  <a class="choix-grand choix-ligne" href="#resa"><span class="choix-ico" aria-hidden="true">🧮</span><b>Faire mon devis en ligne</b><span>Le prix s'affiche tout de suite. Vous choisissez votre date de pose.</span></a>
+  <a class="choix-grand" href="{sms}"><span class="choix-ico" aria-hidden="true">💬</span><b>Envoyer une photo par SMS</b><span>Envoyez la photo et les mesures, nous vous répondons avec le prix.</span></a>
+</div>
+<p class="aide centre">Une autre demande ? Appelez-nous au <a href="{TEL_LIEN}">{TEL}</a>.</p>
+<p class="mode-test" id="mode-test" hidden>🧪 MODE TEST activé sur ce téléphone : l'acompte sera de 1&nbsp;€ (les clients paient l'acompte normal).</p>
+<p class="reprise" id="reprise" hidden>Nous avons gardé votre demande. <button type="button" id="effacer">Recommencer à zéro</button></p>
+<form name="demande-incomplete" data-netlify="true" netlify-honeypot="adresse_web" hidden><input name="nom"><input name="telephone"><input name="email"><input name="resume"><input name="page"><input name="adresse_web"></form>
+<form id="resa" class="resa-form" name="reservation-volet" method="POST" action="/reservation-vitre/merci/" data-netlify="true" netlify-honeypot="adresse_web" enctype="multipart/form-data" data-volets='{e(data)}'>
+  <input type="hidden" name="form-name" value="reservation-volet">
+  <p class="cache"><label>Ne pas remplir : <input name="adresse_web"></label></p>
+  <input type="hidden" name="prix_estime" id="prix_estime">
+  <input type="hidden" name="detail_calcul" id="detail_calcul">
+  <input type="hidden" name="mesures_volets" id="mesures_volets">
+  <input type="hidden" name="reference" id="reference">
+
+  <fieldset class="etape"><legend><span>1</span> Vos coordonnées</legend>
+    <div class="coord">
+      <label>Prénom<input name="nom" id="nom" autocomplete="given-name" required></label>
+      <label>Téléphone<input type="tel" name="telephone" id="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label class="large">E-mail (pour recevoir le récapitulatif)<input type="email" name="email" id="email" autocomplete="email" inputmode="email"></label>
+    </div>
+    <p class="aide petit">Si vous ne finissez pas, nous gardons votre demande et nous pouvons vous rappeler. Vos réponses restent aussi sur ce téléphone pour reprendre plus tard.</p>
+  </fieldset>
+
+  <fieldset class="etape"><legend><span>2</span> Votre projet</legend>
+    <div class="grille-verres travaux">
+      <label class="choix-verre"><input type="radio" name="travaux" value="Volet roulant neuf" data-cle="neuf" required checked><span><b>Volet roulant neuf</b><small>Coffre, tablier et moteur ou manivelle : tout est neuf</small></span></label>
+      <label class="choix-verre"><input type="radio" name="travaux" value="Remplacer le tablier" data-cle="tablier"><span><b>Remplacer le tablier</b><small>Le volet est déjà posé : on change seulement les lames</small></span></label>
+      <label class="choix-verre"><input type="radio" name="travaux" value="Motoriser un volet manuel" data-cle="moto"><span><b>Motoriser mon volet</b><small>Votre volet manuel déjà posé devient électrique</small></span></label>
+    </div>
+    <div class="coord">
+      <label class="large" id="bloc-manoeuvre">Manœuvre<select name="manoeuvre" id="manoeuvre"><option value="electrique">Électrique (interrupteur ou télécommande)</option><option value="solaire">Solaire (sans câble, panneau sur le coffre)</option><option value="manuel">Manuel (sangle ou manivelle)</option></select></label>
+      <label class="large" id="bloc-moteur" hidden>Moteur<select name="moteur" id="moteur"><option value="radio">Radio (avec télécommande)</option><option value="filaire">Filaire (avec interrupteur au mur)</option><option value="solaire">Solaire (sans câble, panneau dehors)</option></select></label>
+      <label class="large" id="bloc-prise">Y a-t-il une prise ou un fil électrique près de la fenêtre ?<select name="prise" id="prise"><option value="">Choisir…</option><option>Oui</option><option>Non</option><option>Je ne sais pas</option></select></label>
+      <p class="aide petit large" id="aide-prise" hidden>Sans arrivée électrique, le volet solaire est le plus simple : il n'a besoin d'aucun câble.</p>
+      <label class="large" id="bloc-pose">Type de pose<select name="type_pose" id="type_pose"><option value="">Choisir…</option><option value="sous-linteau">Sous linteau : le coffre se fixe en haut de l'ouverture, côté extérieur</option><option value="inverse">Sous linteau inversé : le coffre se fixe en haut de l'ouverture, côté intérieur</option><option value="facade">En façade (applique) : le coffre se fixe sur le mur, au-dessus de la fenêtre</option><option value="inconnu">Je ne sais pas : vous le verrez sur mes photos</option></select></label>
+      <p class="aide petit large" id="aide-solaire" hidden>Volet solaire : le panneau doit voir le jour, le coffre se pose donc dehors (sous le linteau ou en façade).</p>
+      <label class="large" id="bloc-couleur">Couleur<select name="couleur" id="couleur"><option value="Blanc">Blanc</option><option value="Gris anthracite">Gris anthracite</option><option value="Gris clair">Gris clair</option><option value="Beige">Beige</option><option value="Marron">Marron</option><option value="Autre couleur">Autre couleur</option></select></label>
+      <label class="large" id="bloc-depose">Faut-il enlever d'anciens volets ?<select name="depose" id="depose"><option value="">Non, il n'y a pas de volet</option><option value="roulant">Oui, d'anciens volets roulants</option><option value="battants">Oui, des volets battants</option></select></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="etape"><legend><span>3</span> Les mesures, à peu près</legend>
+    <p class="aide" id="aide-mesures">Mesurez l'ouverture de chaque fenêtre en centimètres (largeur × hauteur). Une mesure à peu près suffit : nous vérifions les mesures exactes avant la fabrication.</p>
+    <div class="coord">
+      <label>Nombre de volets<select name="nombre_volets" id="nombre">{"".join(f'<option value="{i}">{i}</option>' for i in range(1, nmax + 1))}</select></label>
+      <label>Ville de l'intervention<input name="ville_intervention" id="cp" list="liste-villes" autocomplete="address-level2" placeholder="ex. Rosny-sous-Bois ou 93110" required><datalist id="liste-villes"></datalist></label>
+    </div>
+    <div class="volets-mesures">{lignes}</div>
+  </fieldset>
+
+  <div class="prix-live" id="prix-live" aria-live="polite">
+    <p class="prix-etiquette">Votre prix tout compris : volet, pose, déplacement</p>
+    <p class="prix-montant" id="prix-montant">—</p>
+    <p class="prix-detail" id="prix-detail">Indiquez vos mesures pour voir le prix.</p>
+  </div>
+
+  <fieldset class="etape"><legend><span>4</span> L'accès et les photos</legend>
+    <div class="coord">
+      <label>À quel étage ?<select name="etage" required><option value="">Choisir…</option><option>Rez-de-chaussée</option><option>1er étage</option><option>2e étage</option><option>3e étage ou plus</option></select></label>
+      <label>Balcon devant la fenêtre ?<select name="balcon" required><option value="">Choisir…</option><option>Oui, un balcon ou une terrasse</option><option>Non</option><option>Ça dépend des fenêtres</option></select></label>
+    </div>
+    <div class="photos">
+      <label class="photo-zone"><input type="file" name="photo_fenetre" id="photo" accept="image/*" required><span class="photo-btn">📷 Photo de la fenêtre</span><small>La fenêtre en entier, de l'extérieur si possible</small><img id="apercu-photo" alt="" hidden></label>
+      <label class="photo-zone"><input type="file" name="photo_acces" id="photo_acces" accept="image/*"><span class="photo-btn">🏠 Autre photo</span><small>Le haut de la fenêtre, l'ancien volet ou l'accès (facultatif)</small><img id="apercu-photo_acces" alt="" hidden></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="etape"><legend><span>5</span> Votre date de pose</legend>
+    <div class="jours" id="jours" role="radiogroup" aria-label="Jour de la pose"></div>
+    <input type="hidden" name="jour" id="jour">
+    <div class="creneaux">{creneaux}</div>
+    <p id="duree-chantier" class="aide" hidden></p>
+    <p id="jour-complet" class="aide" hidden>Ce jour n'est pas libre pour votre pose. Choisissez un autre jour.</p>
+    <p class="aide">Votre date de pose est réservée dès le paiement de l'acompte. Si nous sommes encore sur une autre intervention à ce moment-là, nous vous appelons pour vous prévenir de notre heure d'arrivée.</p>
+  </fieldset>
+
+  <fieldset class="etape"><legend><span>6</span> L'adresse</legend>
+    <div class="coord">
+      <label class="large">Adresse de l'intervention<input name="adresse" autocomplete="street-address" required></label>
+      <label class="large">Ville<input name="ville" autocomplete="address-level2" required></label>
+      <label class="large">Code d'entrée, précisions (facultatif)<textarea name="message" rows="3"></textarea></label>
+    </div>
+  </fieldset>
+
+  <button class="btn btn-resa" type="submit" id="envoyer">Réserver ma pose</button>
+  <p class="aide" id="etat" role="status"></p>
+  <p class="aide petit">Vos informations servent uniquement à préparer la pose. Le prix change seulement si les photos ou les mesures montrent autre chose : dans ce cas, nous vous appelons avant de lancer la fabrication.</p>
+</form>
+<div class="resa-merci" id="merci" hidden tabindex="-1">
+  <p class="eyebrow">✓ C'est envoyé</p>
+  <h2 id="merci-titre">Dernière étape : payez l'acompte pour réserver votre date de pose.</h2>
+  <p class="merci-prix" id="merci-prix"></p>
+  <div class="prepaiement" id="prepaiement">
+  <a class="btn btn-payer" id="btn-payer" href="{TEL_LIEN}"><span>💳 Payer l'acompte de <span id="merci-ac"></span>&nbsp;€</span></a><small>Paiement sécurisé par carte bancaire avec SumUp.</small>
+  <p id="merci-acompte">Votre date est réservée dès le paiement. Nous vous envoyons ensuite le devis écrit. Le reste se paie à la fin de la pose.</p></div>
+  <p class="aide">Si nous sommes encore sur une autre intervention à l'heure prévue, nous vous appelons pour vous prévenir de notre heure d'arrivée.</p>
+  <a class="btn btn-bleu" href="{TEL_LIEN}">{ICON_TEL} {TEL}</a>
+</div>
+</div></section>
+{bloc_faq(faq, "Volet roulant en ligne : vos questions")}
+<script src="/volets.js" defer></script>
+'''
+    h += pied()
+    ecrire(chemin, h); PAGES.append((chemin, "0.9"))
+
 def page_merci():
     chemin = "/reservation-vitre/merci/"
     h = tete("Demande reçue | Miroiterie Winter", "Votre demande de rendez-vous est bien reçue.", chemin, robots="noindex")
@@ -1010,6 +1165,7 @@ for k in SERVICES_POSE:
     for vv in VILLES_POSE:
         page_pose_ville(k, vv)
 page_reservation()
+page_volets()
 page_merci()
 page_mentions()
 page_404()

@@ -31,7 +31,7 @@ exports.handler = async (event) => {
   try {
     const c = await appel("/checkouts", { method: "POST", body: JSON.stringify({
       amount: montant, currency: "EUR", checkout_reference: ref + "-" + Date.now().toString(36), merchant_code: await codeMarchand(),
-      description: (test ? "TEST 1 € · " : "") + "Acompte réservation vitre " + ref,
+      description: (test ? "TEST 1 € · " : "") + "Acompte réservation " + ref,
       return_url: SITE + "/.netlify/functions/sumup-webhook",
       redirect_url: SITE + "/reservation-vitre/paye/",
       hosted_checkout: { enabled: true } }) });
