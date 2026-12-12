@@ -11,6 +11,10 @@ SERVICES_POSE = {
     h1="Vitre cassée ? Vitrier d'urgence 24h/24",
     lead="Effraction, choc, tempête ou accident : une vitre brisée ne peut pas attendre. Nous répondons 24h/24 et 7j/7, nous sécurisons votre logement ou votre commerce, puis nous posons un verre neuf aux bonnes mesures. Devis immédiat.",
     image=("avant-apres-vitre-cassee-nuit","Avant / après : vitre fendue tenue par du ruban adhésif, remplacée par un verre neuf dans le cadre d'origine"),
+    # Diaporama avant / après (demande de Dwinter du 12/12/2026) : défile tout seul sur la page et les pages villes
+    diaporama=[("avant-apres-double-vitrage-fendu-nuit","Double vitrage fendu","Le double vitrage était fendu en bas. Nous avons remplacé seulement le vitrage : la fenêtre est conservée."),
+               ("avant-apres-vitre-cassee-nuit","Vitre cassée remplacée","La vitre était fendue et tenue par du ruban adhésif. Verre neuf coupé aux mesures et posé dans le cadre d'origine."),
+               ("avant-apres-chatiere-nuit","Chatière dans un double vitrage","Double vitrage refait, percé pour la chatière, sans changer la porte-fenêtre.")],
     blocs=[
       ("Ce que nous faisons en urgence",["Mise en sécurité de l'ouverture : panneau de protection ou verre provisoire","Remplacement de simple vitrage, de double vitrage et de verre feuilleté de sécurité","Vitrine et porte vitrée de commerce","Vitre de porte d'entrée, de porte-fenêtre ou de baie","Évacuation des débris de verre et nettoyage"]),
       ("Comment ça se passe",["Vous appelez le 07 83 38 68 24, ou vous envoyez une photo par SMS","Nous vous donnons un devis immédiat et vous disons quand nous pouvons passer","Sur place, nous sécurisons d'abord l'ouverture","Nous prenons les mesures exactes du verre","Nous posons le verre neuf, le jour même quand c'est possible"]),

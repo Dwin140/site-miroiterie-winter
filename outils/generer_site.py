@@ -581,12 +581,32 @@ def bloc_galerie(S, fond=False):
 </div></section>
 '''
 
+def diaporama(S):
+    """Diaporama avant / après qui défile tout seul (site.js), glissable au doigt."""
+    d = S.get("diaporama")
+    if not d: return ""
+    vues = "".join(f'<figure class="dia-vue" role="group" aria-roledescription="diapositive" aria-label="{k+1} sur {len(d)}">{img(f, "Avant / après : " + t + ". " + x, lazy=k > 0)}<figcaption><b>{e(t)}</b><span>{e(x)}</span></figcaption></figure>' for k,(f,t,x) in enumerate(d))
+    points = "".join(f'<button type="button" class="dia-point" aria-label="Voir la photo {k+1}"></button>' for k in range(len(d)))
+    return f'''<div class="diaporama" aria-roledescription="carrousel" aria-label="Nos vitres remplacées, avant / après">
+  <div class="dia-piste">{vues}</div>
+  <button type="button" class="dia-fleche dia-prec" aria-label="Photo précédente">‹</button><button type="button" class="dia-fleche dia-suiv" aria-label="Photo suivante">›</button>
+  <div class="dia-points">{points}</div>
+</div>'''
+
+def bloc_diaporama(S, fond=False):
+    if not S.get("diaporama"): return ""
+    return f'''<section{' class="fond"' if fond else ''}><div class="wrap">
+  <div><p class="eyebrow">Avant / après</p><h2>Nos vitres remplacées</h2></div>
+  {diaporama(S)}
+</div></section>
+'''
+
 def bloc_attente(S):
     t, l = S["blocs"][2]
     return f'''<section class="fond"><div class="wrap"><div class="deux avec-image">
   <div class="bloc"><h2>{e(t)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul>
   <p><a class="lien-fort" href="{SMS_LIEN}">Envoyez-nous une photo de la casse par SMS au {TEL} →</a></p></div>
-  <figure class="visuel">{img(S["image"][0], S["image"][1])}</figure>
+  {diaporama(S) or f'<figure class="visuel">{img(S["image"][0], S["image"][1])}</figure>'}
 </div></div></section>
 '''
 
@@ -601,12 +621,12 @@ def page_pose(key):
     h += '<div class="wrap">' + fil(ariane) + '</div>'
     h += hero("Urgence · Miroiterie Winter · Île-de-France" if key == "urgences" else "Miroiterie Winter · Île-de-France", S["h1"], S["lead"], sms=key == "urgences", cta="resa" if key == "urgences" else "marquise" if key == "verrieres" else "devis")
     blocs = "".join(f'<div class="bloc"><h2>{e(t)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></div>' for t,l in S["blocs"])
-    image = f'<div class="bloc">{img(S["image"][0], S["image"][1])}</div>' if S["image"] else ""
+    image = f'<div class="bloc">{img(S["image"][0], S["image"][1])}</div>' if S["image"] and not S.get("diaporama") else ""
     galerie = bloc_galerie(S)
     villes = "".join(f'<a href="/{S["slug"]}/{vs}/">{e(S["court"])} {e(n)}</a>' for vs,n,_c,_a,_f,_v,_l in VILLES_POSE)
     deps = "".join(f'<a href="/{d["slug"]}/">{e(d["nom"])} ({d["num"]})</a>' for d in DEPARTEMENTS)
     h += f'''<section><div class="wrap"><div class="blocs deux">{image + blocs if key == "chatieres" else blocs + image}</div></div></section>
-{galerie}{bloc_resa() if key == "urgences" else ""}{bloc_videos(key)}<section class="fond"><div class="wrap"><div><p class="eyebrow">Près de chez vous</p><h2>{e(S["court"])} dans votre ville</h2></div><div class="villes">{villes}</div>
+{galerie}{bloc_diaporama(S, fond=True)}{bloc_resa() if key == "urgences" else ""}{bloc_videos(key)}<section class="fond"><div class="wrap"><div><p class="eyebrow">Près de chez vous</p><h2>{e(S["court"])} dans votre ville</h2></div><div class="villes">{villes}</div>
 <p>Nous intervenons aussi dans toute l'Île-de-France :</p><div class="villes">{deps}</div>
 {liens_autres_services(key)}</div></section>
 {bloc_avis()}
