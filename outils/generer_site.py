@@ -2,7 +2,7 @@
 """Génère le site multi-pages de la Miroiterie Winter (HTML statique + style.css).
 Usage : python3 generer_site.py <dossier_du_depot>
 """
-import json, os, sys, html
+import json, os, sys, html, re
 from departements import DEPARTEMENTS, DEP_EXISTANTES, THEMES, NOUVELLES_VILLES
 from services_pose import SERVICES_POSE, VILLES_POSE, TEXTES_MIROIR, TEXTES_CHATIERE, TEXTES_URGENCE, TEXTES_DOUCHE, TEXTES_VERRIERE, TEXTES_SERRURERIE, CARTES_SERVICES
 
@@ -463,8 +463,39 @@ def bloc_videos(page, fond=False):
 def img(nom, alt, lazy=True):
     return f'<img src="/images/{nom}.jpg" alt="{e(alt)}" width="800" height="1000"{" loading=\"lazy\"" if lazy else ""} decoding="async">'
 
+def nom_page(contenu, chemin):
+    """Nom lisible de la page, tiré du <title> (ex. « Vitrier Chelles (77500) »)."""
+    if chemin == "/":
+        return "Accueil"
+    if chemin.strip("/").startswith("reservation-vitre"):
+        return "Réservation en ligne"
+    m = re.search(r"<title>([^<]*)</title>", contenu)
+    t = html.unescape(m.group(1)) if m else chemin
+    t = t.replace(" | Miroiterie Winter", "").replace("Miroiterie Winter | ", "").replace(" 24h/24", "").strip()
+    return t or chemin
+
+def marquer_contacts(contenu, chemin):
+    """Rend reconnaissables les e-mails et SMS envoyés depuis le site (demande de Dwinter 12/12/2026) :
+    objet « [Site] … – page », ligne « Envoyé depuis le site » dans l'e-mail, « [Site · page] » au début du SMS."""
+    from urllib.parse import quote, unquote
+    page = nom_page(contenu, chemin)
+    def mail(m):
+        adresse, _, req = m.group(1).partition("?")
+        champs = dict(x.split("=", 1) for x in req.split("&") if "=" in x)
+        objet = unquote(champs.get("subject", "")) or "Contact"
+        corps = unquote(champs.get("body", ""))
+        corps = (corps.rstrip("\n") + "\n\n" if corps else "Bonjour,\n\n\n\n") + f"---\nEnvoyé depuis le site miroiterie-winter.fr (page : {page})"
+        return f'href="mailto:{adresse}?subject={quote("[Site] " + objet + " – " + page)}&body={quote(corps)}"'
+    def sms(m):
+        num, _, req = m.group(1).partition("?")
+        corps = unquote(req.split("body=", 1)[1]) if "body=" in req else "Bonjour,"
+        return f'href="sms:{num}?&body={quote("[Site · " + page + "] " + corps)}"'
+    contenu = re.sub(r'href="mailto:([^"]*)"', mail, contenu)
+    return re.sub(r'href="sms:([^"]*)"', sms, contenu)
+
 def ecrire(chemin, contenu):
     contenu = contenu.replace(" ?", "\u00a0?").replace(" !", "\u00a0!")
+    contenu = marquer_contacts(contenu, chemin)
     p = os.path.join(OUT, chemin.strip("/"), "index.html") if chemin != "/" else os.path.join(OUT, "index.html")
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8").write(contenu)
@@ -1016,7 +1047,7 @@ def page_404():
     h += hero("Erreur 404", "Page introuvable", "Cette page n'existe pas ou a été déplacée. Pour une urgence, appelez-nous directement.", facts=False)
     h += '<section><div class="wrap"><p><a class="lien-fort" href="/">← Retour à l\'accueil</a></p></div></section>'
     h += pied()
-    open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(h.replace(" ?", "\u00a0?"))
+    open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(marquer_contacts(h.replace(" ?", "\u00a0?"), "/404/"))
 
 page_accueil()
 for v in VILLES:
