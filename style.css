@@ -407,3 +407,19 @@ footer .lien-avis{color:#ffb07f}
 
 #jour-complet{margin:8px 0 0;color:#e8601c;font-weight:600}#jour-complet[hidden]{display:none!important}
 #duree-chantier{margin:8px 0 0;color:#16325f;font-weight:600}#duree-chantier[hidden]{display:none!important}
+
+/* Diaporama avant / après (page vitrier d'urgence + pages villes, 12/12/2026) : défile seul, glissable au doigt */
+.diaporama{position:relative;max-width:520px;width:100%;margin:0 auto}
+.dia-piste{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:16px}
+.dia-piste::-webkit-scrollbar{display:none}
+.dia-vue{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;gap:10px;padding:6px}
+.dia-vue img{width:100%;display:block;border-radius:14px;border:1px solid rgba(150,180,255,.45);box-shadow:0 0 0 4px rgba(11,22,48,.9),0 10px 26px rgba(11,22,48,.3)}
+.dia-vue figcaption{display:grid;gap:2px;text-align:center}
+.dia-vue figcaption span{color:var(--muted);font-size:.95rem}
+.dia-fleche{position:absolute;top:calc(50% - 46px);width:44px;height:44px;border-radius:50%;border:0;background:var(--orange);color:#fff;font-size:1.9rem;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3);display:grid;place-items:center;padding:0 0 4px}
+.dia-prec{left:-8px}.dia-suiv{right:-8px}
+@media (min-width:760px){.dia-prec{left:-58px}.dia-suiv{right:-58px}}
+.deux .diaporama .dia-prec{left:-4px}.deux .diaporama .dia-suiv{right:-4px}
+.dia-points{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.dia-point{width:11px;height:11px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.dia-point[aria-current="true"]{background:var(--orange);width:26px;border-radius:6px}
