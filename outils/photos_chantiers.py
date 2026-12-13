@@ -39,10 +39,8 @@ PHOTOS_CHANTIERS = {
     (68, "Porte-fenêtre PVC", "Porte-fenêtre PVC blanc 2 vantaux."),
   ]),
   "miroirs": ("Nos miroirs posés en photos", [
-    (66, "Miroir de salle de bain", "Grand miroir au-dessus du double vasque."),
     (49, "Mur de miroirs", "Miroirs posés en angle sur toute la longueur du mur."),
     (53, "Miroir toute hauteur", "Grand miroir posé sur le mur d'une salle de bain."),
-    (70, "Miroir ovale", "Miroir ovale sur mesure, prêt à être posé."),
     (13, "Portes de placard miroir", "Portes coulissantes miroir dans une chambre."),
     (46, "Placard miroir d'entrée", "Grande porte miroir dans une entrée."),
     (58, "Miroir sur mesure", "Miroir coupé à la mesure, posé entre mur et coffrage."),
@@ -62,5 +60,5 @@ PHOTOS_CHANTIERS = {
 }
 
 # Sélection pour l'accueil : (service, numéro)
-ACCUEIL = [("verrieres", 60), ("urgences", 3), ("fenetres", 35), ("miroirs", 66), ("verrieres", 10),
-           ("douches", 21), ("chatieres", 5), ("urgences", 14), ("fenetres", 64), ("miroirs", 70)]
+ACCUEIL = [("verrieres", 60), ("urgences", 3), ("fenetres", 35), ("miroirs", 49), ("verrieres", 10),
+           ("douches", 21), ("chatieres", 5), ("urgences", 14), ("fenetres", 64), ("miroirs", 53)]

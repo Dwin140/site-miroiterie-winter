@@ -88,6 +88,10 @@ SERVICES_POSE = {
   ),
   "miroirs": dict(
     slug="miroir-sur-mesure", court="Miroir sur mesure", nom="pose de miroirs sur mesure",
+    # Avant / après envoyés par Dwinter le 13/12/2026 (diaporama de la page et des pages villes)
+    diaporama_titre="Nos miroirs posés",
+    diaporama=[("avant-apres-miroir-salle-de-bain-nuit","Miroir de salle de bain","Grand miroir posé au-dessus du double vasque, entre le mur et la paroi de douche."),
+               ("avant-apres-miroir-ovale-cadre-nuit","Miroir ovale","Le cadre ovale était vide : miroir coupé à sa mesure et remis en place.")],
     titre="Miroir sur mesure en Île-de-France | Miroiterie Winter",
     desc="Miroiterie : miroirs sur mesure ronds, ovales ou rectangulaires, murs de miroirs, crédences, posés en Île-de-France. Devis immédiat au 07 83 38 68 24.",
     h1="Miroiterie et miroirs sur mesure",

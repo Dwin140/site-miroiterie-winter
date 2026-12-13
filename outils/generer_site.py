@@ -628,8 +628,8 @@ def diaporama(S, d=None, label="Nos vitres remplacées, avant / après", prefixe
 def bloc_diaporama(S, fond=False):
     if not S.get("diaporama"): return ""
     return f'''<section{' class="fond"' if fond else ''}><div class="wrap">
-  <div><p class="eyebrow">Avant / après</p><h2>Nos vitres remplacées</h2></div>
-  {diaporama(S)}
+  <div><p class="eyebrow">Avant / après</p><h2>{e(S.get("diaporama_titre", "Nos vitres remplacées"))}</h2></div>
+  {diaporama(S, label=S.get("diaporama_titre", "Nos vitres remplacées") + ", avant / après")}
 </div></section>
 '''
 
@@ -724,7 +724,7 @@ def page_pose_ville(key, vv):
   {liens_autres_services(key, vs, an)}
   <p><a class="lien-fort" href="{lien_vitrier}">Vitrier {e(an)} : vitre cassée, miroirs, parois de douche →</a></p></div>
 </div></div></section>
-{bloc_attente(S) + bloc_resa() if key == "urgences" else ""}{bloc_galerie(S, fond=True) if key in ("chatieres", "fenetres") else ""}{bloc_photos(key, fond=key not in ("chatieres", "fenetres", "urgences"))}{bloc_videos(key, fond=True)}{bloc_avis()}
+{bloc_attente(S) + bloc_resa() if key == "urgences" else ""}{bloc_galerie(S, fond=True) if key in ("chatieres", "fenetres") else ""}{bloc_diaporama(S, fond=True) if key != "urgences" else ""}{bloc_photos(key, fond=key not in ("chatieres", "fenetres", "urgences"))}{bloc_videos(key, fond=True)}{bloc_avis()}
 {bloc_faq(faq, f'{S["court"]} {an} : vos questions')}
 <section class="fond"><div class="wrap"><div><p class="eyebrow">Autres villes</p><h2>{e(S["court"])} près de chez vous</h2></div><div class="villes"><a href="/{S["slug"]}/">{e(S["court"])} en Île-de-France</a>{autres}</div></div></section>
 '''
