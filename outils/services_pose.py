@@ -15,7 +15,7 @@ SERVICES_POSE = {
     diaporama=[("avant-apres-double-vitrage-fendu-nuit","Double vitrage fendu","Le double vitrage était fendu en bas. Nous avons remplacé seulement le vitrage : la fenêtre est conservée."),
                ("avant-apres-vitre-cassee-nuit","Vitre cassée remplacée","La vitre était fendue et tenue par du ruban adhésif. Verre neuf coupé aux mesures et posé dans le cadre d'origine."),
                ("avant-apres-chatiere-nuit","Chatière dans un double vitrage","Double vitrage refait, percé pour la chatière, sans changer la porte-fenêtre."),
-               # 15 avant / après envoyés par Dwinter le 13/12/2026
+               # 22 avant / après envoyés par Dwinter le 13/12/2026
                ("avant-apres-baie-impact-nuit","Baie vitrée","Le vitrage était percé par un choc. Nouveau vitrage posé dans la même baie."),
                ("avant-apres-petits-carreaux-nuit","Fenêtre ancienne","La vitre était éclatée et tenue par du ruban. Verre neuf posé, petits bois gardés."),
                ("avant-apres-baie-coulissante-nuit","Baie coulissante","Grand verre cassé remplacé, la baie coulisse comme avant."),
@@ -30,7 +30,14 @@ SERVICES_POSE = {
                ("avant-apres-porte-interieure-imprime-nuit","Porte intérieure","Verre imprimé cassé remplacé à l'identique."),
                ("avant-apres-imposte-salle-de-bain-nuit","Imposte de salle de bain","Verre imprimé neuf posé dans l'imposte."),
                ("avant-apres-chassis-atelier-nuit","Châssis d'atelier","Panneau provisoire retiré, verre neuf posé dans le châssis."),
-               ("avant-apres-porte-cabane-nuit","Porte de cabane de jardin","Carreaux cassés remplacés par du verre imprimé.")],
+               ("avant-apres-porte-cabane-nuit","Porte de cabane de jardin","Carreaux cassés remplacés par du verre imprimé."),
+               ("avant-apres-baie-balcon-nuit","Baie de balcon","Grand vitrage fêlé remplacé, la baie est gardée."),
+               ("avant-apres-porte-fenetre-pvc-etage-nuit","Porte-fenêtre PVC","Vitrage fêlé remplacé en étage, porte-fenêtre gardée."),
+               ("avant-apres-fenetre-alu-gris-nuit","Fenêtre aluminium","Vitrage fêlé remplacé, fenêtre gardée."),
+               ("avant-apres-fenetre-rez-de-chaussee-nuit","Fenêtre sur rue","Vitrage fêlé remplacé en rez-de-chaussée."),
+               ("avant-apres-verre-depoli-balcon-nuit","Porte-fenêtre","Vitrage fêlé du bas remplacé."),
+               ("avant-apres-porte-verre-imprime-nuit","Porte vitrée","Verre imprimé cassé remplacé à l'identique."),
+               ("avant-apres-porte-interieure-vide-nuit","Porte intérieure","Le verre manquait : verre imprimé posé dans la porte.")],
     blocs=[
       ("Ce que nous faisons en urgence",["Mise en sécurité de l'ouverture : panneau de protection ou verre provisoire","Remplacement de simple vitrage, de double vitrage et de verre feuilleté de sécurité","Vitrine et porte vitrée de commerce","Vitre de porte d'entrée, de porte-fenêtre ou de baie","Évacuation des débris de verre et nettoyage"]),
       ("Comment ça se passe",["Vous appelez le 07 83 38 68 24, ou vous envoyez une photo par SMS","Nous vous donnons un devis immédiat et vous disons quand nous pouvons passer","Sur place, nous sécurisons d'abord l'ouverture","Nous prenons les mesures exactes du verre","Nous posons le verre neuf, le jour même quand c'est possible"]),
