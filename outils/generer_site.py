@@ -449,6 +449,9 @@ VIDEOS = [
   ("avant-apres-volets-roulants", "Avant / après : volets roulants électriques",
    "Avant : deux volets roulants à projection à l'italienne, en panne depuis longtemps. Le client a choisi de les remplacer. Après : deux volets roulants électriques neufs, qui montent et descendent d'un simple bouton.",
    ("accueil","volets")),
+  ("volets-roulants-poses", "Volets roulants posés sur une terrasse",
+   "Deux volets roulants posés sur des portes-fenêtres : ils descendent jusqu'en bas, bien droits dans leurs coulisses.",
+   ("volets",)),
 ]
 
 def bloc_videos(page, fond=False):
@@ -620,9 +623,9 @@ def diaporama(S, d=None, label="Nos vitres remplacées, avant / après", prefixe
     vues = "".join(f'<figure class="dia-vue" role="group" aria-roledescription="diapositive" aria-label="{k+1} sur {len(d)}">{img(f, prefixe + t + ". " + x, lazy=premier_lazy or k > 0)}<figcaption><b>{e(t)}</b><span>{e(x)}</span></figcaption></figure>' for k,(f,t,x) in enumerate(d))
     points = "".join(f'<button type="button" class="dia-point" aria-label="Voir la photo {k+1}"></button>' for k in range(len(d)))
     return f'''<div class="diaporama" aria-roledescription="carrousel" aria-label="{e(label)}">
-  <div class="dia-piste">{vues}</div>
+  <div class="dia-piste">{vues}</div>{"" if len(d) < 2 else f'''
   <button type="button" class="dia-fleche dia-prec" aria-label="Photo précédente">‹</button><button type="button" class="dia-fleche dia-suiv" aria-label="Photo suivante">›</button>
-  <div class="dia-points">{points}</div>
+  <div class="dia-points">{points}</div>'''}
 </div>'''
 
 def bloc_diaporama(S, fond=False):
