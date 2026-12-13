@@ -4,6 +4,7 @@ Usage : python3 generer_site.py <dossier_du_depot>
 """
 import json, os, sys, html, re
 from departements import DEPARTEMENTS, DEP_EXISTANTES, THEMES, NOUVELLES_VILLES
+from photos_chantiers import PHOTOS_CHANTIERS, ACCUEIL as PHOTOS_ACCUEIL
 from services_pose import SERVICES_POSE, VILLES_POSE, TEXTES_MIROIR, TEXTES_CHATIERE, TEXTES_URGENCE, TEXTES_DOUCHE, TEXTES_VERRIERE, TEXTES_SERRURERIE, CARTES_SERVICES
 
 OUT = sys.argv[1]
@@ -554,7 +555,7 @@ def page_accueil():
     {img("avant-apres-chatiere-nuit","Avant et après la pose d'une chatière dans le double vitrage d'une porte-fenêtre par Miroiterie Winter")}
   </div>
 </div></section>
-{bloc_videos("accueil")}<section><div class="wrap atouts">
+{bloc_photos("accueil", fond=True)}{bloc_videos("accueil")}<section><div class="wrap atouts">
   <div><p class="eyebrow">Pourquoi nous appeler</p><h2>Un artisan local, joignable à toute heure</h2></div>
   <ul class="liste-atouts">
     <li><b>Basés à Rosny-sous-Bois</b> : nous connaissons le secteur et arrivons vite dans l'est parisien.</li>
@@ -612,13 +613,13 @@ def bloc_galerie(S, fond=False):
 </div></section>
 '''
 
-def diaporama(S):
-    """Diaporama avant / après qui défile tout seul (site.js), glissable au doigt."""
-    d = S.get("diaporama")
+def diaporama(S, d=None, label="Nos vitres remplacées, avant / après", prefixe="Avant / après : ", premier_lazy=False):
+    """Diaporama qui défile tout seul (site.js), glissable au doigt."""
+    d = d or S.get("diaporama")
     if not d: return ""
-    vues = "".join(f'<figure class="dia-vue" role="group" aria-roledescription="diapositive" aria-label="{k+1} sur {len(d)}">{img(f, "Avant / après : " + t + ". " + x, lazy=k > 0)}<figcaption><b>{e(t)}</b><span>{e(x)}</span></figcaption></figure>' for k,(f,t,x) in enumerate(d))
+    vues = "".join(f'<figure class="dia-vue" role="group" aria-roledescription="diapositive" aria-label="{k+1} sur {len(d)}">{img(f, prefixe + t + ". " + x, lazy=premier_lazy or k > 0)}<figcaption><b>{e(t)}</b><span>{e(x)}</span></figcaption></figure>' for k,(f,t,x) in enumerate(d))
     points = "".join(f'<button type="button" class="dia-point" aria-label="Voir la photo {k+1}"></button>' for k in range(len(d)))
-    return f'''<div class="diaporama" aria-roledescription="carrousel" aria-label="Nos vitres remplacées, avant / après">
+    return f'''<div class="diaporama" aria-roledescription="carrousel" aria-label="{e(label)}">
   <div class="dia-piste">{vues}</div>
   <button type="button" class="dia-fleche dia-prec" aria-label="Photo précédente">‹</button><button type="button" class="dia-fleche dia-suiv" aria-label="Photo suivante">›</button>
   <div class="dia-points">{points}</div>
@@ -629,6 +630,28 @@ def bloc_diaporama(S, fond=False):
     return f'''<section{' class="fond"' if fond else ''}><div class="wrap">
   <div><p class="eyebrow">Avant / après</p><h2>Nos vitres remplacées</h2></div>
   {diaporama(S)}
+</div></section>
+'''
+
+def photos_service(key):
+    """Photos de chantier de la fiche Google pour un service (outils/photos_chantiers.py)."""
+    if key not in PHOTOS_CHANTIERS: return None
+    titre, liste = PHOTOS_CHANTIERS[key]
+    return titre, [(f"chantier-{key}-{n:02d}", t, x) for n, t, x in liste]
+
+def bloc_photos(key, fond=False, sous_titre=None):
+    """Diaporama « Nos chantiers en photos » d'un service (ou de l'accueil avec key="accueil")."""
+    if key == "accueil":
+        titre = "Nos derniers chantiers en photos"
+        index = {(k, n): (t, x) for k, (_ti, l) in PHOTOS_CHANTIERS.items() for n, t, x in l}
+        liste = [(f"chantier-{k}-{n:02d}", *index[(k, n)]) for k, n in PHOTOS_ACCUEIL]
+    else:
+        ps = photos_service(key)
+        if not ps: return ""
+        titre, liste = ps
+    return f'''<section{' class="fond"' if fond else ''}><div class="wrap">
+  <div><p class="eyebrow">Chantiers réels</p><h2>{e(sous_titre or titre)}</h2></div>
+  {diaporama(None, liste, label=titre, prefixe="Chantier Miroiterie Winter : ", premier_lazy=True)}
 </div></section>
 '''
 
@@ -657,7 +680,7 @@ def page_pose(key):
     villes = "".join(f'<a href="/{S["slug"]}/{vs}/">{e(S["court"])} {e(n)}</a>' for vs,n,_c,_a,_f,_v,_l in VILLES_POSE)
     deps = "".join(f'<a href="/{d["slug"]}/">{e(d["nom"])} ({d["num"]})</a>' for d in DEPARTEMENTS)
     h += f'''<section><div class="wrap"><div class="blocs deux">{image + blocs if key == "chatieres" else blocs + image}</div></div></section>
-{galerie}{bloc_diaporama(S, fond=True)}{bloc_resa() if key == "urgences" else ""}{bloc_videos(key)}<section class="fond"><div class="wrap"><div><p class="eyebrow">Près de chez vous</p><h2>{e(S["court"])} dans votre ville</h2></div><div class="villes">{villes}</div>
+{galerie}{bloc_diaporama(S, fond=True)}{bloc_photos(key, fond=not S.get("diaporama"))}{bloc_resa() if key == "urgences" else ""}{bloc_videos(key)}<section class="fond"><div class="wrap"><div><p class="eyebrow">Près de chez vous</p><h2>{e(S["court"])} dans votre ville</h2></div><div class="villes">{villes}</div>
 <p>Nous intervenons aussi dans toute l'Île-de-France :</p><div class="villes">{deps}</div>
 {liens_autres_services(key)}</div></section>
 {bloc_avis()}
@@ -701,7 +724,7 @@ def page_pose_ville(key, vv):
   {liens_autres_services(key, vs, an)}
   <p><a class="lien-fort" href="{lien_vitrier}">Vitrier {e(an)} : vitre cassée, miroirs, parois de douche →</a></p></div>
 </div></div></section>
-{bloc_attente(S) + bloc_resa() if key == "urgences" else ""}{bloc_galerie(S, fond=True) if key in ("chatieres", "fenetres") else ""}{bloc_videos(key, fond=True)}{bloc_avis()}
+{bloc_attente(S) + bloc_resa() if key == "urgences" else ""}{bloc_galerie(S, fond=True) if key in ("chatieres", "fenetres") else ""}{bloc_photos(key, fond=key not in ("chatieres", "fenetres", "urgences"))}{bloc_videos(key, fond=True)}{bloc_avis()}
 {bloc_faq(faq, f'{S["court"]} {an} : vos questions')}
 <section class="fond"><div class="wrap"><div><p class="eyebrow">Autres villes</p><h2>{e(S["court"])} près de chez vous</h2></div><div class="villes"><a href="/{S["slug"]}/">{e(S["court"])} en Île-de-France</a>{autres}</div></div></section>
 '''
