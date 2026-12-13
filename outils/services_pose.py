@@ -71,6 +71,8 @@ SERVICES_POSE = {
   ),
   "volets": dict(
     slug="pose-de-volets-roulants", court="Pose de volets roulants", nom="pose de volets roulants",
+    diaporama_titre="Nos volets roulants posés",
+    diaporama=[("avant-apres-volets-roulants-terrasse-nuit","Volets roulants sur terrasse","Deux portes-fenêtres sans volet : deux volets roulants posés, coffres et coulisses blancs.")],
     titre="Pose de volets roulants en Île-de-France | Miroiterie Winter",
     desc="Pose de volets roulants manuels, électriques ou solaires, sur mesure, en Île-de-France. Artisan à Rosny-sous-Bois. Devis immédiat au 07 83 38 68 24.",
     h1="Pose de volets roulants",

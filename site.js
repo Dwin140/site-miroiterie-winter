@@ -14,6 +14,7 @@
   var auto=!matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.diaporama').forEach(function(d){
     var piste=d.querySelector('.dia-piste'),vues=d.querySelectorAll('.dia-vue'),pts=d.querySelectorAll('.dia-point'),n=vues.length,timer=null,arret=false;
+    if(n<2)return;
     function idx(){return Math.round(piste.scrollLeft/piste.clientWidth)}
     function aller(k){k=(k+n)%n;piste.scrollTo({left:k*piste.clientWidth,behavior:'smooth'})}
     function maj(){var k=idx();pts.forEach(function(p,i){p.setAttribute('aria-current',i===k?'true':'false')})}
