@@ -409,7 +409,7 @@ footer .lien-avis{color:#ffb07f}
 #duree-chantier{margin:8px 0 0;color:#16325f;font-weight:600}#duree-chantier[hidden]{display:none!important}
 
 /* Diaporama avant / après (page vitrier d'urgence + pages villes, 12/12/2026) : défile seul, glissable au doigt */
-.diaporama{position:relative;max-width:520px;width:100%;margin:0 auto}
+.diaporama{position:relative;max-width:520px;width:100%;min-width:0;margin:0 auto}
 .dia-piste{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:16px}
 .dia-piste::-webkit-scrollbar{display:none}
 .dia-vue{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;gap:10px;padding:6px}
@@ -420,6 +420,6 @@ footer .lien-avis{color:#ffb07f}
 .dia-prec{left:-8px}.dia-suiv{right:-8px}
 @media (min-width:760px){.dia-prec{left:-58px}.dia-suiv{right:-58px}}
 .deux .diaporama .dia-prec{left:-4px}.deux .diaporama .dia-suiv{right:-4px}
-.dia-points{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.dia-points{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
 .dia-point{width:11px;height:11px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
 .dia-point[aria-current="true"]{background:var(--orange);width:26px;border-radius:6px}
