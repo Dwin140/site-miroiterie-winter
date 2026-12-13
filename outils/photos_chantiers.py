@@ -12,8 +12,6 @@ PHOTOS_CHANTIERS = {
     (9, "Marquise ancienne", "Marquise en éventail au-dessus d'une porte en bois ancienne."),
     (10, "Verrière de cage d'escalier", "Toiture vitrée au-dessus d'un escalier : la lumière entre de nouveau."),
     (11, "Verrière de toit", "Verrière à trois verres, armature métallique conservée."),
-    (27, "Verrière en cours de remplacement", "Ancien verre déposé, le verre neuf est posé dans la même armature."),
-    (2, "Véranda", "Vitrages de véranda : verre clair en face, verre imprimé sur le côté."),
   ]),
   "urgences": ("Nos vitres remplacées en photos", [
     (17, "Grande baie vitrée", "Grand vitrage de baie remplacé, la menuiserie est gardée."),
@@ -31,6 +29,8 @@ PHOTOS_CHANTIERS = {
     (31, "Porte-fenêtre aluminium", "Vitrage changé sur une porte-fenêtre en aluminium."),
     (41, "Baie coulissante sur jardin", "Vitrage de baie coulissante remplacé."),
     (22, "Fenêtre en bois", "Vitre remplacée sur un ouvrant en bois."),
+    (2, "Vitres de véranda", "Verres remplacés sur les châssis de la véranda : verre clair en face, verre imprimé sur le côté."),
+    (27, "Verre sur châssis", "Ancien verre déposé, le verre neuf est posé dans le même châssis."),
     (51, "Porte-fenêtre en étage", "Vitrage remplacé sur une porte-fenêtre en étage."),
   ]),
   "fenetres": ("Nos fenêtres posées en photos", [
