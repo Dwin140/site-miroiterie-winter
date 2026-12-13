@@ -14,7 +14,6 @@ PHOTOS_CHANTIERS = {
     (11, "Verrière de toit", "Verrière à trois verres, armature métallique conservée."),
   ]),
   "urgences": ("Nos vitres remplacées en photos", [
-    (17, "Grande baie vitrée", "Grand vitrage de baie remplacé, la menuiserie est gardée."),
     (44, "Vitrine de commerce", "Vitrine d'un café-bar : verre remplacé sur la façade."),
     (14, "Porte vitrée en fer forgé", "Verres imprimés remplacés derrière la ferronnerie."),
     (3, "Porte-fenêtre à petits bois", "Vitrage remplacé, petits bois conservés."),
@@ -24,23 +23,19 @@ PHOTOS_CHANTIERS = {
     (43, "Fenêtre à petits carreaux", "Carreaux remplacés sur une fenêtre ancienne."),
     (73, "Porte intérieure vitrée", "Verre imprimé ambré posé dans une porte intérieure."),
     (15, "Fenêtre en verre imprimé", "Verre imprimé : la lumière passe, la vue est cachée."),
-    (67, "Imposte vitrée", "Verre imprimé posé dans une imposte de salle d'eau."),
     (54, "Verre dépoli", "Verre dépoli en partie basse pour garder l'intimité côté rue."),
     (31, "Porte-fenêtre aluminium", "Vitrage changé sur une porte-fenêtre en aluminium."),
     (41, "Baie coulissante sur jardin", "Vitrage de baie coulissante remplacé."),
-    (22, "Fenêtre en bois", "Vitre remplacée sur un ouvrant en bois."),
     (2, "Vitres de véranda", "Verres remplacés sur les châssis de la véranda : verre clair en face, verre imprimé sur le côté."),
     (27, "Verre sur châssis", "Ancien verre déposé, le verre neuf est posé dans le même châssis."),
     (51, "Porte-fenêtre en étage", "Vitrage remplacé sur une porte-fenêtre en étage."),
   ]),
   "fenetres": ("Nos fenêtres posées en photos", [
     (35, "Fenêtre 3 vantaux", "Fenêtre PVC blanc 3 vantaux posée, vue dégagée sur le jardin."),
-    (33, "Fenêtre 2 vantaux", "Fenêtre PVC blanc neuve en rez-de-jardin."),
     (64, "Coulissant aluminium", "Fenêtre coulissante en aluminium gris anthracite, vue de l'intérieur."),
     (65, "Coulissant aluminium, côté rue", "La même fenêtre vue de l'extérieur, avec son volet roulant."),
     (38, "Baie coulissante sur terrasse", "Grande baie coulissante PVC blanc donnant sur la terrasse."),
     (36, "Porte-fenêtre et fenêtre", "Ensemble de menuiseries PVC blanc posé dans la même pièce."),
-    (24, "Fenêtre aluminium", "Fenêtre aluminium gris posée au-dessus de l'évier."),
     (68, "Porte-fenêtre PVC", "Porte-fenêtre PVC blanc 2 vantaux."),
   ]),
   "miroirs": ("Nos miroirs posés en photos", [
@@ -67,5 +62,5 @@ PHOTOS_CHANTIERS = {
 }
 
 # Sélection pour l'accueil : (service, numéro)
-ACCUEIL = [("verrieres", 60), ("urgences", 17), ("fenetres", 35), ("miroirs", 66), ("verrieres", 10),
+ACCUEIL = [("verrieres", 60), ("urgences", 3), ("fenetres", 35), ("miroirs", 66), ("verrieres", 10),
            ("douches", 21), ("chatieres", 5), ("urgences", 14), ("fenetres", 64), ("miroirs", 70)]
