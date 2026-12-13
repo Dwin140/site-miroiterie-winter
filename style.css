@@ -420,6 +420,6 @@ footer .lien-avis{color:#ffb07f}
 .dia-prec{left:-8px}.dia-suiv{right:-8px}
 @media (min-width:760px){.dia-prec{left:-58px}.dia-suiv{right:-58px}}
 .deux .diaporama .dia-prec{left:-4px}.deux .diaporama .dia-suiv{right:-4px}
-.dia-points{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:10px}
-.dia-point{width:11px;height:11px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.dia-points{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.dia-point{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
 .dia-point[aria-current="true"]{background:var(--orange);width:26px;border-radius:6px}
