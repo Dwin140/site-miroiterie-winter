@@ -332,7 +332,7 @@ def tete(titre, desc, chemin, ld=(), robots="index,follow", og_image="/images/av
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{DOMAINE}{og_image}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#16325f">
+<meta name="theme-color" content="#23282f">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -414,18 +414,18 @@ def mail_devis(classe="btn-cta"):
     """Bouton e-mail pour demander un devis (demande de Dwinter 03/12/2026, même usage que le SMS)."""
     from urllib.parse import quote
     corps = "Bonjour,\n\nJe voudrais un devis.\nMa ville :\nCe qu'il faut faire :\nMesures approximatives :\n\nJe joins les photos (le verre ou l'élément, et l'accès).\n\nMon téléphone :\n"
-    return f'<a class="{classe}" href="mailto:{MAIL}?subject={quote("Demande de devis")}&body={quote(corps)}"><span aria-hidden="true">✉️</span> Devis par e-mail</a>'
+    return f'<a class="{classe}" href="mailto:{MAIL}?subject={quote("Demande de devis")}&body={quote(corps)}">Devis par e-mail</a>'
 
 def bouton_cta(cta):
     """Deuxième bouton du bandeau (demande de Dwinter 03/12/2026) : devis en ligne avec prix pour la vitrerie / casse,
     demande de devis sur mesure par SMS (photo + mesures, sans prix) pour les autres services."""
     from urllib.parse import quote
     if cta == "resa":
-        return '<a class="btn-cta" href="/reservation-vitre/"><span aria-hidden="true">🧮</span> Vitre cassée : devis en ligne, dès 170\u00a0€</a>'
+        return '<a class="btn-cta" href="/reservation-vitre/">Vitre cassée : devis en ligne, dès 170\u00a0€</a>'
     if cta == "marquise":  # demande de Dwinter du 04/12/2026 : devis en ligne aussi pour les marquises et verrières (verre simple)
-        return '<a class="btn-cta" href="/reservation-vitre/?verre=marquise"><span aria-hidden="true">🧮</span> Marquise, verrière : devis en ligne</a>' + bouton_cta("devis")
+        return '<a class="btn-cta" href="/reservation-vitre/?verre=marquise">Marquise, verrière : devis en ligne</a>' + bouton_cta("devis")
     if cta == "devis":
-        return (f'<a class="btn-cta" href="{SMS_LIEN}?&body={quote("Bonjour, je voudrais un devis sur mesure. Voici la photo et les mesures :")}"><span aria-hidden="true">📷</span> Devis par SMS : photo + mesures</a>'
+        return (f'<a class="btn-cta" href="{SMS_LIEN}?&body={quote("Bonjour, je voudrais un devis sur mesure. Voici la photo et les mesures :")}">Devis par SMS : photo + mesures</a>'
                 + mail_devis())
     return ""
 
@@ -506,10 +506,10 @@ def ecrire(chemin, contenu):
 
 # Petit jeu « Montrez-nous la casse » (accueil, demande de Dwinter 03/12/2026) : chaque case ouvre un SMS prérempli
 CASSE = [
-  ("💥", "Vitre cassée", "Bonjour, j'ai une vitre cassée. Voici la photo :"),
-  ("🪞", "Miroir", "Bonjour, je voudrais un miroir sur mesure. Voici la photo et les mesures :"),
-  ("🪟", "Fenêtre ou volet", "Bonjour, j'ai un problème de fenêtre ou de volet. Voici la photo :"),
-  ("🔑", "Serrure", "Bonjour, j'ai un problème de serrure ou de crémone. Voici la photo :"),
+  ("<svg viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='8' y='6' width='32' height='36' rx='1'/><path d='M24 22l-9-9M24 22l11-6M24 22l-4 14M24 22l13 9M24 22l-14 5'/></svg>", "Vitre cassée", "Bonjour, j'ai une vitre cassée. Voici la photo :"),
+  ("<svg viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='24' cy='22' rx='12' ry='16'/><path d='M18 14l6-4M17 21l10-8M24 38v6M18 44h12'/></svg>", "Miroir", "Bonjour, je voudrais un miroir sur mesure. Voici la photo et les mesures :"),
+  ("<svg viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='8' y='6' width='32' height='36' rx='1'/><path d='M24 6v36M8 24h32M28 22v4'/></svg>", "Fenêtre ou volet", "Bonjour, j'ai un problème de fenêtre ou de volet. Voici la photo :"),
+  ("<svg viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='12' y='20' width='24' height='20' rx='2'/><path d='M17 20v-6a7 7 0 0114 0v6M24 28v5'/></svg>", "Serrure", "Bonjour, j'ai un problème de serrure ou de crémone. Voici la photo :"),
 ]
 
 def bloc_casse():
@@ -930,8 +930,8 @@ def page_reservation():
     from urllib.parse import quote
     sms = SMS_LIEN + "?&body=" + quote("Bonjour, j'ai un verre à remplacer. Voici la photo et les mesures :")
     grille = f'''<div class="deux-choix">
-  <a class="choix-grand choix-ligne" href="#resa"><span class="choix-ico" aria-hidden="true">🧮</span><b>Faire mon devis en ligne</b><span>Le prix s'affiche tout de suite. Vous choisissez votre créneau.</span></a>
-  <a class="choix-grand" href="{sms}"><span class="choix-ico" aria-hidden="true">💬</span><b>Envoyer une photo par SMS</b><span>Envoyez la photo et les mesures, nous vous répondons avec le prix.</span></a>
+  <a class="choix-grand choix-ligne" href="#resa"><span class="choix-ico" aria-hidden="true"><svg viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='11' y='5' width='26' height='38' rx='2'/><rect x='16' y='10' width='16' height='8'/><path d='M17 25h2M23 25h2M29 25h2M17 31h2M23 31h2M29 31h2M17 37h2M23 37h2M29 37h2'/></svg></span><b>Faire mon devis en ligne</b><span>Le prix s'affiche tout de suite. Vous choisissez votre créneau.</span></a>
+  <a class="choix-grand" href="{sms}"><span class="choix-ico" aria-hidden="true"><svg viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 10h32v22H22l-9 7v-7H8z'/><path d='M15 19h18M15 25h12'/></svg></span><b>Envoyer une photo par SMS</b><span>Envoyez la photo et les mesures, nous vous répondons avec le prix.</span></a>
 </div>
 <p class="aide centre">Dès {RESA["minimum"]}\u00a0€ tout compris : verre, pose et déplacement. Vous préférez l'e-mail ? {mail_devis("lien-mail")}. Ou appelez le <a href="{TEL_LIEN}">{TEL}</a>.</p>'''
     data = json.dumps({"prix":{k:p for k,_n,_d,p in RESA["verres"]},"m2_min":RESA["m2_min"],"taux":RESA["taux"],"forfait":RESA["forfait"],"min":RESA["minimum"],"deux":RESA["deux_a"],"max":RESA["max_cote"],"acompte":RESA["acompte"],"seuil":RESA["acompte_seuil"],"dep":RESA["deplacement_km"],"haut":RESA["hauteur"],"arc":RESA["arrondi"],"trou":RESA["trou"],"marge":RESA["marge_marquise"],"demi":RESA["demi_journee"],"jour":RESA["journee"]}, ensure_ascii=False)
@@ -988,8 +988,8 @@ def page_reservation():
 
   <fieldset class="etape"><legend><span>4</span> Les photos (obligatoires)</legend>
     <div class="photos">
-      <label class="photo-zone"><input type="file" name="photo_verre" id="photo" accept="image/*" required><span class="photo-btn">📷 Photo du verre</span><small>La vitre en entier, avec le cadre</small><img id="apercu-photo" alt="" hidden></label>
-      <label class="photo-zone"><input type="file" name="photo_acces" id="photo_acces" accept="image/*" required><span class="photo-btn">🪜 Photo de l'accès</span><small>Escalier, couloir, ou la fenêtre vue de loin</small><img id="apercu-photo_acces" alt="" hidden></label>
+      <label class="photo-zone"><input type="file" name="photo_verre" id="photo" accept="image/*" required><span class="photo-btn">Photo du verre</span><small>La vitre en entier, avec le cadre</small><img id="apercu-photo" alt="" hidden></label>
+      <label class="photo-zone"><input type="file" name="photo_acces" id="photo_acces" accept="image/*" required><span class="photo-btn">Photo de l'accès</span><small>Escalier, couloir, ou la fenêtre vue de loin</small><img id="apercu-photo_acces" alt="" hidden></label>
     </div>
     <label class="acces">Accès<select name="acces" required>
       <option value="">Choisir…</option><option>Rez-de-chaussée</option><option>Étage avec ascenseur</option><option>Étage sans ascenseur</option><option>En hauteur, il faut une échelle</option></select></label>
@@ -1021,7 +1021,7 @@ def page_reservation():
   <h2 id="merci-titre">Dernière étape : payez l'acompte pour réserver votre créneau.</h2>
   <p class="merci-prix" id="merci-prix"></p>
   <div class="prepaiement" id="prepaiement">
-  {f'<a class="btn btn-payer" id="btn-payer" href="{SUMUP_LIEN}"><span>💳 Payer l\'acompte de <span id="merci-ac">{RESA["acompte"]}</span>&nbsp;€</span></a><small>Paiement sécurisé par carte bancaire avec SumUp.</small>' if SUMUP_LIEN else '<small>Nous vous envoyons le lien de paiement par SMS.</small>'}
+  {f'<a class="btn btn-payer" id="btn-payer" href="{SUMUP_LIEN}"><span>Payer l\'acompte de <span id="merci-ac">{RESA["acompte"]}</span>&nbsp;€</span></a><small>Paiement sécurisé par carte bancaire avec SumUp.</small>' if SUMUP_LIEN else '<small>Nous vous envoyons le lien de paiement par SMS.</small>'}
   <p id="merci-acompte">Votre créneau est réservé dès le paiement. Sans acompte, il n'est pas réservé. Le reste se paie à la fin de l'intervention.</p></div>
   <p class="aide" id="merci-intro">Si nous sommes encore sur une autre intervention à l'heure de votre créneau, nous vous appelons pour vous prévenir de notre heure d'arrivée.</p>
   <a class="btn btn-bleu" href="{TEL_LIEN}">{ICON_TEL} {TEL}</a>

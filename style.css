@@ -423,3 +423,82 @@ footer .lien-avis{color:#ffb07f}
 .dia-points{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:10px}
 .dia-point{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
 .dia-point[aria-current="true"]{background:var(--orange);width:22px;border-radius:5px}
+
+/* ==========================================================================
+   Style sobre « Anthracite & acier » (choisi par Dwinter le 16/12/2026 :
+   « plus sobre, même univers, les couleurs font enfantin »).
+   Plus de lueurs bleues/violettes ni d'émojis, coins moins ronds,
+   l'orange est gardé pour les boutons d'appel (et les étoiles).
+   ========================================================================== */
+:root{--navy:#23282f;--orange:#d65a1a;--orange-fonce:#b84a12;--acier:#6d7681;--acier-clair:#b9c1cb;
+  --bg:#f1f2f4;--fg:#1c1f24;--muted:#5f6670;--line:#dcdfe4;--surface:#ffffff;
+  --verre:#ffffff;--verre-bord:#dcdfe4;--verre-ombre:none;--halo1:transparent;--halo2:transparent;--entete:rgba(255,255,255,.94);--lien:#1c1f24;
+  --sombre1:#16191e;--sombre2:#23282f;--sombre3:#3a414b;--r:8px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--navy:#16191e;--bg:#111317;--fg:#e9ecef;--muted:#a3aab3;--line:#2c3138;--surface:#1a1d22;
+  --verre:#1a1d22;--verre-bord:#2c3138;--entete:rgba(17,19,23,.94);--lien:#e9ecef;--acier:#9aa3ae;--halo1:transparent;--halo2:transparent}}
+:root[data-theme="dark"]{--navy:#16191e;--bg:#111317;--fg:#e9ecef;--muted:#a3aab3;--line:#2c3138;--surface:#1a1d22;
+  --verre:#1a1d22;--verre-bord:#2c3138;--entete:rgba(17,19,23,.94);--lien:#e9ecef;--acier:#9aa3ae;--halo1:transparent;--halo2:transparent}
+body{background:var(--bg)}
+h2{letter-spacing:-.01em}
+.eyebrow{color:var(--acier);letter-spacing:.14em;font-weight:600;font-size:.78rem}
+
+/* Bandeau anthracite, un seul reflet discret, plus de néon */
+.hero{background:linear-gradient(135deg,var(--sombre1) 0%,var(--sombre2) 50%,var(--sombre3) 100%)}
+.hero::before{left:52%;width:30%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.05) 45%,rgba(255,255,255,.015) 55%,transparent 100%);animation:none}
+.hero::after{height:1px;background:linear-gradient(90deg,transparent,#9aa3ae 50%,transparent);box-shadow:none;animation:none}
+.hero h1{text-transform:none;font-weight:700;letter-spacing:-.01em;text-shadow:none}
+.hero .num{text-shadow:none;font-weight:700}
+.hero .eyebrow,.facts b{color:var(--acier-clair)}
+.facts span{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-radius:0;box-shadow:none;padding:2px 22px 2px 0}
+.btn,.appel-fixe{background:var(--orange);box-shadow:none;border-radius:var(--r);font-weight:700}
+.btn-cta{border-radius:var(--r);border:1px solid rgba(255,255,255,.35);background:transparent;box-shadow:none;font-weight:600}
+.btn-cta:hover{background:rgba(255,255,255,.08)}
+
+/* Cartes : blanc plein, trait fin, sans flou ni ombre */
+.services>div,.liste-atouts li,.reviews figure,.faq details,.blocs .bloc,.deux .bloc,.score,.casse-case,.choix-grand,.etape,.grille-prix,.resa-merci,.villes a{background:var(--verre);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--verre-bord);border-radius:var(--r);box-shadow:none}
+.services>div::before,.casse-case::after{display:none}
+.services .urgent,.casse-case:first-child,.choix-ligne{background:var(--sombre2);color:#fff;border-color:transparent;box-shadow:none}
+.services .urgent h3::before{display:none}
+.services .plus,.lien-fort{color:var(--lien);text-decoration:underline;text-underline-offset:3px}
+.services .urgent .plus{color:#fff}
+.liste-atouts li{border-left:3px solid var(--acier)}
+.villes a:hover{border-color:var(--acier);color:var(--fg)}
+.bloc li::marker,.liste-atouts li::marker,.formule li::marker{color:var(--acier)}
+.faq summary::after{color:var(--acier)}
+
+/* « Montrez-nous la casse » : icônes au trait */
+.casse-etapes span,.etape legend span{background:transparent;color:var(--acier);border:1px solid currentColor;box-shadow:none}
+.casse-case{font-family:var(--body);font-weight:600}
+.casse-ico,.casse-case:first-child .casse-ico{font-size:0;width:44px;height:44px;background:none;box-shadow:none;border-radius:0;animation:none;color:var(--acier)}
+.casse-case:first-child .casse-ico{color:#fff}
+.casse-ico svg,.choix-ico svg{width:100%;height:100%;display:block}
+.choix-ico{width:36px;height:36px;color:var(--acier)}
+.choix-ligne .choix-ico{color:#fff}
+.choix-ligne span:last-child{color:rgba(255,255,255,.8)}
+@media (prefers-reduced-motion:no-preference){.casse-case:hover,.casse-case:active{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}}
+
+/* Réservation */
+.resa-carte{background:linear-gradient(135deg,var(--sombre1),#2c323a);border:1px solid rgba(255,255,255,.1);box-shadow:none;border-radius:var(--r)}
+.resa-prix{background:transparent;box-shadow:none;border:1px solid var(--acier-clair);border-radius:6px;font-weight:700}
+.resa-go{color:var(--acier-clair)}
+.prix-live{background:var(--sombre2);box-shadow:none;border-radius:var(--r)}
+
+/* Photos et vidéos : cadre simple, plus de halo bleu */
+.proof img,.real img,.visuel img,.video video,.dia-vue img{border:0;border-radius:4px;box-shadow:0 12px 30px rgba(0,0,0,.16)}
+
+/* Contact et pied de page anthracite */
+.contact{background:var(--sombre1)}
+.contact::before{display:none}
+.contact .btn{background:var(--orange);color:#fff;box-shadow:none}
+footer{background:#121418}
+footer a:hover,footer .lien-avis{color:var(--acier-clair)}
+
+/* Choix sélectionnés et diaporama : anthracite au lieu de l'orange */
+.choix-verre input:checked+span,.choix-creneau input:checked+span{border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}
+.jour[aria-checked=true]{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.jour[aria-checked=true] small{color:var(--bg)}
+.choix-creneau:first-child span{color:var(--fg)}
+.photo-zone.ok{border-color:var(--fg)}
+.dia-fleche{background:var(--sombre2);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.dia-point[aria-current="true"]{background:var(--fg)}
+.grille-prix td,.grille-prix th small,.deplacement b{color:var(--fg)}
