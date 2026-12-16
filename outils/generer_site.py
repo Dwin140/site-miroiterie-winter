@@ -312,7 +312,7 @@ ICON_SMS = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><
 ICON_IG = '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c0-1.6-.4-3-1.6-4.2S17.6 2.1 16 2.1C14.4 2 9.6 2 8 2.1c-1.6 0-3 .4-4.2 1.6S2.1 6.4 2.1 8C2 9.6 2 14.4 2.1 16c0 1.6.4 3 1.6 4.2s2.6 1.6 4.2 1.6c1.6.1 6.4.1 8 0 1.6 0 3-.4 4.2-1.6s1.6-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zM19.8 18a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4A3 3 0 0 1 5.8 18c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 7.5 5.7c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4A3 3 0 0 1 19.8 7.4c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3z"/></svg>'
 ICON_MAP = '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>'
 
-def tete(titre, desc, chemin, ld=(), robots="index,follow", og_image="/images/avant-apres-vitre-cassee-nuit.jpg"):
+def tete(titre, desc, chemin, ld=(), robots="index,follow", og_image="/images/partage-logo.jpg"):
     url = DOMAINE + chemin
     return f'''<!doctype html>
 <html lang="fr">
@@ -331,6 +331,9 @@ def tete(titre, desc, chemin, ld=(), robots="index,follow", og_image="/images/av
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{DOMAINE}{og_image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Miroiterie Winter, vitrier serrurier">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#23282f">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
@@ -661,7 +664,7 @@ def page_service(s):
     svc = {"@context":"https://schema.org","@type":"Service","name":s["h1"],"description":s["desc"],"provider":{"@id":DOMAINE+"/#entreprise"},"areaServed":"Île-de-France","url":DOMAINE+chemin}
     ld = [ENTREPRISE, svc, fil_ld([("Accueil","/"),(s["court"],chemin)])] + ([faq_ld(s["faq"])] if s.get("faq") else [])
     h = tete(s["titre"] + " | Miroiterie Winter" if len(s["titre"]) < 50 else s["titre"], s["desc"], chemin, ld,
-             og_image=f'/images/{s["image"]}.jpg' if s.get("image") else "/images/avant-apres-vitre-cassee-nuit.jpg")
+             og_image="/images/partage-logo.jpg")
     h += '<div class="wrap">' + fil([("Accueil","/"),(s["court"],chemin)]) + '</div>'
     h += hero("Miroiterie Winter · Rosny-sous-Bois et Île-de-France", s["h1"], s["intro"], cta="devis")
     blocs = "".join(f'<div class="bloc"><h2>{e(t)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></div>' for t,l in s["blocs"])
@@ -755,7 +758,7 @@ def page_pose(key):
     svc = {"@context":"https://schema.org","@type":"Service","name":S["h1"],"serviceType":S["court"],"description":S["desc"],"provider":{"@id":DOMAINE+"/#entreprise"},"areaServed":[{"@type":"AdministrativeArea","name":"Île-de-France"}],"url":DOMAINE+chemin}
     if key == "urgences": svc["hoursAvailable"] = ENTREPRISE["openingHoursSpecification"]
     ld = [ENTREPRISE, svc, fil_ld(ariane), faq_ld(S["faq"])]
-    h = tete(S["titre"], S["desc"], chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if S["image"] else "/images/avant-apres-vitre-cassee-nuit.jpg")
+    h = tete(S["titre"], S["desc"], chemin, ld, og_image="/images/partage-logo.jpg")
     h += '<div class="wrap">' + fil(ariane) + '</div>'
     h += hero("Urgence · Miroiterie Winter · Île-de-France" if key == "urgences" else "Miroiterie Winter · Île-de-France", S["h1"], S["lead"], sms=key == "urgences", cta="resa" if key == "urgences" else "marquise" if key == "verrieres" else "devis")
     blocs = "".join(f'<div class="bloc"><h2>{e(t)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></div>' for t,l in S["blocs"])
@@ -796,7 +799,7 @@ def page_pose_ville(key, vv):
             "verrieres": "verres de verrière, marquise ou véranda remplacés, armature gardée",
             "serrurerie": "fenêtre qui ferme mal, crémone cassée, porte-fenêtre bloquée"}[key]
     desc = f'{S["court"]} {an} ({cp}) : {quoi}. Devis immédiat au {TEL}.'
-    h = tete(titre, desc, chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if key == "chatieres" else "/images/avant-apres-vitre-cassee-nuit.jpg")
+    h = tete(titre, desc, chemin, ld, og_image="/images/partage-logo.jpg")
     h += '<div class="wrap">' + fil(ariane) + '</div>'
     h += hero(f"Miroiterie Winter · {n}", f'{S["court"]} {an}', S["lead"], sms=key == "urgences", cta="resa" if key == "urgences" else "marquise" if key == "verrieres" else "devis")
     liste = "".join(f"<li>{e(x)}</li>" for x in S["blocs"][0][1])
