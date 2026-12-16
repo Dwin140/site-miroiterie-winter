@@ -790,3 +790,37 @@ header.top{background:rgba(250,246,240,.96)}
 .panne-scene .sc-paris{left:0;top:0;width:100%;height:100%}
 .sc-cle{width:150%}
 .sc-ser .sc-bec{display:none}
+
+/* Petit vitrier retiré du site le 16/12/2026 (demande de Dwinter) : plus de place réservée au-dessus du bloc */
+.panne-carte{margin-top:8px}
+
+/* Effet miroir en fond (demande de Dwinter le 16/12/2026, 22h, « comme sur l'ancien ») :
+   bandeau en miroir argenté avec reflets en biais et un éclat qui passe, reflets discrets sur le fond beige. */
+.hero{position:relative;overflow:hidden;
+  background:
+    linear-gradient(115deg,transparent 0 18%,rgba(255,255,255,.75) 24%,rgba(255,255,255,.15) 30%,transparent 36%),
+    linear-gradient(115deg,transparent 0 52%,rgba(255,255,255,.55) 56%,transparent 61%),
+    linear-gradient(115deg,transparent 0 64%,rgba(255,255,255,.35) 66%,transparent 69%),
+    linear-gradient(160deg,#f3f4f5 0%,#d9dde2 28%,#eef0f2 46%,#c4cad1 72%,#e3e6ea 100%)}
+.hero::before{content:"";display:block;position:absolute;top:-40%;left:-60%;width:34%;height:180%;transform:rotate(18deg);pointer-events:none;
+  background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.9) 45%,rgba(255,255,255,.35) 60%,transparent 100%)}
+.hero::after{height:3px;background:var(--orange)}
+.hero .wrap{position:relative;z-index:1}
+.hero p{color:#3f454d}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes miroir-eclat{0%{transform:translateX(0) rotate(18deg)}60%,100%{transform:translateX(520%) rotate(18deg)}}
+  .hero::before{animation:miroir-eclat 6s ease-in-out 1s infinite}
+}
+body{background:
+  linear-gradient(115deg,transparent 0 30%,rgba(255,255,255,.45) 36%,transparent 42%),
+  linear-gradient(115deg,transparent 0 70%,rgba(255,255,255,.35) 74%,transparent 78%),
+  var(--bg);background-attachment:fixed}
+
+/* Outils SEO de la vidéo (16/12/2026) : images WebP dans <picture> sans changer la mise en page,
+   contrastes lisibles (PageSpeed / accessibilité) */
+picture{display:contents}
+footer .lien-avis{color:#a3400a}
+.appel-fixe{font-size:1.2rem}
+
+/* Sous-titre du H1 (« Vitrier à Rosny-sous-Bois (93) »), Search Console 16/12/2026 */
+.h1-sous{display:block;margin-top:.35em;font-size:max(1.05rem,.42em);font-weight:700;letter-spacing:.01em;text-transform:none;color:var(--muted)}

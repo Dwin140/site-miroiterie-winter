@@ -315,7 +315,7 @@ ICON_MAP = '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><
 # Ouverture de fenêtre à l'arrivée (demande du 16/12/2026), styles en fin de style.css
 INTRO_FENETRE = '<script>/* Ouverture de fenêtre : une fois par visite, passée si moins de mouvement demandé */(function(){try{if(sessionStorage.getItem(\'mw-intro\')||matchMedia(\'(prefers-reduced-motion: reduce)\').matches)return;sessionStorage.setItem(\'mw-intro\',\'1\')}catch(e){return}document.write(\'<div id="intro-fenetre" aria-hidden="true"><div class="if-dormant"></div><div class="if-vantail g"><i class="if-carreau"></i><i class="if-carreau"></i></div><div class="if-vantail d"><i class="if-carreau"></i><i class="if-carreau"></i><span class="if-cremone"><span class="if-boitier"><b class="if-poignee"></b></span></span></div></div>\');var f=document.getElementById(\'intro-fenetre\'),fin=function(){if(f&&f.parentNode)f.parentNode.removeChild(f)};f.addEventListener(\'click\',function(){f.classList.add(\'passe\');setTimeout(fin,260)});setTimeout(fin,2600)})()</script>'
 
-def tete(titre, desc, chemin, ld=(), robots="index,follow", og_image="/images/avant-apres-vitre-cassee-nuit.jpg"):
+def tete(titre, desc, chemin, ld=(), robots="index,follow", og_image="/images/partage-logo.jpg"):
     url = DOMAINE + chemin
     return f'''<!doctype html>
 <html lang="fr">
@@ -334,13 +334,17 @@ def tete(titre, desc, chemin, ld=(), robots="index,follow", og_image="/images/av
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{DOMAINE}{og_image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Miroiterie Winter, vitrier serrurier">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#23282f">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css">
 {"".join(jsonld(x) for x in ld)}
 </head>
@@ -348,7 +352,7 @@ def tete(titre, desc, chemin, ld=(), robots="index,follow", og_image="/images/av
 {INTRO_FENETRE}
 <a class="sauter" href="#contenu">Aller au contenu</a>
 <header class="top"><div class="wrap">
-  <a href="/" class="logo"><img src="/images/logo-entete.png" alt="Miroiterie Winter, vitrier serrurier" width="271" height="177"></a>
+  <a href="/" class="logo"><picture><source srcset="/images/logo-entete.webp" type="image/webp"><img src="/images/logo-entete.png" alt="Miroiterie Winter, vitrier serrurier" width="271" height="177"></picture></a>
   <nav aria-label="Menu principal"><a href="/#services">Services</a><a href="/#avis">Avis</a><a href="/#zone">Zone</a><a href="/#faq">FAQ</a><a href="/#contact">Contact</a></nav>
   <a class="tel" href="{TEL_LIEN}">{ICON_TEL}<span>{TEL}</span></a>
 </div></header>
@@ -433,13 +437,13 @@ def bouton_cta(cta):
                 + mail_devis())
     return ""
 
-def hero(eyebrow, h1, lead, facts=True, sms=False, portrait=False, cta="resa"):
+def hero(eyebrow, h1, lead, facts=True, sms=False, portrait=False, cta="resa", h1_sous=None):
     f = f'''<div class="facts"><span><b>{NOTE} ★</b> {NB_AVIS} avis Google</span><span><b>24h/24</b> 7 jours sur 7</span><span><b>Devis</b> immédiat</span></div>''' if facts else ""
     por = ""
     fond = '<div class="hero-portrait" aria-hidden="true"></div>' if portrait else ""
     return f'''<div class="hero{' avec-portrait' if portrait else ''}">{fond}<div class="wrap">
   <p class="eyebrow">{e(eyebrow)}</p>
-  <h1>{e(h1)}</h1>
+  <h1>{e(h1)}{f'<span class="h1-sous">{e(h1_sous)}</span>' if h1_sous else ""}</h1>
   <p class="lead">{e(lead)}</p>
   <div class="row"><a class="btn" href="{TEL_LIEN}">{ICON_TEL} Appeler maintenant</a>{bouton_cta(cta)}<a class="num" href="{TEL_LIEN}">{TEL}</a></div>
   {f'<p class="sms-ligne"><a class="btn-sms" href="{SMS_LIEN}">{ICON_SMS} Envoyer une photo de la casse par SMS</a></p>' if sms else ""}
@@ -469,7 +473,17 @@ def bloc_videos(page, fond=False):
 '''
 
 def img(nom, alt, lazy=True):
-    return f'<img src="/images/{nom}.jpg" alt="{e(alt)}" width="800" height="1000"{" loading=\"lazy\"" if lazy else ""} decoding="async">'
+    # WebP (plus léger) pour les navigateurs qui le lisent, JPG en secours (outil « PageSpeed », 16/12/2026)
+    jpg, webp = os.path.join(OUT, "images", nom + ".jpg"), os.path.join(OUT, "images", nom + ".webp")
+    if os.path.exists(jpg) and (not os.path.exists(webp) or os.path.getmtime(webp) < os.path.getmtime(jpg)):
+        try:
+            from PIL import Image
+            Image.open(jpg).convert("RGB").save(webp, "WEBP", quality=78, method=6)
+        except Exception:
+            pass
+    if not os.path.exists(webp):
+        return f'<img src="/images/{nom}.jpg" alt="{e(alt)}" width="800" height="1000"{" loading=\"lazy\"" if lazy else ""} decoding="async">'
+    return f'<picture><source srcset="/images/{nom}.webp" type="image/webp"><img src="/images/{nom}.jpg" alt="{e(alt)}" width="800" height="1000"{" loading=\"lazy\"" if lazy else ""} decoding="async"></picture>'
 
 def nom_page(contenu, chemin):
     """Nom lisible de la page, tiré du <title> (ex. « Vitrier Chelles (77500) »)."""
@@ -565,7 +579,6 @@ def bloc_casse():
     return f'''<section class="casse panne"><div class="wrap">
   <div><p class="eyebrow">Choisissez votre problème</p><h2>Une photo, et on vous dit le prix.</h2></div>
   <div class="panne-carte">
-    <div class="panne-vitrier"><button type="button" class="mv-svg" aria-label="Le petit vitrier"></button><span class="panne-bulle">Touchez-moi</span></div>
     <div class="panne-scenes">{scenes}</div>
     <div class="panne-onglets" role="group" aria-label="Votre problème">{onglets}</div>
     <div class="panne-liens">{liens}</div>
@@ -592,7 +605,7 @@ def bloc_parcours():
     </li>''' for i, (badge, titre, txt, svg) in enumerate(ETAPES))
     return f'''<section class="parcours"><div class="wrap">
   <div><p class="eyebrow">Comment ça marche</p><h2>De votre photo à la vitre posée</h2></div>
-  <div class="parcours-corps"><div class="parcours-ligne" aria-hidden="true"><span class="parcours-rempli"></span><span class="parcours-vitrier mv-svg"></span></div>
+  <div class="parcours-corps"><div class="parcours-ligne" aria-hidden="true"><span class="parcours-rempli"></span></div>
   <ol class="parcours-etapes">{li}</ol></div>
 </div></section>
 '''
@@ -604,7 +617,7 @@ def page_accueil():
     ld = [ENTREPRISE, faq_ld(FAQ_ACCUEIL), {"@context":"https://schema.org","@type":"WebSite","name":"Miroiterie Winter","alternateName":["Miroiterie Winter Rosny-sous-Bois","miroiterie-winter.fr"],"url":DOMAINE+"/","publisher":{"@id":DOMAINE+"/#entreprise"}}]
     h = tete("Miroiterie Winter | Vitrier à Rosny-sous-Bois 24h/24", "Miroiterie Winter, vitrier à Rosny-sous-Bois (93) 24h/24 : vitre cassée, double vitrage, miroirs, parois de douche, fenêtres. Devis immédiat au 07 83 38 68 24.", "/", ld)
     h += hero("Vitrier · Miroitier · Serrurier à Rosny-sous-Bois", "Vitre cassée ? On intervient 24h/24.",
-              "Vitrier à Rosny-sous-Bois : urgence casse, miroirs sur mesure, crédences, parois de douche, fenêtres et volets. Devis immédiat et remplacement le jour même dès que possible, partout en Île-de-France.")
+              "Vitrier à Rosny-sous-Bois : urgence casse, miroirs sur mesure, crédences, parois de douche, fenêtres et volets. Devis immédiat et remplacement le jour même dès que possible, partout en Île-de-France.", h1_sous="Vitrier à Rosny-sous-Bois (93)")
     h += bloc_casse()
     h += bloc_resa()
     h += f'''<section id="services"><div class="wrap">
@@ -634,7 +647,7 @@ def page_accueil():
   </div>
 </div></section>
 {bloc_photos("accueil", fond=True)}{bloc_videos("accueil")}<section><div class="wrap atouts">
-  <div><p class="eyebrow">Pourquoi nous appeler</p><h2>Un artisan local, joignable à toute heure</h2></div>
+  <div><p class="eyebrow">Pourquoi nous appeler</p><h2>Votre vitrier à Rosny-sous-Bois, joignable à toute heure</h2></div>
   <ul class="liste-atouts">
     <li><b>Basés à Rosny-sous-Bois</b> : nous connaissons le secteur et arrivons vite dans l'est parisien.</li>
     <li><b>24h/24 et 7j/7</b> : une vitre cassée la nuit ou le dimanche, nous répondons.</li>
@@ -655,7 +668,7 @@ def page_service(s):
     svc = {"@context":"https://schema.org","@type":"Service","name":s["h1"],"description":s["desc"],"provider":{"@id":DOMAINE+"/#entreprise"},"areaServed":"Île-de-France","url":DOMAINE+chemin}
     ld = [ENTREPRISE, svc, fil_ld([("Accueil","/"),(s["court"],chemin)])] + ([faq_ld(s["faq"])] if s.get("faq") else [])
     h = tete(s["titre"] + " | Miroiterie Winter" if len(s["titre"]) < 50 else s["titre"], s["desc"], chemin, ld,
-             og_image=f'/images/{s["image"]}.jpg' if s.get("image") else "/images/avant-apres-vitre-cassee-nuit.jpg")
+             og_image="/images/partage-logo.jpg")
     h += '<div class="wrap">' + fil([("Accueil","/"),(s["court"],chemin)]) + '</div>'
     h += hero("Miroiterie Winter · Rosny-sous-Bois et Île-de-France", s["h1"], s["intro"], cta="devis")
     blocs = "".join(f'<div class="bloc"><h2>{e(t)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></div>' for t,l in s["blocs"])
@@ -695,7 +708,7 @@ def diaporama(S, d=None, label="Nos vitres remplacées, avant / après", prefixe
     """Diaporama qui défile tout seul (site.js), glissable au doigt."""
     d = d or S.get("diaporama")
     if not d: return ""
-    vues = "".join(f'<figure class="dia-vue" role="group" aria-roledescription="diapositive" aria-label="{k+1} sur {len(d)}">{img(f, prefixe + t + ". " + x, lazy=premier_lazy or k > 0)}<figcaption><b>{e(t)}</b><span>{e(x)}</span></figcaption></figure>' for k,(f,t,x) in enumerate(d))
+    vues = "".join(f'<figure class="dia-vue" aria-label="{k+1} sur {len(d)}">{img(f, prefixe + t + ". " + x, lazy=premier_lazy or k > 0)}<figcaption><b>{e(t)}</b><span>{e(x)}</span></figcaption></figure>' for k,(f,t,x) in enumerate(d))
     points = "".join(f'<button type="button" class="dia-point" aria-label="Voir la photo {k+1}"></button>' for k in range(len(d)))
     return f'''<div class="diaporama" aria-roledescription="carrousel" aria-label="{e(label)}">
   <div class="dia-piste">{vues}</div>{"" if len(d) < 2 else f'''
@@ -749,7 +762,7 @@ def page_pose(key):
     svc = {"@context":"https://schema.org","@type":"Service","name":S["h1"],"serviceType":S["court"],"description":S["desc"],"provider":{"@id":DOMAINE+"/#entreprise"},"areaServed":[{"@type":"AdministrativeArea","name":"Île-de-France"}],"url":DOMAINE+chemin}
     if key == "urgences": svc["hoursAvailable"] = ENTREPRISE["openingHoursSpecification"]
     ld = [ENTREPRISE, svc, fil_ld(ariane), faq_ld(S["faq"])]
-    h = tete(S["titre"], S["desc"], chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if S["image"] else "/images/avant-apres-vitre-cassee-nuit.jpg")
+    h = tete(S["titre"], S["desc"], chemin, ld, og_image="/images/partage-logo.jpg")
     h += '<div class="wrap">' + fil(ariane) + '</div>'
     h += hero("Urgence · Miroiterie Winter · Île-de-France" if key == "urgences" else "Miroiterie Winter · Île-de-France", S["h1"], S["lead"], sms=key == "urgences", cta="resa" if key == "urgences" else "marquise" if key == "verrieres" else "devis")
     blocs = "".join(f'<div class="bloc"><h2>{e(t)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></div>' for t,l in S["blocs"])
@@ -790,7 +803,7 @@ def page_pose_ville(key, vv):
             "verrieres": "verres de verrière, marquise ou véranda remplacés, armature gardée",
             "serrurerie": "fenêtre qui ferme mal, crémone cassée, porte-fenêtre bloquée"}[key]
     desc = f'{S["court"]} {an} ({cp}) : {quoi}. Devis immédiat au {TEL}.'
-    h = tete(titre, desc, chemin, ld, og_image=f'/images/{S["image"][0]}.jpg' if key == "chatieres" else "/images/avant-apres-vitre-cassee-nuit.jpg")
+    h = tete(titre, desc, chemin, ld, og_image="/images/partage-logo.jpg")
     h += '<div class="wrap">' + fil(ariane) + '</div>'
     h += hero(f"Miroiterie Winter · {n}", f'{S["court"]} {an}', S["lead"], sms=key == "urgences", cta="resa" if key == "urgences" else "marquise" if key == "verrieres" else "devis")
     liste = "".join(f"<li>{e(x)}</li>" for x in S["blocs"][0][1])
@@ -821,24 +834,37 @@ def bloc_autres_villes(v, dep):
     liens = "".join(f'<a href="/{o["slug"]}/">Vitrier {e(o["nom"])}</a>' for o in proches)
     return f'''<section class="fond"><div class="wrap"><div><p class="eyebrow">Autres villes</p><h2>{e(titre)}</h2></div><div class="villes">{tete}{liens}</div></div></section>'''
 
+def premier_court(choix, maxi):
+    """Premier texte qui tient dans la limite (titre 60, description 160)."""
+    return next((c for c in choix if len(c) <= maxi), choix[-1])
+
+def miroiterie_ville(slug_vitrier, an):
+    """Phrase vitrerie + miroiterie, avec lien vers la page miroirs de la ville si elle existe."""
+    vs = POSE_PAR_VITRIER.get("/" + slug_vitrier + "/")
+    lien = f'/{SERVICES_POSE["miroirs"]["slug"]}/{vs + "/" if vs else ""}'
+    return (f'Vitrerie et miroiterie {e(an)} : remplacement de vitres et de double vitrage, '
+            f'<a href="{lien}">miroirs sur mesure</a>, crédences en verre et parois de douche.')
+
 def page_departement(d):
     chemin = f'/{d["slug"]}/'
     villes = [o for o in VILLES if o.get("dep") == d["num"]]
-    faq = [(f"Intervenez-vous partout {d['de']} ?", f"Oui. Nous intervenons dans toutes les communes {d['de']} ({d['num']}), pour les urgences comme pour les projets. Appelez-nous pour savoir quand nous pouvons passer."),
+    faq = [(f"Êtes-vous aussi miroitier {d['de']} ?", f"Oui. Vitrerie et miroiterie : nous posons des miroirs sur mesure, des crédences en verre et des parois de douche {d['de']}, en plus du remplacement de vitres."),
+           (f"Intervenez-vous partout {d['de']} ?", f"Oui. Nous intervenons dans toutes les communes {d['de']} ({d['num']}), pour les urgences comme pour les projets. Appelez-nous pour savoir quand nous pouvons passer."),
            (f"Comment obtenir un devis {d['de']} ?", f"Appelez le {TEL} ou envoyez une photo par SMS : nous vous donnons un devis immédiat.")]
     loc = {**ENTREPRISE, "areaServed":[{"@type":"AdministrativeArea","name":f"{d['nom']} ({d['num']})"}] + [{"@type":"City","name":o["nom"]} for o in villes]}
     ariane = [("Accueil","/"),(f"Vitrier {d['nom']}",chemin)]
     ld = [loc, fil_ld(ariane), faq_ld(faq)]
-    titre = f"Vitrier {d['nom']} ({d['num']}) 24h/24 | Miroiterie Winter"
-    if len(titre) > 60: titre = f"Vitrier {d['nom']} ({d['num']}) | Miroiterie Winter"
-    desc = f"Vitrier {d['de']} ({d['num']}) 24h/24 : vitre cassée, double vitrage, miroirs, parois de douche, fenêtres. Devis immédiat au {TEL}."
+    titre = premier_court([f"Vitrier miroitier {d['nom']} ({d['num']}) 24h/24 | Miroiterie Winter", f"Vitrier miroitier {d['nom']} ({d['num']}) | Miroiterie Winter",
+                           f"Vitrier {d['nom']} ({d['num']}) 24h/24 | Miroiterie Winter", f"Vitrier {d['nom']} ({d['num']}) | Miroiterie Winter"], 60)
+    desc = premier_court([f"Vitrier et miroitier {d['de']} ({d['num']}) 24h/24 : vitre cassée, double vitrage, miroirs sur mesure, parois de douche, fenêtres. Devis immédiat au {TEL}.",
+                          f"Vitrier {d['de']} ({d['num']}) 24h/24 : vitre cassée, double vitrage, miroirs, parois de douche, fenêtres. Devis immédiat au {TEL}."], 160)
     h = tete(titre, desc, chemin, ld)
     h += '<div class="wrap">' + fil(ariane) + '</div>'
     h += hero(f"Vitrier · Miroitier · Serrurier · {d['nom']} ({d['num']})", f"Vitrier {d['de']} ({d['num']}), 24h/24",
               f"Vitre cassée, double vitrage, miroir ou fenêtre qui ferme mal {d['de']} ? Miroiterie Winter, artisan basé à Rosny-sous-Bois, intervient avec un devis immédiat.")
     liens = ('<a href="/">Vitrier Rosny-sous-Bois</a>' if d["num"] == "93" else '') + "".join(f'<a href="/{o["slug"]}/">Vitrier {e(o["nom"])}</a>' for o in villes)
     h += f'''<section><div class="wrap">
-  <div class="deux"><div class="bloc"><h2>Votre vitrier {e(d["de"])}</h2><p>{e(d["texte"])}</p>
+  <div class="deux"><div class="bloc"><h2>Votre vitrier et miroitier {e(d["de"])}</h2><p>{e(d["texte"])}</p>
   <p>Urgence vitre cassée 24h/24, remplacement de vitrage, miroirs sur mesure, crédences, parois de douche, verrières, fenêtres, volets roulants et réglage de crémones.</p></div>
   <div class="bloc"><h2>Nos villes {e(d["de"])}</h2><div class="villes">{liens}</div>
   <p>Et aussi : {e(", ".join(d["autres"]))}, et toutes les autres communes du {d["num"]}.</p></div></div>
@@ -872,21 +898,26 @@ def page_ville(v):
         det, (qq, qr) = THEMES[v["theme"]]
         v = {**v, "detail": det, "q": (qq.format(an=an), qr)}
     dep = DEP.get(v.get("dep"))
-    faq = [(f"Intervenez-vous en urgence {an} ?", f"Oui. Nous intervenons 24h/24 et 7j/7 {an} ({v['cp']}) pour sécuriser une vitre cassée et remplacer le vitrage, souvent le jour même quand c'est possible."),
+    faq = [(f"Êtes-vous aussi miroitier {an} ?", f"Oui. Vitrerie et miroiterie : nous posons {an} des miroirs sur mesure, des crédences en verre et des parois de douche, en plus du remplacement de vitres."),
+           (f"Intervenez-vous en urgence {an} ?", f"Oui. Nous intervenons 24h/24 et 7j/7 {an} ({v['cp']}) pour sécuriser une vitre cassée et remplacer le vitrage, souvent le jour même quand c'est possible."),
            v["q"],
            (f"Comment obtenir un devis {an} ?", f"Appelez le {TEL} ou envoyez une photo par SMS : nous vous donnons un devis immédiat.")]
     loc = dict(ENTREPRISE); loc = {**ENTREPRISE, "areaServed":[{"@type":"City","name":n}] + [a for a in ENTREPRISE["areaServed"] if a["name"] != n]}
     ariane = [("Accueil","/")] + ([("Vitrier Paris","/vitrier-paris/")] if v.get("parent") else []) + ([(f"Vitrier {dep['nom']}", f"/{dep['slug']}/")] if dep else []) + [(f"Vitrier {n}",chemin)]
     ld = [loc, fil_ld(ariane), faq_ld(faq)]
-    titre = f"Vitrier {n} ({v['cp']}) 24h/24 | Miroiterie Winter"
-    if len(titre) > 60: titre = f"Vitrier {n} ({v['cp']}) | Miroiterie Winter"
-    desc = f"Vitrier {an} ({v['cp']}) 24h/24 : vitre cassée, double vitrage, miroirs, parois de douche, fenêtres. Devis immédiat au {TEL}."
+    # « miroitier » dans le titre (Search Console 16/12/2026 : « miroitier paris 19 », « miroitier montreuil »… en page 2-3)
+    titre = premier_court([f"Vitrier miroitier {n} ({v['cp']}) 24h/24 | Miroiterie Winter", f"Vitrier miroitier {n} ({v['cp']}) | Miroiterie Winter",
+                           f"Vitrier {n} ({v['cp']}) 24h/24 | Miroiterie Winter", f"Vitrier {n} ({v['cp']}) | Miroiterie Winter"], 60)
+    desc = premier_court([f"Vitrier et miroitier {an} ({v['cp']}) 24h/24 : vitre cassée, double vitrage, miroirs sur mesure, parois de douche, fenêtres. Devis immédiat au {TEL}.",
+                          f"Vitrier et miroitier {an} ({v['cp']}) 24h/24 : vitre cassée, double vitrage, miroirs, parois de douche. Devis immédiat au {TEL}.",
+                          f"Vitrier {an} ({v['cp']}) 24h/24 : vitre cassée, double vitrage, miroirs, parois de douche, fenêtres. Devis immédiat au {TEL}."], 160)
     h = tete(titre, desc, chemin, ld)
     h += '<div class="wrap">' + fil(ariane) + '</div>'
     h += hero(f"Vitrier · Miroitier · Serrurier {an}", f"Vitrier {an} ({v['cp']}), 24h/24",
               f"Vitre cassée, double vitrage, miroir ou fenêtre qui ferme mal {an} ? Miroiterie Winter, artisan basé à Rosny-sous-Bois, intervient rapidement avec un devis immédiat.")
     h += f'''<section><div class="wrap">
-  <div class="deux"><div class="bloc"><h2>Votre vitrier de proximité {e(an)}</h2><p>{e(v["texte"])}</p><p>{e(v["detail"])}</p>
+  <div class="deux"><div class="bloc"><h2>Votre vitrier et miroitier {e(an)}</h2><p>{e(v["texte"])}</p><p>{e(v["detail"])}</p>
+  <p>{miroiterie_ville(v["slug"], an)}</p>
   <p>Nous intervenons aussi {"près d'ici" if v.get("parent") else "dans les villes voisines"} : {e(", ".join(v["voisines"]))}.</p></div>
   <div class="bloc"><h2>Nos interventions {e(an)}</h2><ul>
     {interventions(v["slug"])}
@@ -1169,4 +1200,29 @@ page_404()
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{DOMAINE}{p}</loc><lastmod>{DATE}</lastmod><priority>{pr}</priority></url>\n" for p,pr in PAGES) + "</urlset>\n"
 open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAINE}/sitemap.xml\n")
+# llms.txt : fiche courte lue par les assistants IA (ChatGPT, Claude, Gemini) pour citer l'entreprise (16/12/2026)
+open(os.path.join(OUT, "llms.txt"), "w").write(f"""# Miroiterie Winter
+
+> Vitrier, miroitier et serrurier à Rosny-sous-Bois (93). Intervient dans toute l'Île-de-France, 24h/24 et 7j/7 pour les urgences. Devis immédiat. Note Google : {NOTE}/5 ({NB_AVIS} avis).
+
+Contact : 07 83 38 68 24 · miroiterie.winter@gmail.com · 141 rue du Général Leclerc, 93110 Rosny-sous-Bois.
+
+## Services
+- [Urgence vitre cassée]({DOMAINE}/vitrier-urgence/) : remplacement de simple et double vitrage, mise en sécurité.
+- [Remplacement de vitre sur rendez-vous, devis en ligne]({DOMAINE}/reservation-vitre/)
+- [Miroir sur mesure]({DOMAINE}/miroir-sur-mesure/)
+- [Paroi de douche]({DOMAINE}/paroi-de-douche/)
+- [Verrière et marquise (remplacement des verres)]({DOMAINE}/verriere-marquise/)
+- [Pose de fenêtres]({DOMAINE}/pose-de-fenetres/)
+- [Pose de volets roulants]({DOMAINE}/pose-de-volets-roulants/)
+- [Serrurerie, crémone]({DOMAINE}/serrurerie-cremone/)
+- [Pose de chatière dans une vitre]({DOMAINE}/pose-de-chatiere/)
+
+## Zone
+{", ".join(ZONE)}, et toute l'Île-de-France (93, 94, 75, 92, 91, 77, 95, 78).
+
+## Pages utiles
+- [Accueil]({DOMAINE}/)
+- [Plan du site (sitemap)]({DOMAINE}/sitemap.xml)
+""")
 print(len(PAGES), "pages indexables")
