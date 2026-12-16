@@ -783,3 +783,9 @@ body{background:
   linear-gradient(115deg,transparent 0 30%,rgba(255,255,255,.45) 36%,transparent 42%),
   linear-gradient(115deg,transparent 0 70%,rgba(255,255,255,.35) 74%,transparent 78%),
   var(--bg);background-attachment:fixed}
+
+/* Outils SEO de la vidéo (16/12/2026) : images WebP dans <picture> sans changer la mise en page,
+   contrastes lisibles (PageSpeed / accessibilité) */
+picture{display:contents}
+footer .lien-avis{color:#a3400a}
+.appel-fixe{font-size:1.2rem}
