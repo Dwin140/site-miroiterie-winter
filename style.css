@@ -789,3 +789,6 @@ body{background:
 picture{display:contents}
 footer .lien-avis{color:#a3400a}
 .appel-fixe{font-size:1.2rem}
+
+/* Sous-titre du H1 (« Vitrier à Rosny-sous-Bois (93) »), Search Console 16/12/2026 */
+.h1-sous{display:block;margin-top:.35em;font-size:max(1.05rem,.42em);font-weight:700;letter-spacing:.01em;text-transform:none;color:var(--muted)}
