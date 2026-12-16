@@ -46,4 +46,5 @@ Il n'est pas développeur : réponses courtes, simples, sans jargon. Toujours fi
 - Domaine officiel : https://miroiterie-winter.fr (balises canonical, sitemap, données structurées). Réseaux : Instagram https://www.instagram.com/miroiterie_winter/ et fiche Google Maps.
 - Référencement local : titre ≤ 60 caractères et description ≤ 160 caractères sur chaque page, données schema.org (entreprise, FAQ), sitemap, note Google à jour. Ordre de la page : bandeau, 8 services, avant/après, « Pourquoi nous appeler », note + avis + zone (pas de boutons Maps/Instagram sous les avis, refusés par Dwinter ; les liens restent dans le pied de page), FAQ, contact.
 - Le site miroiteriewinter.fr (sans tiret, fait par Local.fr) n'est PAS le nôtre : ne jamais le copier mot pour mot.
+- Ouverture de fenêtre à l arrivée (16/12/2026) : INTRO_FENETRE dans generer_site.py + fin de style.css ; 2,5 s, une fois par visite (sessionStorage), passée si « moins de mouvement », un toucher la passe.
 - Vérifier chaque page sur téléphone (390 px) et ordinateur avant de proposer.
