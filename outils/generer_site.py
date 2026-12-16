@@ -5,6 +5,7 @@ Usage : python3 generer_site.py <dossier_du_depot>
 import json, os, sys, html, re
 from departements import DEPARTEMENTS, DEP_EXISTANTES, THEMES, NOUVELLES_VILLES
 from photos_chantiers import PHOTOS_CHANTIERS, ACCUEIL as PHOTOS_ACCUEIL
+from pages_vitrerie import SUJETS
 from services_pose import SERVICES_POSE, VILLES_POSE, TEXTES_MIROIR, TEXTES_CHATIERE, TEXTES_URGENCE, TEXTES_DOUCHE, TEXTES_VERRIERE, TEXTES_SERRURERIE, CARTES_SERVICES
 
 OUT = sys.argv[1]
@@ -767,7 +768,7 @@ def page_pose(key):
     villes = "".join(f'<a href="/{S["slug"]}/{vs}/">{e(S["court"])} {e(n)}</a>' for vs,n,_c,_a,_f,_v,_l in VILLES_POSE)
     deps = "".join(f'<a href="/{d["slug"]}/">{e(d["nom"])} ({d["num"]})</a>' for d in DEPARTEMENTS)
     h += f'''<section><div class="wrap"><div class="blocs deux">{image + blocs if key == "chatieres" else blocs + image}</div></div></section>
-{galerie}{bloc_diaporama(S, fond=True)}{bloc_photos(key, fond=not S.get("diaporama"))}{bloc_resa() if key == "urgences" else ""}{bloc_videos(key)}<section class="fond"><div class="wrap"><div><p class="eyebrow">Près de chez vous</p><h2>{e(S["court"])} dans votre ville</h2></div><div class="villes">{villes}</div>
+{galerie}{bloc_diaporama(S, fond=True)}{bloc_photos(key, fond=not S.get("diaporama"))}{bloc_resa() if key == "urgences" else ""}{bloc_sujets() if key == "urgences" else ""}{bloc_videos(key)}<section class="fond"><div class="wrap"><div><p class="eyebrow">Près de chez vous</p><h2>{e(S["court"])} dans votre ville</h2></div><div class="villes">{villes}</div>
 <p>Nous intervenons aussi dans toute l'Île-de-France :</p><div class="villes">{deps}</div>
 {liens_autres_services(key)}</div></section>
 {bloc_avis()}
@@ -811,7 +812,7 @@ def page_pose_ville(key, vv):
   {liens_autres_services(key, vs, an)}
   <p><a class="lien-fort" href="{lien_vitrier}">Vitrier {e(an)} : vitre cassée, miroirs, parois de douche →</a></p></div>
 </div></div></section>
-{bloc_attente(S) + bloc_resa() if key == "urgences" else ""}{bloc_galerie(S, fond=True) if key in ("chatieres", "fenetres") else ""}{bloc_diaporama(S, fond=True) if key != "urgences" else ""}{bloc_photos(key, fond=key not in ("chatieres", "fenetres", "urgences"))}{bloc_videos(key, fond=True)}{bloc_avis()}
+{bloc_attente(S) + bloc_resa() + bloc_sujets() if key == "urgences" else ""}{bloc_galerie(S, fond=True) if key in ("chatieres", "fenetres") else ""}{bloc_diaporama(S, fond=True) if key != "urgences" else ""}{bloc_photos(key, fond=key not in ("chatieres", "fenetres", "urgences"))}{bloc_videos(key, fond=True)}{bloc_avis()}
 {bloc_faq(faq, f'{S["court"]} {an} : vos questions')}
 <section class="fond"><div class="wrap"><div><p class="eyebrow">Autres villes</p><h2>{e(S["court"])} près de chez vous</h2></div><div class="villes"><a href="/{S["slug"]}/">{e(S["court"])} en Île-de-France</a>{autres}</div></div></section>
 '''
@@ -884,7 +885,8 @@ INTERVENTIONS = [("urgences","Urgence vitre cassée 24h/24 et mise en sécurité
 
 def interventions(slug_vitrier):
     vs = POSE_PAR_VITRIER.get("/" + slug_vitrier + "/")
-    return "".join(f'<li><a href="/{SERVICES_POSE[k]["slug"]}/{vs + "/" if vs else ""}">{e(t)}</a></li>' for k, t in INTERVENTIONS)
+    return "".join(f'<li><a href="/{SERVICES_POSE[k]["slug"]}/{vs + "/" if vs else ""}">{e(t)}</a></li>' for k, t in INTERVENTIONS) + \
+        '<li><a href="/double-vitrage-casse/">Double vitrage cassé</a> · <a href="/vitrine-cassee/">vitrine cassée</a> · <a href="/bris-de-glace-assurance/">bris de glace et assurance</a></li>'
 
 def page_ville(v):
     chemin = f'/{v["slug"]}/'
@@ -925,6 +927,34 @@ def page_ville(v):
 {bloc_arrondissements(v) if v["slug"] == "vitrier-paris" or v.get("parent") else ""}
 {"" if v.get("parent") else bloc_autres_villes(v, dep)}
 '''
+    h += pied()
+    ecrire(chemin, h); PAGES.append((chemin, "0.8"))
+
+# ---------------------------------------------------------------- pages « problème » de vitrerie (16/12/2026, outils/pages_vitrerie.py)
+def bloc_sujets(exclure=None, titre="Vitre cassée : nos pages utiles"):
+    liens = "".join(f'<a href="/{S["slug"]}/">{e(S["court"])}</a>' for S in SUJETS if S["slug"] != exclure)
+    return f'<section><div class="wrap"><div><p class="eyebrow">À lire aussi</p><h2>{e(titre)}</h2></div><div class="villes"><a href="/vitrier-urgence/">Vitrier d\'urgence 24h/24</a>{liens}</div></div></section>\n'
+
+def page_sujet(S):
+    chemin = f'/{S["slug"]}/'
+    ariane = [("Accueil","/"),("Vitrier d'urgence","/vitrier-urgence/"),(S["court"],chemin)]
+    svc = {"@context":"https://schema.org","@type":"Service","name":S["h1"],"serviceType":S["court"],"description":S["desc"],"provider":{"@id":DOMAINE+"/#entreprise"},"areaServed":[{"@type":"AdministrativeArea","name":"Île-de-France"}],"url":DOMAINE+chemin}
+    ld = [ENTREPRISE, svc, fil_ld(ariane), faq_ld(S["faq"])]
+    h = tete(S["titre"], S["desc"], chemin, ld)
+    h += '<div class="wrap">' + fil(ariane) + '</div>'
+    h += hero("Miroiterie Winter · Rosny-sous-Bois et Île-de-France", S["h1"], S["lead"], cta="devis")
+    blocs = "".join(f'<div class="bloc"><h2>{e(t)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul></div>' for t,l in S["blocs"])
+    h += f'<section><div class="wrap"><div class="blocs deux">{blocs}</div></div></section>\n'
+    if S.get("diaporama"):
+        index = {f: (t, x) for f, t, x in SERVICES_POSE["urgences"]["diaporama"]}
+        d = [(f, *index[f]) for f in S["diaporama"]]
+        titre = S.get("diaporama_titre") or "Nos vitres remplacées"
+        h += f'<section class="fond"><div class="wrap"><div><p class="eyebrow">Avant / après</p><h2>{e(titre)}</h2></div>{diaporama(None, d, label=titre + ", avant / après")}</div></section>\n'
+    elif S.get("photos"):
+        h += bloc_photos(S["photos"], fond=True)
+    h += bloc_sujets(S["slug"])
+    h += bloc_avis()
+    h += bloc_faq(S["faq"], S["court"] + " : vos questions")
     h += pied()
     ecrire(chemin, h); PAGES.append((chemin, "0.8"))
 
@@ -1188,6 +1218,8 @@ for k in SERVICES_POSE:
     page_pose(k)
     for vv in VILLES_POSE:
         page_pose_ville(k, vv)
+for S in SUJETS:
+    page_sujet(S)
 page_reservation()
 page_merci()
 page_mentions()
@@ -1205,6 +1237,10 @@ Contact : 07 83 38 68 24 · miroiterie.winter@gmail.com · 141 rue du Général 
 
 ## Services
 - [Urgence vitre cassée]({DOMAINE}/vitrier-urgence/) : remplacement de simple et double vitrage, mise en sécurité.
+- [Double vitrage cassé : remplacement du vitrage seul]({DOMAINE}/double-vitrage-casse/)
+- [Vitrine de magasin cassée]({DOMAINE}/vitrine-cassee/)
+- [Bris de glace et assurance : les étapes]({DOMAINE}/bris-de-glace-assurance/)
+- [Mise en sécurité après une vitre cassée]({DOMAINE}/mise-en-securite-vitre/)
 - [Remplacement de vitre sur rendez-vous, devis en ligne]({DOMAINE}/reservation-vitre/)
 - [Miroir sur mesure]({DOMAINE}/miroir-sur-mesure/)
 - [Paroi de douche]({DOMAINE}/paroi-de-douche/)
