@@ -430,13 +430,13 @@ def bouton_cta(cta):
                 + mail_devis())
     return ""
 
-def hero(eyebrow, h1, lead, facts=True, sms=False, portrait=False, cta="resa"):
+def hero(eyebrow, h1, lead, facts=True, sms=False, portrait=False, cta="resa", h1_sous=None):
     f = f'''<div class="facts"><span><b>{NOTE} ★</b> {NB_AVIS} avis Google</span><span><b>24h/24</b> 7 jours sur 7</span><span><b>Devis</b> immédiat</span></div>''' if facts else ""
     por = ""
     fond = '<div class="hero-portrait" aria-hidden="true"></div>' if portrait else ""
     return f'''<div class="hero{' avec-portrait' if portrait else ''}">{fond}<div class="wrap">
   <p class="eyebrow">{e(eyebrow)}</p>
-  <h1>{e(h1)}</h1>
+  <h1>{e(h1)}{f'<span class="h1-sous">{e(h1_sous)}</span>' if h1_sous else ""}</h1>
   <p class="lead">{e(lead)}</p>
   <div class="row"><a class="btn" href="{TEL_LIEN}">{ICON_TEL} Appeler maintenant</a>{bouton_cta(cta)}<a class="num" href="{TEL_LIEN}">{TEL}</a></div>
   {f'<p class="sms-ligne"><a class="btn-sms" href="{SMS_LIEN}">{ICON_SMS} Envoyer une photo de la casse par SMS</a></p>' if sms else ""}
@@ -610,7 +610,7 @@ def page_accueil():
     ld = [ENTREPRISE, faq_ld(FAQ_ACCUEIL), {"@context":"https://schema.org","@type":"WebSite","name":"Miroiterie Winter","alternateName":["Miroiterie Winter Rosny-sous-Bois","miroiterie-winter.fr"],"url":DOMAINE+"/","publisher":{"@id":DOMAINE+"/#entreprise"}}]
     h = tete("Miroiterie Winter | Vitrier à Rosny-sous-Bois 24h/24", "Miroiterie Winter, vitrier à Rosny-sous-Bois (93) 24h/24 : vitre cassée, double vitrage, miroirs, parois de douche, fenêtres. Devis immédiat au 07 83 38 68 24.", "/", ld)
     h += hero("Vitrier · Miroitier · Serrurier à Rosny-sous-Bois", "Vitre cassée ? On intervient 24h/24.",
-              "Vitrier à Rosny-sous-Bois : urgence casse, miroirs sur mesure, crédences, parois de douche, fenêtres et volets. Devis immédiat et remplacement le jour même dès que possible, partout en Île-de-France.")
+              "Vitrier à Rosny-sous-Bois : urgence casse, miroirs sur mesure, crédences, parois de douche, fenêtres et volets. Devis immédiat et remplacement le jour même dès que possible, partout en Île-de-France.", h1_sous="Vitrier à Rosny-sous-Bois (93)")
     h += bloc_casse()
     h += bloc_resa()
     h += f'''<section id="services"><div class="wrap">
@@ -640,7 +640,7 @@ def page_accueil():
   </div>
 </div></section>
 {bloc_photos("accueil", fond=True)}{bloc_videos("accueil")}<section><div class="wrap atouts">
-  <div><p class="eyebrow">Pourquoi nous appeler</p><h2>Un artisan local, joignable à toute heure</h2></div>
+  <div><p class="eyebrow">Pourquoi nous appeler</p><h2>Votre vitrier à Rosny-sous-Bois, joignable à toute heure</h2></div>
   <ul class="liste-atouts">
     <li><b>Basés à Rosny-sous-Bois</b> : nous connaissons le secteur et arrivons vite dans l'est parisien.</li>
     <li><b>24h/24 et 7j/7</b> : une vitre cassée la nuit ou le dimanche, nous répondons.</li>
@@ -827,24 +827,37 @@ def bloc_autres_villes(v, dep):
     liens = "".join(f'<a href="/{o["slug"]}/">Vitrier {e(o["nom"])}</a>' for o in proches)
     return f'''<section class="fond"><div class="wrap"><div><p class="eyebrow">Autres villes</p><h2>{e(titre)}</h2></div><div class="villes">{tete}{liens}</div></div></section>'''
 
+def premier_court(choix, maxi):
+    """Premier texte qui tient dans la limite (titre 60, description 160)."""
+    return next((c for c in choix if len(c) <= maxi), choix[-1])
+
+def miroiterie_ville(slug_vitrier, an):
+    """Phrase vitrerie + miroiterie, avec lien vers la page miroirs de la ville si elle existe."""
+    vs = POSE_PAR_VITRIER.get("/" + slug_vitrier + "/")
+    lien = f'/{SERVICES_POSE["miroirs"]["slug"]}/{vs + "/" if vs else ""}'
+    return (f'Vitrerie et miroiterie {e(an)} : remplacement de vitres et de double vitrage, '
+            f'<a href="{lien}">miroirs sur mesure</a>, crédences en verre et parois de douche.')
+
 def page_departement(d):
     chemin = f'/{d["slug"]}/'
     villes = [o for o in VILLES if o.get("dep") == d["num"]]
-    faq = [(f"Intervenez-vous partout {d['de']} ?", f"Oui. Nous intervenons dans toutes les communes {d['de']} ({d['num']}), pour les urgences comme pour les projets. Appelez-nous pour savoir quand nous pouvons passer."),
+    faq = [(f"Êtes-vous aussi miroitier {d['de']} ?", f"Oui. Vitrerie et miroiterie : nous posons des miroirs sur mesure, des crédences en verre et des parois de douche {d['de']}, en plus du remplacement de vitres."),
+           (f"Intervenez-vous partout {d['de']} ?", f"Oui. Nous intervenons dans toutes les communes {d['de']} ({d['num']}), pour les urgences comme pour les projets. Appelez-nous pour savoir quand nous pouvons passer."),
            (f"Comment obtenir un devis {d['de']} ?", f"Appelez le {TEL} ou envoyez une photo par SMS : nous vous donnons un devis immédiat.")]
     loc = {**ENTREPRISE, "areaServed":[{"@type":"AdministrativeArea","name":f"{d['nom']} ({d['num']})"}] + [{"@type":"City","name":o["nom"]} for o in villes]}
     ariane = [("Accueil","/"),(f"Vitrier {d['nom']}",chemin)]
     ld = [loc, fil_ld(ariane), faq_ld(faq)]
-    titre = f"Vitrier {d['nom']} ({d['num']}) 24h/24 | Miroiterie Winter"
-    if len(titre) > 60: titre = f"Vitrier {d['nom']} ({d['num']}) | Miroiterie Winter"
-    desc = f"Vitrier {d['de']} ({d['num']}) 24h/24 : vitre cassée, double vitrage, miroirs, parois de douche, fenêtres. Devis immédiat au {TEL}."
+    titre = premier_court([f"Vitrier miroitier {d['nom']} ({d['num']}) 24h/24 | Miroiterie Winter", f"Vitrier miroitier {d['nom']} ({d['num']}) | Miroiterie Winter",
+                           f"Vitrier {d['nom']} ({d['num']}) 24h/24 | Miroiterie Winter", f"Vitrier {d['nom']} ({d['num']}) | Miroiterie Winter"], 60)
+    desc = premier_court([f"Vitrier et miroitier {d['de']} ({d['num']}) 24h/24 : vitre cassée, double vitrage, miroirs sur mesure, parois de douche, fenêtres. Devis immédiat au {TEL}.",
+                          f"Vitrier {d['de']} ({d['num']}) 24h/24 : vitre cassée, double vitrage, miroirs, parois de douche, fenêtres. Devis immédiat au {TEL}."], 160)
     h = tete(titre, desc, chemin, ld)
     h += '<div class="wrap">' + fil(ariane) + '</div>'
     h += hero(f"Vitrier · Miroitier · Serrurier · {d['nom']} ({d['num']})", f"Vitrier {d['de']} ({d['num']}), 24h/24",
               f"Vitre cassée, double vitrage, miroir ou fenêtre qui ferme mal {d['de']} ? Miroiterie Winter, artisan basé à Rosny-sous-Bois, intervient avec un devis immédiat.")
     liens = ('<a href="/">Vitrier Rosny-sous-Bois</a>' if d["num"] == "93" else '') + "".join(f'<a href="/{o["slug"]}/">Vitrier {e(o["nom"])}</a>' for o in villes)
     h += f'''<section><div class="wrap">
-  <div class="deux"><div class="bloc"><h2>Votre vitrier {e(d["de"])}</h2><p>{e(d["texte"])}</p>
+  <div class="deux"><div class="bloc"><h2>Votre vitrier et miroitier {e(d["de"])}</h2><p>{e(d["texte"])}</p>
   <p>Urgence vitre cassée 24h/24, remplacement de vitrage, miroirs sur mesure, crédences, parois de douche, verrières, fenêtres, volets roulants et réglage de crémones.</p></div>
   <div class="bloc"><h2>Nos villes {e(d["de"])}</h2><div class="villes">{liens}</div>
   <p>Et aussi : {e(", ".join(d["autres"]))}, et toutes les autres communes du {d["num"]}.</p></div></div>
@@ -878,21 +891,26 @@ def page_ville(v):
         det, (qq, qr) = THEMES[v["theme"]]
         v = {**v, "detail": det, "q": (qq.format(an=an), qr)}
     dep = DEP.get(v.get("dep"))
-    faq = [(f"Intervenez-vous en urgence {an} ?", f"Oui. Nous intervenons 24h/24 et 7j/7 {an} ({v['cp']}) pour sécuriser une vitre cassée et remplacer le vitrage, souvent le jour même quand c'est possible."),
+    faq = [(f"Êtes-vous aussi miroitier {an} ?", f"Oui. Vitrerie et miroiterie : nous posons {an} des miroirs sur mesure, des crédences en verre et des parois de douche, en plus du remplacement de vitres."),
+           (f"Intervenez-vous en urgence {an} ?", f"Oui. Nous intervenons 24h/24 et 7j/7 {an} ({v['cp']}) pour sécuriser une vitre cassée et remplacer le vitrage, souvent le jour même quand c'est possible."),
            v["q"],
            (f"Comment obtenir un devis {an} ?", f"Appelez le {TEL} ou envoyez une photo par SMS : nous vous donnons un devis immédiat.")]
     loc = dict(ENTREPRISE); loc = {**ENTREPRISE, "areaServed":[{"@type":"City","name":n}] + [a for a in ENTREPRISE["areaServed"] if a["name"] != n]}
     ariane = [("Accueil","/")] + ([("Vitrier Paris","/vitrier-paris/")] if v.get("parent") else []) + ([(f"Vitrier {dep['nom']}", f"/{dep['slug']}/")] if dep else []) + [(f"Vitrier {n}",chemin)]
     ld = [loc, fil_ld(ariane), faq_ld(faq)]
-    titre = f"Vitrier {n} ({v['cp']}) 24h/24 | Miroiterie Winter"
-    if len(titre) > 60: titre = f"Vitrier {n} ({v['cp']}) | Miroiterie Winter"
-    desc = f"Vitrier {an} ({v['cp']}) 24h/24 : vitre cassée, double vitrage, miroirs, parois de douche, fenêtres. Devis immédiat au {TEL}."
+    # « miroitier » dans le titre (Search Console 16/12/2026 : « miroitier paris 19 », « miroitier montreuil »… en page 2-3)
+    titre = premier_court([f"Vitrier miroitier {n} ({v['cp']}) 24h/24 | Miroiterie Winter", f"Vitrier miroitier {n} ({v['cp']}) | Miroiterie Winter",
+                           f"Vitrier {n} ({v['cp']}) 24h/24 | Miroiterie Winter", f"Vitrier {n} ({v['cp']}) | Miroiterie Winter"], 60)
+    desc = premier_court([f"Vitrier et miroitier {an} ({v['cp']}) 24h/24 : vitre cassée, double vitrage, miroirs sur mesure, parois de douche, fenêtres. Devis immédiat au {TEL}.",
+                          f"Vitrier et miroitier {an} ({v['cp']}) 24h/24 : vitre cassée, double vitrage, miroirs, parois de douche. Devis immédiat au {TEL}.",
+                          f"Vitrier {an} ({v['cp']}) 24h/24 : vitre cassée, double vitrage, miroirs, parois de douche, fenêtres. Devis immédiat au {TEL}."], 160)
     h = tete(titre, desc, chemin, ld)
     h += '<div class="wrap">' + fil(ariane) + '</div>'
     h += hero(f"Vitrier · Miroitier · Serrurier {an}", f"Vitrier {an} ({v['cp']}), 24h/24",
               f"Vitre cassée, double vitrage, miroir ou fenêtre qui ferme mal {an} ? Miroiterie Winter, artisan basé à Rosny-sous-Bois, intervient rapidement avec un devis immédiat.")
     h += f'''<section><div class="wrap">
-  <div class="deux"><div class="bloc"><h2>Votre vitrier de proximité {e(an)}</h2><p>{e(v["texte"])}</p><p>{e(v["detail"])}</p>
+  <div class="deux"><div class="bloc"><h2>Votre vitrier et miroitier {e(an)}</h2><p>{e(v["texte"])}</p><p>{e(v["detail"])}</p>
+  <p>{miroiterie_ville(v["slug"], an)}</p>
   <p>Nous intervenons aussi {"près d'ici" if v.get("parent") else "dans les villes voisines"} : {e(", ".join(v["voisines"]))}.</p></div>
   <div class="bloc"><h2>Nos interventions {e(an)}</h2><ul>
     {interventions(v["slug"])}
