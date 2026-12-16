@@ -192,3 +192,257 @@ footer .legal{margin-top:24px;font-size:.85rem}
 .video video{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000;display:block}
 .video figcaption{display:grid;gap:4px}
 .video figcaption span{color:var(--muted,#5b6472)}
+.sms-ligne{margin:0}
+.btn-sms{display:inline-flex;align-items:center;gap:.5em;color:#fff;font-weight:600;text-decoration:none;border:2px solid rgba(255,255,255,.55);border-radius:10px;padding:.6em 1em}
+.btn-sms:hover{border-color:#fff}
+
+/* =====================================================================
+   Design « Verre & miroir » (choisi par Dwinter le 03/12/2026)
+   Reflets, cartes en verre dépoli, profondeur. Marine + gris acier + orange.
+   ===================================================================== */
+:root{--acier:#8c97a8;--bg:#eef1f5;--surface:rgba(255,255,255,.74);--line:rgba(140,151,168,.32);--muted:#566173;
+  --verre:rgba(255,255,255,.74);--verre-bord:rgba(255,255,255,.85);--verre-ombre:0 10px 28px rgba(22,50,95,.09);
+  --halo1:#dde4ee;--halo2:#e4e9f1;--entete:rgba(255,255,255,.8);--lien:#16325f}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#0d131c;--surface:rgba(28,36,50,.72);--line:rgba(150,165,190,.2);--muted:#a7b1c0;
+  --verre:rgba(28,36,50,.72);--verre-bord:rgba(160,175,200,.16);--verre-ombre:0 10px 28px rgba(0,0,0,.35);--halo1:#18253a;--halo2:#141e2e;--entete:rgba(16,22,32,.82);--lien:#9fb8e6}}
+:root[data-theme="dark"]{--bg:#0d131c;--surface:rgba(28,36,50,.72);--line:rgba(150,165,190,.2);--muted:#a7b1c0;
+  --verre:rgba(28,36,50,.72);--verre-bord:rgba(160,175,200,.16);--verre-ombre:0 10px 28px rgba(0,0,0,.35);--halo1:#18253a;--halo2:#141e2e;--entete:rgba(16,22,32,.82);--lien:#9fb8e6}
+
+body{background:radial-gradient(1100px 600px at 90% 6%,var(--halo1) 0%,transparent 60%),radial-gradient(900px 700px at 0% 55%,var(--halo2) 0%,transparent 60%),var(--bg);background-attachment:fixed}
+
+/* En-tête en verre, avec un fin reflet argenté en bas */
+header.top{background:var(--entete);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:0}
+header.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,#c3cad6 20%,#ffffff 50%,#c3cad6 80%,transparent)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.top nav a,:root:not([data-theme="light"]) header.top a.tel{color:#eef1f5}}
+:root[data-theme="dark"] header.top nav a,:root[data-theme="dark"] header.top a.tel{color:#eef1f5}
+header.top nav{border-top-color:var(--line)}
+/* Logo sans fond blanc : version claire en mode sombre */
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) header.top .logo img{content:url(/images/logo-entete-clair.png)}}
+:root[data-theme="dark"] header.top .logo img{content:url(/images/logo-entete-clair.png)}
+
+/* Bandeau : dégradé marine → acier, avec deux reflets de miroir */
+.hero{background:linear-gradient(135deg,#0f2447 0%,#1d3d70 45%,#4a5d7d 75%,#9aa6b8 100%);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;top:-40%;left:38%;width:46%;height:180%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.16) 40%,rgba(255,255,255,.04) 60%,transparent 100%);transform:rotate(18deg);pointer-events:none}
+.hero::after{content:"";position:absolute;top:-40%;left:66%;width:12%;height:180%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.12),transparent);transform:rotate(18deg);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero .eyebrow,.facts b{color:#ffc29e}
+.hero .num{text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.facts span{background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:7px 14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.btn{border-radius:12px;box-shadow:0 10px 24px rgba(232,96,28,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+.fil a{color:var(--lien)}
+
+/* Cartes en verre dépoli (services, atouts, avis, FAQ, blocs des pages villes) */
+.services{gap:16px;background:none;border:0;overflow:visible;border-radius:0}
+.services>div,.liste-atouts li,.reviews figure,.faq details,.blocs .bloc,.deux .bloc,.score{background:var(--verre);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--verre-bord);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),var(--verre-ombre)}
+.services>div{border-radius:16px;position:relative;overflow:hidden}
+.services>div::before{content:"";position:absolute;inset:0 0 55% 0;background:linear-gradient(180deg,rgba(255,255,255,.5),transparent);pointer-events:none}
+.services>div>*{position:relative}
+.services .urgent{background:linear-gradient(140deg,#f07a3a,#d8540f);border-color:rgba(255,255,255,.35)}
+.blocs .bloc,.deux .bloc{border-radius:16px;padding:20px}
+.liste-atouts li{border-radius:14px;border-left:4px solid var(--orange)}
+.reviews figure,.faq details{border-radius:14px}
+.score{border-radius:16px;padding:14px 20px;justify-self:start}
+.bloc a{color:var(--lien)}
+section.fond{background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.15))}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) section.fond{background:rgba(255,255,255,.02)}:root:not([data-theme="light"]) .services>div::before{opacity:.12}}
+:root[data-theme="dark"] section.fond{background:rgba(255,255,255,.02)}
+:root[data-theme="dark"] .services>div::before{opacity:.12}
+
+/* Photos et vidéos posées comme sous verre */
+.proof img,.real img,.visuel img{border:1px solid rgba(150,180,255,.45);border-radius:14px;box-shadow:0 0 0 5px rgba(11,22,48,.9),0 0 28px rgba(90,130,255,.35),0 20px 40px rgba(11,22,48,.3)}
+.video video{border:1px solid rgba(150,180,255,.45);border-radius:16px;box-shadow:0 0 0 5px rgba(11,22,48,.9),0 0 28px rgba(90,130,255,.35),0 20px 40px rgba(11,22,48,.3)}
+
+/* Pastilles des villes */
+.villes a{background:var(--verre);border-color:var(--verre-bord);box-shadow:0 4px 12px rgba(22,50,95,.06)}
+
+/* Bloc contact orange avec reflet */
+.contact{background:linear-gradient(135deg,#e8601c,#c94f12);position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;top:-50%;left:55%;width:30%;height:200%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.16),transparent);transform:rotate(18deg);pointer-events:none}
+.contact .wrap{position:relative}
+.contact .btn{background:#16325f;box-shadow:0 10px 24px rgba(13,31,61,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+
+/* Pied de page marine, comme le bandeau */
+footer{background:linear-gradient(160deg,#0f2447,#1b3156 60%,#2c3e5c);color:#c3cddc;border-top:0}
+footer .ftitre,footer .reseaux a{color:#fff}
+footer a:hover{color:#ffc29e}
+footer .lien-avis{color:#ffb07f}
+
+.appel-fixe{box-shadow:0 10px 28px rgba(232,96,28,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+
+/* Bandeau « nuit » : la lumière sort de l'obscurité (idée de Dwinter, 03/12/2026) */
+.hero{background:radial-gradient(70% 90% at 50% 125%,rgba(86,120,255,.42) 0%,transparent 60%),radial-gradient(55% 70% at 8% -10%,rgba(124,96,236,.28) 0%,transparent 60%),radial-gradient(40% 60% at 100% 10%,rgba(70,140,255,.18) 0%,transparent 60%),linear-gradient(180deg,#050a17 0%,#0a1530 55%,#13254d 100%)}
+.hero::before{left:-60%;width:40%;background:linear-gradient(100deg,transparent 0%,rgba(170,195,255,.14) 45%,rgba(255,255,255,.06) 55%,transparent 100%)}
+.hero::after{top:auto;left:0;right:0;bottom:0;width:auto;height:2px;transform:none;background:linear-gradient(90deg,transparent,rgba(120,160,255,.9) 30%,#fff 50%,rgba(150,120,255,.9) 70%,transparent);box-shadow:0 0 18px 2px rgba(110,150,255,.55)}
+.hero h1{text-shadow:0 0 28px rgba(120,160,255,.35)}
+.hero .num{text-shadow:0 0 22px rgba(120,160,255,.45)}
+.facts span{border-color:rgba(150,180,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 14px rgba(100,140,255,.18)}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes reflet-passe{0%{transform:translateX(0) rotate(18deg)}55%,100%{transform:translateX(420%) rotate(18deg)}}
+  @keyframes eveil{from{opacity:0;filter:brightness(.15) blur(6px)}to{opacity:1;filter:none}}
+  @keyframes respire{0%,100%{box-shadow:0 0 14px 1px rgba(110,150,255,.4)}50%{box-shadow:0 0 26px 4px rgba(140,120,255,.7)}}
+  .hero::before{animation:reflet-passe 7s ease-in-out 1.2s infinite}
+  .hero::after{animation:respire 4s ease-in-out infinite}
+  .hero .wrap>*{animation:eveil 1.1s ease-out both}
+}
+
+/* Petit jeu « Montrez-nous la casse » (accueil) */
+.casse{padding-block:40px 8px}
+.casse h2{font-size:clamp(1.5rem,4.5vw,2.1rem)}
+.casse-etapes{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-weight:600;font-size:.95rem}
+.casse-etapes li{display:flex;align-items:center;gap:8px}
+.casse-etapes span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--display);font-weight:800;font-size:.85rem;box-shadow:0 0 12px rgba(90,130,255,.45)}
+.casse-grille{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:760px){.casse-grille{grid-template-columns:repeat(4,1fr)}}
+.casse-case{display:grid;justify-items:center;gap:8px;padding:20px 10px;text-align:center;text-decoration:none;color:var(--fg);font-family:var(--display);font-size:1.05rem;border-radius:18px;background:var(--verre);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--verre-bord);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),var(--verre-ombre);position:relative;overflow:hidden}
+.casse-case:first-child{background:linear-gradient(140deg,#f07a3a,#d8540f);color:#fff;border-color:rgba(255,255,255,.35)}
+.casse-ico{font-size:2.1rem;line-height:1;width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,rgba(220,228,245,.6));box-shadow:0 6px 16px rgba(22,50,95,.15)}
+.casse-case:first-child .casse-ico{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(255,255,255,.15))}
+@media (prefers-reduced-motion:no-preference){
+  .casse-case{transition:transform .18s ease,box-shadow .18s ease}
+  .casse-case:hover,.casse-case:active{transform:translateY(-4px) scale(1.02);box-shadow:0 14px 30px rgba(22,50,95,.18),0 0 0 2px rgba(232,96,28,.5)}
+  .casse-case::after{content:"";position:absolute;top:-60%;left:-60%;width:40%;height:220%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:rotate(18deg);transition:left .5s ease}
+  .casse-case:hover::after{left:130%}
+  @keyframes clin{0%,92%,100%{transform:none}96%{transform:scale(1.15) rotate(-6deg)}}
+  .casse-case:first-child .casse-ico{animation:clin 5s ease-in-out 2s infinite}
+}
+
+
+/* Réservation en ligne d'un verre simple (/reservation-vitre/, demande de Dwinter 03/12/2026) */
+.resa-promo{padding-block:20px 8px}
+.resa-carte{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:18px 20px;border-radius:18px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#0a1530,#16325f 60%,#2a4a80);border:1px solid rgba(150,180,255,.4);box-shadow:0 0 26px rgba(90,130,255,.25),var(--verre-ombre)}
+.resa-prix{display:grid;justify-items:center;line-height:1;font-family:var(--display);font-weight:800;font-size:2.2rem;color:#fff;background:var(--orange);border-radius:14px;padding:10px 12px;box-shadow:0 8px 20px rgba(232,96,28,.4)}
+.resa-prix small{font-size:.8rem;font-weight:700}
+.resa-txt{display:grid;gap:4px}
+.resa-txt b{font-family:var(--display);font-size:1.15rem}
+.resa-txt span{opacity:.88;font-size:.95rem}
+.resa-go{font-size:1.6rem;color:#ffc29e}
+@media (max-width:480px){.resa-carte{grid-template-columns:auto 1fr}.resa-go{display:none}}
+.resa{max-width:760px}
+.grille-prix{background:var(--verre);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--verre-bord);border-radius:16px;padding:20px;display:grid;gap:12px;box-shadow:var(--verre-ombre)}
+.grille-prix h2{font-size:clamp(1.25rem,3.5vw,1.5rem)}
+.grille-prix table{width:100%;border-collapse:collapse;font-size:.98rem}
+.grille-prix th,.grille-prix td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+.grille-prix thead th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+
+
+.resa-form{display:grid;gap:18px}
+.resa-form .cache{position:absolute;left:-9999px}
+.etape{margin:0;border:1px solid var(--verre-bord);background:var(--verre);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:16px;padding:18px;display:grid;gap:12px;box-shadow:var(--verre-ombre);min-width:0}
+.etape legend{font-family:var(--display);font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:10px;padding:0 6px;float:left;width:100%;margin-bottom:4px}
+.etape legend span{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-size:.9rem;box-shadow:0 0 12px rgba(90,130,255,.45)}
+.aide{color:var(--muted);font-size:.93rem}
+.aide a{color:var(--lien);font-weight:600}
+.aide.petit{font-size:.82rem}
+.grille-verres{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (min-width:640px){.grille-verres{grid-template-columns:repeat(3,1fr)}}
+.choix-verre,.choix-creneau{position:relative;cursor:pointer}
+.choix-verre input,.choix-creneau input{position:absolute;opacity:0;pointer-events:none}
+.choix-verre span{display:grid;gap:4px;height:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--surface)}
+.choix-verre b{font-family:var(--display);font-size:1rem}
+.choix-verre small{color:var(--muted);font-size:.82rem;line-height:1.35}
+.choix-verre input:checked+span,.choix-creneau input:checked+span{border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,96,28,.18)}
+.choix-verre input:focus-visible+span,.choix-creneau input:focus-visible+span{outline:3px solid var(--orange);outline-offset:2px}
+.mesures{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+@media (min-width:640px){.mesures{grid-template-columns:repeat(4,1fr)}}
+.resa-form label{display:grid;gap:6px;font-weight:600;font-size:.93rem}
+.resa-form input:not([type=radio]):not([type=file]),.resa-form select,.resa-form textarea{font:inherit;font-size:16px;font-weight:400;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);width:100%}
+.resa-form input:focus,.resa-form select:focus,.resa-form textarea:focus{outline:2px solid var(--orange);outline-offset:1px}
+.prix-live{border-radius:18px;padding:18px 20px;color:#fff;background:linear-gradient(135deg,#f07a3a,#d8540f);box-shadow:0 12px 28px rgba(232,96,28,.35);display:grid;gap:4px;position:sticky;top:110px;z-index:5}
+.prix-etiquette{font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.8rem;opacity:.92}
+.prix-montant{font-family:var(--display);font-weight:800;font-size:clamp(2.2rem,9vw,3rem);line-height:1}
+.prix-detail{font-size:.92rem;opacity:.95}
+@media (max-width:759px){.prix-live{position:static}}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.photo-zone{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;text-align:center;min-height:130px;padding:14px 10px;border-radius:14px;border:2px dashed rgba(140,151,168,.6);background:var(--surface);cursor:pointer;overflow:hidden}
+.photo-zone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.photo-btn{font-family:var(--display);font-weight:800;font-size:1rem}
+.photo-zone small{color:var(--muted);font-weight:400;font-size:.8rem}
+.photo-zone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.photo-zone.ok{border-style:solid;border-color:var(--orange)}
+.jours{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scroll-snap-type:x mandatory}
+.jour{flex:0 0 auto;scroll-snap-align:start;display:grid;justify-items:center;gap:2px;min-width:72px;padding:10px 8px;border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;cursor:pointer}
+.jour b{font-family:var(--display);font-size:1.4rem;line-height:1}
+.jour small{font-size:.75rem;color:var(--muted)}
+.jour[aria-checked=true]{border-color:var(--orange);background:var(--orange);color:#fff}
+.jour[aria-checked=true] small{color:#fff}
+.creneaux{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (min-width:640px){.creneaux{grid-template-columns:repeat(3,1fr)}}
+.choix-creneau span{display:block;text-align:center;padding:11px 6px;border-radius:10px;border:2px solid var(--line);background:var(--surface);font-weight:600;font-size:.92rem}
+.choix-creneau:first-child{grid-column:1/-1}
+.choix-creneau:first-child span{color:var(--orange);font-family:var(--display);font-weight:800}
+.coord{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.coord .large{grid-column:1/-1}
+@media (max-width:480px){.coord{grid-template-columns:1fr}}
+.btn-resa{justify-content:center;border:0;cursor:pointer;width:100%;font-size:1.2rem}
+.btn-resa:disabled{opacity:.7;cursor:wait}
+.resa-merci{display:grid;gap:14px;justify-items:start;padding:24px;border-radius:18px;background:var(--verre);border:1px solid var(--verre-bord);box-shadow:var(--verre-ombre)}
+.merci-prix{font-weight:700}
+.btn-bleu{background:var(--navy)}
+.resa-merci[hidden],.resa-form[hidden]{display:none}
+.grille-prix h3{font-family:var(--display);font-size:1.1rem}
+.table-defile{overflow-x:auto;margin:0 -6px}
+.grille-prix th small{display:block;white-space:nowrap;font-weight:600;color:var(--orange);font-size:.75rem}
+.grille-prix td{font-family:var(--display);font-weight:800;color:var(--orange);white-space:nowrap}
+.grille-prix thead th{font-size:.72rem;vertical-align:bottom}
+@media (max-width:480px){.grille-prix th,.grille-prix td{padding:8px 3px;font-size:.84rem}.grille-prix tbody th{font-size:.8rem}}
+.deplacement{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.deplacement li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.deplacement b{font-family:var(--display);color:var(--orange);white-space:nowrap}
+.prepaiement{display:grid;gap:8px;justify-items:start;padding:16px;border-radius:14px;border:2px solid var(--orange);width:100%}
+.prepaiement h3{font-family:var(--display);font-size:1.1rem}
+.prepaiement small{color:var(--muted)}
+.prepaiement[hidden]{display:none}
+.formule{margin:0;padding-left:1.3em;display:grid;gap:12px}
+.formule li::marker{color:var(--orange);font-family:var(--display);font-weight:800}
+.formule .deplacement{margin-top:6px}
+.grille-prix tbody th small{display:block;color:var(--muted);font-weight:400;font-size:.78rem;white-space:normal}
+.grille-prix td:nth-child(2){color:var(--muted);font-family:var(--body);font-weight:600;font-size:.85rem}
+
+.deux-choix{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choix-grand{display:grid;gap:6px;align-content:start;padding:18px 16px;border-radius:18px;text-decoration:none;color:var(--fg);background:var(--verre);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid var(--verre-bord);box-shadow:var(--verre-ombre)}
+.choix-grand b{font-family:var(--display);font-size:1.1rem;line-height:1.15}
+.choix-grand span:last-child{color:var(--muted);font-size:.88rem}
+.choix-ligne{background:linear-gradient(140deg,#f07a3a,#d8540f);color:#fff;border-color:rgba(255,255,255,.35);box-shadow:0 12px 28px rgba(232,96,28,.35)}
+.choix-ligne span:last-child{color:#fff;opacity:.92}
+.choix-ico{font-size:1.8rem;line-height:1}
+@media (max-width:420px){.choix-grand{padding:14px 12px}.choix-grand b{font-size:1rem}}
+.centre{text-align:center}
+.reprise{padding:12px 16px;border-radius:12px;background:var(--verre);border:1px dashed var(--orange);font-weight:600;font-size:.93rem}
+.reprise[hidden]{display:none}
+.reprise button{font:inherit;color:var(--lien);background:none;border:0;text-decoration:underline;cursor:pointer;padding:0;margin-left:6px}
+.choix-verre span{align-content:start}
+/* Deuxième bouton du bandeau : devis en ligne (vitrerie) ou devis sur mesure (autres services) */
+.btn-cta{display:inline-flex;align-items:center;gap:.5em;font-family:var(--display);font-weight:800;font-size:1.05rem;color:#fff;text-decoration:none;padding:.75em 1.1em;border-radius:12px;background:rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:2px solid rgba(255,194,158,.85);box-shadow:0 0 18px rgba(232,96,28,.25)}
+.btn-cta:hover{background:rgba(255,255,255,.2)}
+.hero .row .num{flex-basis:100%}
+.casse-case small{font-family:var(--body);font-weight:600;font-size:.78rem;opacity:.95}
+.lien-mail{color:var(--lien);font-weight:700}
+
+/* Réservation : ville de l intervention sur toute la largeur (03/12/2026) */
+.mesures .large{grid-column:1/-1}
+.btn-payer{width:100%;justify-content:center;font-size:1.25rem;padding:18px 20px}
+.choix-creneau.pris{opacity:.45;pointer-events:none}
+/* Mode test à 1 € (visible seulement sur le téléphone de Dwinter) */
+.mode-test{background:#fff3cd;border:2px dashed #e8601c;border-radius:10px;padding:10px 14px;font-weight:700;color:#1d232c}
+#bloc-hauteur[hidden],#bloc-arc[hidden],#bloc-forme[hidden]{display:none!important}
+#aide-trou{grid-column:1/-1;margin:0}#aide-trou[hidden]{display:none!important}
+
+#jour-complet{margin:8px 0 0;color:#e8601c;font-weight:600}#jour-complet[hidden]{display:none!important}
+#duree-chantier{margin:8px 0 0;color:#16325f;font-weight:600}#duree-chantier[hidden]{display:none!important}
+
+/* Diaporama avant / après (page vitrier d'urgence + pages villes, 12/12/2026) : défile seul, glissable au doigt */
+.diaporama{position:relative;max-width:520px;width:100%;min-width:0;margin:0 auto}
+.dia-piste{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:16px}
+.dia-piste::-webkit-scrollbar{display:none}
+.dia-vue{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;gap:10px;padding:6px}
+.dia-vue img{width:100%;display:block;border-radius:14px;border:1px solid rgba(150,180,255,.45);box-shadow:0 0 0 4px rgba(11,22,48,.9),0 10px 26px rgba(11,22,48,.3)}
+.dia-vue figcaption{display:grid;gap:2px;text-align:center}
+.dia-vue figcaption span{color:var(--muted);font-size:.95rem}
+.dia-fleche{position:absolute;top:calc(50% - 46px);width:44px;height:44px;border-radius:50%;border:0;background:var(--orange);color:#fff;font-size:1.9rem;line-height:1;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.3);display:grid;place-items:center;padding:0 0 4px}
+.dia-prec{left:-8px}.dia-suiv{right:-8px}
+@media (min-width:760px){.dia-prec{left:-58px}.dia-suiv{right:-58px}}
+.deux .diaporama .dia-prec{left:-4px}.deux .diaporama .dia-suiv{right:-4px}
+.dia-points{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:10px}
+.dia-point{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);cursor:pointer}
+.dia-point[aria-current="true"]{background:var(--orange);width:22px;border-radius:5px}

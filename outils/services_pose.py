@@ -4,13 +4,61 @@
 # avec lien vers ces pages : 170 pages presque identiques seraient vues comme des pages satellites.
 
 SERVICES_POSE = {
+  "urgences": dict(
+    slug="vitrier-urgence", court="Vitrier d'urgence", nom="intervention d'urgence pour une vitre cassée",
+    titre="Vitrier d'urgence, vitre cassée 24h/24 | Miroiterie Winter",
+    desc="Vitre, vitrine ou double vitrage cassé ? Vitrier d'urgence 24h/24 et 7j/7 en Île-de-France : mise en sécurité et remplacement du verre. 07 83 38 68 24.",
+    h1="Vitre cassée ? Vitrier d'urgence 24h/24",
+    lead="Effraction, choc, tempête ou accident : une vitre brisée ne peut pas attendre. Nous répondons 24h/24 et 7j/7, nous sécurisons votre logement ou votre commerce, puis nous posons un verre neuf aux bonnes mesures. Devis immédiat.",
+    image=("avant-apres-vitre-cassee-nuit","Avant / après : vitre fendue tenue par du ruban adhésif, remplacée par un verre neuf dans le cadre d'origine"),
+    # Diaporama avant / après (demande de Dwinter du 12/12/2026) : défile tout seul sur la page et les pages villes
+    diaporama=[("avant-apres-double-vitrage-fendu-nuit","Double vitrage fendu","Le double vitrage était fendu en bas. Nous avons remplacé seulement le vitrage : la fenêtre est conservée."),
+               ("avant-apres-vitre-cassee-nuit","Vitre cassée remplacée","La vitre était fendue et tenue par du ruban adhésif. Verre neuf coupé aux mesures et posé dans le cadre d'origine."),
+               ("avant-apres-chatiere-nuit","Chatière dans un double vitrage","Double vitrage refait, percé pour la chatière, sans changer la porte-fenêtre."),
+               # 22 avant / après envoyés par Dwinter le 13/12/2026
+               ("avant-apres-baie-impact-nuit","Baie vitrée","Le vitrage était percé par un choc. Nouveau vitrage posé dans la même baie."),
+               ("avant-apres-petits-carreaux-nuit","Fenêtre ancienne","La vitre était éclatée et tenue par du ruban. Verre neuf posé, petits bois gardés."),
+               ("avant-apres-baie-coulissante-nuit","Baie coulissante","Grand verre cassé remplacé, la baie coulisse comme avant."),
+               ("avant-apres-fenetre-pvc-eclatee-nuit","Fenêtre PVC","Vitre éclatée et scotchée : vitrage remplacé, fenêtre gardée."),
+               ("avant-apres-porte-fenetre-jardin-nuit","Porte-fenêtre","Vitrage fendu remplacé, la menuiserie est conservée."),
+               ("avant-apres-fenetre-alu-felee-nuit","Fenêtre aluminium","Vitrage fêlé remplacé, fenêtre gardée."),
+               ("avant-apres-ouvrant-bois-nuit","Fenêtre en bois","Vitrage éclaté remplacé dans l'ouvrant en bois."),
+               ("avant-apres-porte-fenetre-balcon-nuit","Porte-fenêtre de balcon","Vitrage fêlé en bas : remplacé, porte-fenêtre gardée."),
+               ("avant-apres-fenetre-pvc-etage-nuit","Fenêtre PVC en étage","Vitrage éclaté remplacé, vue dégagée de nouveau."),
+               ("avant-apres-fenetre-pvc-basse-nuit","Fenêtre PVC","Vitrage du bas cassé : remplacé, fenêtre gardée."),
+               ("avant-apres-porte-vitree-ancienne-nuit","Porte vitrée ancienne","Verre fêlé remplacé, moulures d'origine gardées."),
+               ("avant-apres-porte-interieure-imprime-nuit","Porte intérieure","Verre imprimé cassé remplacé à l'identique."),
+               ("avant-apres-imposte-salle-de-bain-nuit","Imposte de salle de bain","Verre imprimé neuf posé dans l'imposte."),
+               ("avant-apres-chassis-atelier-nuit","Châssis d'atelier","Panneau provisoire retiré, verre neuf posé dans le châssis."),
+               ("avant-apres-porte-cabane-nuit","Porte de cabane de jardin","Carreaux cassés remplacés par du verre imprimé."),
+               ("avant-apres-baie-balcon-nuit","Baie de balcon","Grand vitrage fêlé remplacé, la baie est gardée."),
+               ("avant-apres-porte-fenetre-pvc-etage-nuit","Porte-fenêtre PVC","Vitrage fêlé remplacé en étage, porte-fenêtre gardée."),
+               ("avant-apres-fenetre-alu-gris-nuit","Fenêtre aluminium","Vitrage fêlé remplacé, fenêtre gardée."),
+               ("avant-apres-fenetre-rez-de-chaussee-nuit","Fenêtre sur rue","Vitrage fêlé remplacé en rez-de-chaussée."),
+               ("avant-apres-verre-depoli-balcon-nuit","Porte-fenêtre","Vitrage fêlé du bas remplacé."),
+               ("avant-apres-porte-verre-imprime-nuit","Porte vitrée","Verre imprimé cassé remplacé à l'identique."),
+               ("avant-apres-porte-interieure-vide-nuit","Porte intérieure","Le verre manquait : verre imprimé posé dans la porte.")],
+    blocs=[
+      ("Ce que nous faisons en urgence",["Mise en sécurité de l'ouverture : panneau de protection ou verre provisoire","Remplacement de simple vitrage, de double vitrage et de verre feuilleté de sécurité","Vitrine et porte vitrée de commerce","Vitre de porte d'entrée, de porte-fenêtre ou de baie","Évacuation des débris de verre et nettoyage"]),
+      ("Comment ça se passe",["Vous appelez le 07 83 38 68 24, ou vous envoyez une photo par SMS","Nous vous donnons un devis immédiat et vous disons quand nous pouvons passer","Sur place, nous sécurisons d'abord l'ouverture","Nous prenons les mesures exactes du verre","Nous posons le verre neuf, le jour même quand c'est possible"]),
+      ("En attendant notre arrivée",["Éloignez les enfants et les animaux des morceaux de verre","Ne retirez pas à mains nues les morceaux encore tenus dans le cadre","Prenez des photos de la casse pour votre assurance","Après une effraction, prévenez d'abord la police"]),
+    ],
+    faq=[("Intervenez-vous la nuit et le week-end ?","Oui. Nous répondons 24h/24 et 7j/7, y compris le dimanche et les jours fériés, pour sécuriser une vitre ou une vitrine cassée."),
+         ("Combien coûte un remplacement de vitre en urgence ?","Le prix dépend des dimensions, du type de verre et de l'accès. Envoyez une photo par SMS au 07 83 38 68 24 : nous vous donnons un devis immédiat, avant de nous déplacer."),
+         ("Faut-il changer toute la fenêtre si la vitre est cassée ?","Non. Si le cadre est en bon état, nous remplaçons seulement le verre, en simple ou en double vitrage."),
+         ("Travaillez-vous avec les assurances ?","Oui. Nous établissons un devis et une facture détaillés que vous transmettez à votre assureur pour un sinistre bris de glace."),
+         ("Intervenez-vous pour les commerces et les syndics ?","Oui. Nous mettons en sécurité les vitrines, portes vitrées et parties communes, puis nous remplaçons le verre, pour les commerçants, syndics, agences et bailleurs.")],
+  ),
   "fenetres": dict(
     slug="pose-de-fenetres", court="Pose de fenêtres", nom="pose de fenêtres et portes-fenêtres",
     titre="Pose de fenêtres en Île-de-France | Miroiterie Winter",
     desc="Pose de fenêtres et portes-fenêtres PVC ou alu, double vitrage, sur mesure, en Île-de-France. Artisan à Rosny-sous-Bois. Devis immédiat au 07 83 38 68 24.",
     h1="Pose de fenêtres et portes-fenêtres",
     lead="Fenêtres, portes-fenêtres et baies en PVC ou en aluminium, double vitrage, fabriquées à vos mesures et posées par Miroiterie Winter. Devis immédiat.",
-    image=("avant-apres-baie-vitree","Avant / après : ancienne baie 4 vantaux remplacée par une baie PVC blanc neuve"),
+    image=("avant-apres-baie-vitree-nuit","Avant / après : ancienne baie 4 vantaux remplacée par une baie PVC blanc neuve"),
+    galerie_titre="Nos chantiers de fenêtres",
+    galerie=[("avant-apres-fenetre-salle-de-bain-nuit","Fenêtre de salle de bain","Au-dessus de la baignoire, l'ancienne fenêtre en bois avait pris l'eau : le bas était abîmé et noirci. Nouvelle fenêtre PVC posée en rénovation et cadre entièrement habillé en PVC : le bois est protégé, l'eau ne l'atteint plus."),
+             ("avant-apres-porte-fenetre-nuit","Porte-fenêtre","Pose d'une porte-fenêtre PVC blanc neuve, finitions propres.")],
     blocs=[
       ("Ce que nous posons",["Fenêtres 1, 2 ou 3 vantaux, oscillo-battantes ou à la française","Portes-fenêtres et baies, y compris grandes baies 4 vantaux","Coulissants en aluminium","Double vitrage, vitrage feuilleté ou dépoli pour la salle de bain","Fenêtres de salle de bain, de cuisine ou de chambre, à l'unité ou pour toute la maison"]),
       ("Comment ça se passe",["Vous nous appelez ou envoyez une photo : devis immédiat","Nous venons prendre les mesures exactes chez vous","Les fenêtres sont fabriquées sur mesure","Pose de la nouvelle fenêtre, réglages et finitions","Nous laissons le chantier propre"]),
@@ -23,6 +71,8 @@ SERVICES_POSE = {
   ),
   "volets": dict(
     slug="pose-de-volets-roulants", court="Pose de volets roulants", nom="pose de volets roulants",
+    diaporama_titre="Nos volets roulants posés",
+    diaporama=[("avant-apres-volets-roulants-terrasse-nuit","Volets roulants sur terrasse","Deux portes-fenêtres sans volet : deux volets roulants posés, coffres et coulisses blancs.")],
     titre="Pose de volets roulants en Île-de-France | Miroiterie Winter",
     desc="Pose de volets roulants manuels, électriques ou solaires, sur mesure, en Île-de-France. Artisan à Rosny-sous-Bois. Devis immédiat au 07 83 38 68 24.",
     h1="Pose de volets roulants",
@@ -40,6 +90,10 @@ SERVICES_POSE = {
   ),
   "miroirs": dict(
     slug="miroir-sur-mesure", court="Miroir sur mesure", nom="pose de miroirs sur mesure",
+    # Avant / après envoyés par Dwinter le 13/12/2026 (diaporama de la page et des pages villes)
+    diaporama_titre="Nos miroirs posés",
+    diaporama=[("avant-apres-miroir-salle-de-bain-nuit","Miroir de salle de bain","Grand miroir posé au-dessus du double vasque, entre le mur et la paroi de douche."),
+               ("avant-apres-miroir-ovale-cadre-nuit","Miroir ovale","Le cadre ovale était vide : miroir coupé à sa mesure et remis en place.")],
     titre="Miroir sur mesure en Île-de-France | Miroiterie Winter",
     desc="Miroiterie : miroirs sur mesure ronds, ovales ou rectangulaires, murs de miroirs, crédences, posés en Île-de-France. Devis immédiat au 07 83 38 68 24.",
     h1="Miroiterie et miroirs sur mesure",
@@ -61,7 +115,7 @@ SERVICES_POSE = {
     desc="Pose de chatière dans une fenêtre, une porte-fenêtre ou une baie, en simple ou double vitrage, sans changer la fenêtre. Île-de-France. Devis au 07 83 38 68 24.",
     h1="Pose de chatière dans une vitre",
     lead="Votre chat entre et sort seul, et vous gardez votre fenêtre. Nous refaisons le vitrage, simple ou double, percé au diamètre de la chatière, puis nous posons la chatière. Devis immédiat.",
-    image=("avant-apres-chatiere","Avant / après : chatière posée dans le double vitrage d'une porte-fenêtre, sans changer la porte-fenêtre"),
+    image=("avant-apres-chatiere-nuit","Avant / après : chatière posée dans le double vitrage d'une porte-fenêtre, sans changer la porte-fenêtre"),
     galerie=[("chatiere-avant","Avant","La porte-fenêtre du client, sans passage pour le chat."),
              ("chatiere-vitrage-perce","Le vitrage percé","Le nouveau vitrage est percé au diamètre de la chatière."),
              ("chatiere-apres","Après","La chatière est posée. La porte-fenêtre s'ouvre et se ferme comme avant.")],
@@ -98,6 +152,28 @@ VILLES_POSE = [
   ("bobigny","Bobigny","93000","à Bobigny","À Bobigny, à deux pas de Noisy-le-Sec, nous remplaçons les fenêtres des pavillons et des appartements, en rénovation ou en dépose totale.","À Bobigny, nous posons des volets roulants électriques ou solaires, pour plus de sécurité au rez-de-chaussée comme dans les étages.","/vitrier-bobigny/"),
   ("paris","Paris","75","à Paris","À Paris, nous remplaçons les fenêtres des appartements, en rénovation sur le dormant pour éviter les gros travaux, surtout dans l'est parisien.","À Paris, nous posons des volets roulants dans les appartements, avec coffre intérieur ou sous le linteau selon l'immeuble.","/vitrier-paris/"),
 ]
+
+# Texte « vitrier d'urgence » propre à chaque ville (demande du 02/12/2026 : optimiser la vitrerie d'urgence)
+TEXTES_URGENCE = {
+  "rosny-sous-bois":"Notre base est à Rosny-sous-Bois, rue du Général Leclerc : pour une vitre cassée dans la ville, du centre au plateau d'Avron, nous sommes tout près.",
+  "montreuil":"À Montreuil, voisine de Rosny-sous-Bois, nous sécurisons les vitres et vitrines cassées, du Bas-Montreuil aux quartiers du haut, puis nous remplaçons le verre.",
+  "noisy-le-sec":"Noisy-le-Sec touche Rosny-sous-Bois : après une casse ou une effraction, nous venons sécuriser la fenêtre ou la porte vitrée, puis poser le verre neuf.",
+  "villemomble":"À Villemomble, ville de pavillons, nous remplaçons en urgence les vitres de portes d'entrée, de portes-fenêtres et de vérandas cassées.",
+  "bondy":"À Bondy, particuliers, commerces et bailleurs nous appellent pour une vitre ou une vitrine cassée : nous sécurisons d'abord, puis nous posons le verre neuf.",
+  "bagnolet":"À Bagnolet, aux portes de Paris, nous intervenons en urgence sur les vitres d'appartement, les portes vitrées d'immeuble et les vitrines de commerce.",
+  "fontenay-sous-bois":"À Fontenay-sous-Bois, voisine de Rosny-sous-Bois, nous sécurisons les vitres cassées des maisons et des appartements, puis remplaçons le simple ou le double vitrage.",
+  "vincennes":"À Vincennes, nous remplaçons en urgence les verres des grandes fenêtres d'immeubles anciens et les vitrines des commerces du centre.",
+  "romainville":"À Romainville, nous intervenons en urgence pour une vitre cassée, dans les pavillons comme dans les immeubles récents.",
+  "gagny":"À Gagny, nous sécurisons en urgence les vitres cassées des maisons, des portes-fenêtres et des baies donnant sur le jardin.",
+  "le-raincy":"Au Raincy, nous remplaçons en urgence les verres de portes d'entrée, de marquises et de fenêtres des maisons anciennes.",
+  "neuilly-plaisance":"Neuilly-Plaisance partage le plateau d'Avron avec Rosny-sous-Bois : pour une vitre cassée, nous sommes à quelques minutes.",
+  "neuilly-sur-marne":"À Neuilly-sur-Marne, nous sécurisons les vitres cassées des logements et des parties communes, pour les particuliers comme pour les syndics.",
+  "le-perreux-sur-marne":"Au Perreux-sur-Marne, nous intervenons en urgence sur les vitres des maisons et des villas : portes-fenêtres, baies et vérandas.",
+  "nogent-sur-marne":"À Nogent-sur-Marne, nous sécurisons en urgence les vitres cassées des appartements et des commerces, puis nous posons le verre neuf aux bonnes mesures.",
+  "noisy-le-grand":"À Noisy-le-Grand, nous intervenons en urgence pour les logements, les commerces et les bureaux : vitre, vitrine ou porte vitrée cassée.",
+  "bobigny":"À Bobigny, nous sécurisons en urgence les vitres et portes vitrées cassées, en appartement, en pavillon comme dans les halls d'immeuble.",
+  "paris":"À Paris, surtout dans l'est (11e, 12e, 19e et 20e), nous intervenons en urgence pour sécuriser une vitre ou une vitrine cassée, puis remplacer le verre.",
+}
 
 # Texte « miroir sur mesure » propre à chaque ville (demande du 24/11/2026)
 TEXTES_MIROIR = {
@@ -142,3 +218,132 @@ TEXTES_CHATIERE = {
   "bobigny":"À Bobigny, nous posons des chatières dans les fenêtres et portes-fenêtres PVC ou alu, en double vitrage pour ne pas perdre en isolation.",
   "paris":"À Paris, beaucoup de chats vivent en appartement avec balcon ou terrasse : nous posons la chatière dans la vitre de la porte-fenêtre, surtout dans l'est parisien.",
 }
+
+# Parois de douche, verrières/marquises et serrurerie (demande du 02/12/2026 : « tout » optimiser comme l'urgence)
+SERVICES_POSE["douches"] = dict(
+    slug="paroi-de-douche", court="Paroi de douche", nom="pose de paroi de douche",
+    titre="Paroi de douche sur mesure en Île-de-France | M. Winter",
+    desc="Parois de douche fixes, battantes ou coulissantes et pare-baignoire en verre trempé, sur mesure, posés en Île-de-France. Devis immédiat au 07 83 38 68 24.",
+    h1="Paroi de douche sur mesure",
+    lead="Parois de douche et pare-baignoire en verre trempé, mesurés chez vous et posés avec des joints étanches. Niche hors standard, sous plafond ou paroi cassée à remplacer : devis immédiat.",
+    image=None,
+    blocs=[
+      ("Ce que nous posons",["Paroi fixe type « walk-in » avec barre de stabilisation","Porte de douche battante sur charnières","Porte coulissante pour les petites salles de bain","Paroi jusqu'au plafond ou encochée autour d'un banc","Pare-baignoire fixe ou pivotant","Verre trempé de sécurité, transparent ou dépoli"]),
+      ("Comment ça se passe",["Vous nous appelez ou envoyez une photo de la douche : devis immédiat","Nous venons mesurer la niche au millimètre, car les murs sont rarement droits","Le verre trempé est fabriqué à vos mesures","Pose de la paroi, de la quincaillerie et des joints","Nous vérifions l'étanchéité et laissons la salle de bain propre"]),
+      ("Nos conseils",["Nous vous indiquons le sens d'ouverture le plus pratique avant la commande","Un verre traité anticalcaire se nettoie plus facilement","Une paroi cassée se remplace sans refaire la salle de bain"]),
+    ],
+    faq=[("Ma niche de douche n'a pas une taille standard, est-ce possible ?","Oui. Le verre est fabriqué à vos mesures, même pour une niche hors standard, sous plafond ou avec un banc."),
+         ("Quelle paroi choisir pour une petite salle de bain ?","Une porte coulissante ou une paroi fixe prend peu de place. Nous vous conseillons sur place selon l'espace et l'arrivée d'eau."),
+         ("Remplacez-vous une paroi de douche cassée ?","Oui. Nous remplaçons le verre ou la paroi complète, et nous faisons le devis pour votre assurance si besoin."),
+         ("Comment obtenir un devis ?","Appelez le 07 83 38 68 24 ou envoyez une photo par SMS : nous vous donnons un devis immédiat, puis nous venons prendre les mesures.")],
+)
+SERVICES_POSE["verrieres"] = dict(
+    slug="verriere-marquise", court="Verrière et marquise", nom="pose de verres neufs sur verrière ou marquise",
+    titre="Verre de verrière et marquise remplacé | Miroiterie Winter",
+    desc="Remplacement des verres cassés de verrière, marquise et véranda en gardant votre armature : feuilleté, armé, cathédrale. Île-de-France. Devis au 07 83 38 68 24.",
+    h1="Verrières et marquises : remplacement des verres",
+    lead="Un verre fêlé, cassé ou devenu opaque sur votre verrière, votre marquise ou votre véranda ? Nous remplaçons les vitrages en gardant la structure existante, bien moins cher qu'un remplacement complet. Devis immédiat.",
+    image=None,
+    blocs=[
+      ("Ce que nous remplaçons",["Verres de verrière d'atelier intérieure","Verres de marquise au-dessus d'une porte d'entrée","Vitrages de véranda et de toiture vitrée","Verre feuilleté, armé, cathédrale ou dépoli","Verre de porte vitrée ancienne"]),
+      ("Comment ça se passe",["Vous nous envoyez une photo : devis immédiat","Nous venons mesurer chaque verre à remplacer","Les verres sont coupés à la mesure exacte","Dépose des verres abîmés et pose des verres neufs dans l'armature","Joints et mastic refaits, chantier propre"]),
+      ("Pourquoi garder la structure",["Les ferronneries anciennes gardent le cachet de la maison","Pas de gros travaux ni de démontage complet","Un prix bien plus bas qu'une verrière ou une marquise neuve"]),
+    ],
+    faq=[("Fournissez-vous l'armature de la verrière ?","Non. Nous remplaçons les verres et gardons votre structure existante."),
+         ("Quel verre pour une marquise ?","Pour une marquise ou une toiture vitrée, nous posons un verre feuilleté ou armé : s'il casse, il reste en place."),
+         ("Pouvez-vous remplacer un seul verre ?","Oui. Nous remplaçons seulement le ou les verres abîmés, à l'identique."),
+         ("Comment obtenir un devis ?","Appelez le 07 83 38 68 24 ou envoyez une photo par SMS : nous vous donnons un devis immédiat, puis nous venons prendre les mesures.")],
+)
+SERVICES_POSE["serrurerie"] = dict(
+    slug="serrurerie-cremone", court="Serrurerie et crémones", nom="réparation de fenêtre et de crémone",
+    titre="Serrurerie, crémone et fenêtre qui ferme mal | M. Winter",
+    desc="Fenêtre ou porte-fenêtre qui ferme mal, crémone cassée, porte-fenêtre bloquée : réglage et remplacement de crémone en Île-de-France. Devis au 07 83 38 68 24.",
+    h1="Serrurerie : fenêtres et crémones",
+    lead="Une poignée qui force, une oscillo-battante qui se décroche ou une porte-fenêtre bloquée ouverte : souvent, un réglage ou une crémone neuve suffit, sans changer la fenêtre. Devis immédiat.",
+    image=("avant-apres-porte-fenetre-nuit","Avant / après : porte-fenêtre PVC remise en état par Miroiterie Winter"),
+    blocs=[
+      ("Nos interventions",["Réglage de fenêtres et portes-fenêtres PVC, alu et bois","Remplacement de crémone, de poignée et de gâches","Fenêtre oscillo-battante décrochée ou bloquée","Porte-fenêtre bloquée en position ouverte, même la nuit","Transformation d'une fenêtre à la française en oscillo-battante"]),
+      ("Comment ça se passe",["Vous nous appelez ou envoyez une photo de la poignée et de la crémone","Nous vous disons si un réglage suffit : devis immédiat","Nous venons avec la pièce adaptée à votre fenêtre","Réglage ou remplacement de la crémone, essai d'ouverture et de fermeture"]),
+      ("Avant de changer la fenêtre",["Dans la plupart des cas, la fenêtre se répare","Une crémone neuve coûte bien moins cher qu'une fenêtre neuve","Si la fenêtre est trop abîmée, nous vous le disons franchement"]),
+    ],
+    faq=[("Ma fenêtre ne ferme plus, faut-il la changer ?","Rarement. Dans la plupart des cas, un réglage ou une crémone neuve règle le problème pour bien moins cher."),
+         ("Intervenez-vous pour une porte-fenêtre bloquée ouverte ?","Oui, 24h/24 et 7j/7 : une porte-fenêtre qui ne ferme plus est une urgence, nous venons la débloquer et la sécuriser."),
+         ("Trouvez-vous la crémone pour ma fenêtre ?","Oui. Avec une photo de la crémone et ses mesures, nous trouvons une pièce compatible avec votre fenêtre."),
+         ("Comment obtenir un devis ?","Appelez le 07 83 38 68 24 ou envoyez une photo par SMS : nous vous donnons un devis immédiat.")],
+)
+
+TEXTES_DOUCHE = {
+  "rosny-sous-bois":"À Rosny-sous-Bois, notre ville, nous posons parois de douche et pare-baignoire dans les appartements comme dans les pavillons du plateau d'Avron.",
+  "montreuil":"À Montreuil, les salles de bain des appartements rénovés ont souvent des niches hors standard : nous mesurons et posons une paroi faite pour elles.",
+  "noisy-le-sec":"À Noisy-le-Sec, voisine de Rosny-sous-Bois, nous posons parois fixes, portes coulissantes et pare-baignoire en verre trempé.",
+  "villemomble":"À Villemomble, nous posons des parois de douche dans les maisons, de la petite salle d'eau à la douche à l'italienne.",
+  "bondy":"À Bondy, nous posons des parois de douche neuves et remplaçons les parois cassées, pour les particuliers comme pour les bailleurs.",
+  "bagnolet":"À Bagnolet, dans les petites salles de bain d'appartement, une porte coulissante ou une paroi fixe gagne de la place : nous la posons sur mesure.",
+  "fontenay-sous-bois":"À Fontenay-sous-Bois, nous mesurons la douche chez vous et posons une paroi ou un pare-baignoire adapté à votre espace.",
+  "vincennes":"À Vincennes, les salles de bain des immeubles anciens ont rarement des murs droits : nous fabriquons la paroi au millimètre.",
+  "romainville":"À Romainville, nous posons des parois de douche dans les logements neufs comme anciens, transparentes ou dépolies.",
+  "gagny":"À Gagny, nous posons des parois de douche dans les maisons, y compris jusqu'au plafond ou autour d'un banc.",
+  "le-raincy":"Au Raincy, nous posons des parois de douche élégantes qui s'accordent aux salles de bain des maisons anciennes.",
+  "neuilly-plaisance":"À Neuilly-Plaisance, voisine de Rosny-sous-Bois, nous posons parois fixes, battantes ou coulissantes, sur mesure.",
+  "neuilly-sur-marne":"À Neuilly-sur-Marne, nous posons des parois de douche et pare-baignoire dans les pavillons et les résidences.",
+  "le-perreux-sur-marne":"Au Perreux-sur-Marne, nous posons de grandes parois walk-in et des douches à l'italienne vitrées dans les maisons.",
+  "nogent-sur-marne":"À Nogent-sur-Marne, nous prenons les mesures de la niche chez vous avant de faire fabriquer la paroi en verre trempé.",
+  "noisy-le-grand":"À Noisy-le-Grand, nous posons des parois de douche pour les logements, les salles de sport et les locaux professionnels.",
+  "bobigny":"À Bobigny, nous posons des parois de douche et remplaçons les parois cassées, en appartement comme en pavillon.",
+  "paris":"À Paris, les salles de bain sont souvent petites et les murs rarement droits : nous posons des parois sur mesure, surtout dans l'est parisien.",
+}
+TEXTES_VERRIERE = {
+  "rosny-sous-bois":"À Rosny-sous-Bois, beaucoup de pavillons ont une marquise au-dessus de la porte d'entrée : nous remplaçons ses verres en gardant la ferronnerie.",
+  "montreuil":"À Montreuil, les anciens ateliers et les lofts ont de grandes verrières : nous changeons les verres carreau par carreau, sans toucher à la structure.",
+  "noisy-le-sec":"À Noisy-le-Sec, nous remplaçons les verres de marquises et de vérandas des pavillons, en verre feuilleté ou armé.",
+  "villemomble":"À Villemomble, nous remplaçons les verres des marquises et des vérandas des maisons, à l'identique.",
+  "bondy":"À Bondy, nous remplaçons les verres cassés des marquises, vérandas et portes vitrées, pour les particuliers et les bailleurs.",
+  "bagnolet":"À Bagnolet, nous changeons les verres des verrières intérieures et des portes vitrées des immeubles anciens.",
+  "fontenay-sous-bois":"À Fontenay-sous-Bois, nous remplaçons les verres de vérandas et de marquises dans la structure existante.",
+  "vincennes":"À Vincennes, nous remplaçons les verres des verrières et des portes vitrées des immeubles anciens, en respectant leur style.",
+  "romainville":"À Romainville, nous remplaçons les verres de marquises et de verrières, dans les pavillons comme dans les ateliers rénovés.",
+  "gagny":"À Gagny, nous remplaçons les verres des vérandas et des marquises des maisons, sans changer l'armature.",
+  "le-raincy":"Au Raincy, les maisons anciennes ont de belles marquises en fer forgé : nous remplaçons leurs verres à l'identique, cathédrale ou armé.",
+  "neuilly-plaisance":"À Neuilly-Plaisance, voisine de Rosny-sous-Bois, nous remplaçons les verres de marquises et de vérandas.",
+  "neuilly-sur-marne":"À Neuilly-sur-Marne, nous remplaçons les verres des vérandas et des marquises des pavillons.",
+  "le-perreux-sur-marne":"Au Perreux-sur-Marne, les villas ont souvent marquise et véranda : nous changeons les verres abîmés dans la structure d'origine.",
+  "nogent-sur-marne":"À Nogent-sur-Marne, nous remplaçons les verres des marquises et des verrières des maisons des bords de Marne.",
+  "noisy-le-grand":"À Noisy-le-Grand, nous remplaçons les verres de vérandas, de verrières et de toitures vitrées.",
+  "bobigny":"À Bobigny, nous remplaçons les verres de marquises, de vérandas et de portes vitrées d'immeuble.",
+  "paris":"À Paris, nous remplaçons les verres des verrières d'atelier et des portes vitrées des immeubles anciens, surtout dans l'est parisien.",
+}
+TEXTES_SERRURERIE = {
+  "rosny-sous-bois":"À Rosny-sous-Bois, notre ville, nous réglons les fenêtres qui ferment mal et changeons les crémones, souvent dans la journée.",
+  "montreuil":"À Montreuil, nous réglons les fenêtres et portes-fenêtres des immeubles et des maisons de ville, et changeons les crémones usées.",
+  "noisy-le-sec":"À Noisy-le-Sec, voisine de Rosny-sous-Bois, une fenêtre qui force ou ne ferme plus se règle souvent sans la changer.",
+  "villemomble":"À Villemomble, nous remplaçons les crémones des fenêtres et portes-fenêtres PVC des pavillons.",
+  "bondy":"À Bondy, nous débloquons et réglons les fenêtres oscillo-battantes et les portes-fenêtres, pour les particuliers et les bailleurs.",
+  "bagnolet":"À Bagnolet, nous changeons poignées et crémones des fenêtres d'appartement, sans changer la fenêtre.",
+  "fontenay-sous-bois":"À Fontenay-sous-Bois, nous réglons les fenêtres et portes-fenêtres qui frottent ou ferment mal.",
+  "vincennes":"À Vincennes, les fenêtres anciennes en bois se règlent et gardent leur cachet : nous changeons la crémone si besoin.",
+  "romainville":"À Romainville, nous réglons et réparons les fenêtres oscillo-battantes décrochées ou bloquées.",
+  "gagny":"À Gagny, nous remplaçons les crémones des fenêtres et portes-fenêtres des maisons, une seule ou toute la maison.",
+  "le-raincy":"Au Raincy, nous réglons les fenêtres et portes vitrées des maisons anciennes et changeons les crémones usées.",
+  "neuilly-plaisance":"À Neuilly-Plaisance, voisine de Rosny-sous-Bois, nous venons vite régler une fenêtre ou une porte-fenêtre qui ne ferme plus.",
+  "neuilly-sur-marne":"À Neuilly-sur-Marne, nous réglons fenêtres et portes-fenêtres pour les particuliers et les copropriétés.",
+  "le-perreux-sur-marne":"Au Perreux-sur-Marne, nous réglons les grandes portes-fenêtres et baies des maisons, et remplaçons leurs crémones.",
+  "nogent-sur-marne":"À Nogent-sur-Marne, nous changeons crémones et poignées des fenêtres PVC, alu et bois.",
+  "noisy-le-grand":"À Noisy-le-Grand, nous réglons les fenêtres et portes-fenêtres des logements et des bureaux.",
+  "bobigny":"À Bobigny, nous débloquons les portes-fenêtres et remplaçons les crémones cassées, en appartement comme en pavillon.",
+  "paris":"À Paris, nous réglons les fenêtres des appartements et changeons les crémones, surtout dans l'est parisien.",
+}
+
+# Texte court affiché dans l'encart « nos services » des pages villes
+CARTES_SERVICES = {
+  "urgences":"Vitre, vitrine ou double vitrage cassé : mise en sécurité 24h/24 et 7j/7, puis remplacement du verre aux bonnes mesures.",
+  "fenetres":"Fenêtres, portes-fenêtres et baies en PVC ou en aluminium, double vitrage, fabriquées à vos mesures et posées.",
+  "volets":"Volets roulants manuels, électriques ou solaires, sur fenêtres neuves ou existantes, fabriqués sur mesure.",
+  "miroirs":"Miroirs ronds, ovales ou rectangulaires, murs de miroirs et crédences en verre, découpés à vos mesures et posés.",
+  "douches":"Parois de douche fixes, battantes ou coulissantes et pare-baignoire en verre trempé, sur mesure.",
+  "verrieres":"Verres de verrière, de marquise et de véranda remplacés en gardant votre armature existante.",
+  "serrurerie":"Fenêtre qui ferme mal, crémone cassée, porte-fenêtre bloquée : réglage ou crémone neuve, sans changer la fenêtre.",
+  "chatieres":"Chatière posée dans la vitre d'une fenêtre ou d'une porte-fenêtre, en simple ou double vitrage.",
+}
+
+# Ordre d'affichage des services
+SERVICES_POSE = {k: SERVICES_POSE[k] for k in ["urgences","fenetres","volets","miroirs","douches","verrieres","serrurerie","chatieres"]}
