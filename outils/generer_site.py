@@ -514,34 +514,36 @@ CASSE = [
 
 # « Choisissez votre problème » (accueil) : petite scène animée de la réparation + le petit vitrier assis sur le bloc.
 # Demande de Dwinter le 16/12/2026 (inspiration Fixii « Choisis ta panne », dessins et textes originaux).
-SC = "<svg viewBox='0 0 320 200' role='img' aria-label='{a}'>"
+# Scènes plus réalistes (16/12/2026 soir, demande « plus réaliste, comme la fenêtre qui s'ouvre sur Paris ») :
+# HTML + CSS 3D + SVG, animations dans style.css (« Scènes réalistes »).
+PARIS = ("<svg class='sc-paris' viewBox='0 0 400 250' preserveAspectRatio='xMidYMid slice' aria-hidden='true'>"
+  "<defs><linearGradient id='ciel' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#7fa6cf'/><stop offset='.55' stop-color='#f3c99a'/><stop offset='1' stop-color='#f7a76b'/></linearGradient>"
+  "<radialGradient id='soleil'><stop offset='0' stop-color='#fff6d8'/><stop offset='.4' stop-color='#ffd98a' stop-opacity='.9'/><stop offset='1' stop-color='#ffb067' stop-opacity='0'/></radialGradient></defs>"
+  "<rect width='400' height='250' fill='url(#ciel)'/><circle cx='300' cy='150' r='70' fill='url(#soleil)'/>"
+  "<path d='M164 184 L186 132 L192 96 L197 52 L199 26 L201 26 L203 52 L208 96 L214 132 L236 184 L222 184 Q200 146 178 184 Z' fill='#6f6a78'/><path d='M183 132 h34 M189 96 h22 M194 64 h12' stroke='#6f6a78' stroke-width='4'/><path d='M199.3 26 v-10' stroke='#6f6a78' stroke-width='1.5'/><path d='M178 182 q22 -40 44 0z' fill='#f2b98a' opacity='.6'/>"
+  "<path d='M0 190 l20 -8 v-14 l14 -6 14 6 v14 h22 v-20 l16 -8 16 8 v20 h18 v-10 l12 -6 12 6 v10 h30 v-16 l18 -8 18 8 v16 h26 v-12 l12 -6 12 6 v12 h24 v-22 l16 -8 16 8 v22 h20 v-14 l14 -6 14 6 v14 h20 V250 H0z' fill='#8a8597'/>"
+  "<path d='M0 214 h34 v-18 l18 -10 18 10 v18 h26 v-24 l20 -10 20 10 v24 h30 v-14 l14 -8 14 8 v14 h40 v-20 l18 -10 18 10 v20 h28 v-16 l16 -8 16 8 v16 h36 v-22 l18 -10 18 10 v22 h22 V250 H0z' fill='#a39fae'/>"
+  "<g fill='#ffe2a8' opacity='.9'><rect x='40' y='222' width='4' height='6'/><rect x='52' y='222' width='4' height='6'/><rect x='130' y='220' width='4' height='6'/><rect x='250' y='224' width='4' height='6'/><rect x='330' y='220' width='4' height='6'/><rect x='342' y='220' width='4' height='6'/></g>"
+  "<rect y='236' width='400' height='14' fill='#bdb7c4'/></svg>")
+OK = "<span class='sc-ok' aria-hidden='true'><svg viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='#2f9e5b'/><path d='M9 16.5l5 5 9-10' stroke='#fff' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg></span>"
+FISSURE = ("<svg class='sc-fissure' viewBox='0 0 100 140' preserveAspectRatio='none' aria-hidden='true'><g fill='none' stroke='#fff' stroke-width='.9' stroke-linecap='round'>"
+  "<path d='M58 62 L40 30 L34 12'/><path d='M58 62 L80 40 L96 34'/><path d='M58 62 L74 90 L82 120'/><path d='M58 62 L30 78 L6 84'/><path d='M58 62 L54 100 L48 136'/><path d='M58 62 L70 20'/><path d='M40 30 L22 34'/><path d='M74 90 L94 96'/><path d='M30 78 L26 104'/>"
+  "<circle cx='58' cy='62' r='4' stroke-width='1.4'/></g></svg>")
+ECLATS = "".join(f"<i class='sc-eclat e{i}'></i>" for i in range(1, 7))
 SCENES = {
- "vitre": SC.format(a="Une vitre cassée remplacée par une vitre neuve") +
-   "<rect x='0' y='0' width='320' height='200' fill='#f6efe4'/><rect x='0' y='168' width='320' height='32' fill='#e9dcc8'/>"
-   "<rect x='92' y='18' width='136' height='150' rx='4' fill='#fff' stroke='#d8cfc2' stroke-width='3'/>"
-   "<rect x='104' y='30' width='112' height='126' fill='#cfe2f1' class='sc-vieux'/>"
-   "<g class='sc-fissure' stroke='#5f6670' stroke-width='2.2' fill='none' stroke-linecap='round'><path d='M160 92 l-30 -40 M160 92 l40 -30 M160 92 l-12 58 M160 92 l44 30 M160 92 l-50 14'/></g>"
-   "<g class='sc-neuf'><rect x='104' y='30' width='112' height='126' fill='#d6e8f6'/><path d='M114 42 l34 -2 -30 44z' fill='#fff' opacity='.7'/></g>"
-   "<g class='sc-ok'><circle cx='238' cy='26' r='16' fill='#2f9e5b'/><path d='M230 26 l6 6 11 -12' stroke='#fff' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></g></svg>",
- "miroir": SC.format(a="Un miroir sur mesure posé au mur") +
-   "<rect x='0' y='0' width='320' height='200' fill='#f6efe4'/><rect x='0' y='168' width='320' height='32' fill='#e9dcc8'/>"
-   "<rect x='40' y='120' width='240' height='48' rx='4' fill='#fff' stroke='#d8cfc2' stroke-width='2'/><rect x='150' y='128' width='20' height='30' rx='3' fill='#d8cfc2'/>"
-   "<g class='sc-miroir'><ellipse cx='160' cy='66' rx='44' ry='52' fill='#e6edf3' stroke='#c9b48a' stroke-width='4'/><path d='M136 40 l20 -10 M132 58 l34 -26' stroke='#fff' stroke-width='4' stroke-linecap='round'/></g>"
-   "<g class='sc-brille'><path d='M214 30 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z' fill='#e05a14'/></g>"
-   "<g class='sc-ok'><circle cx='238' cy='26' r='16' fill='#2f9e5b'/><path d='M230 26 l6 6 11 -12' stroke='#fff' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></g></svg>",
- "fenetre": SC.format(a="Une fenêtre qui fermait mal, réglée") +
-   "<rect x='0' y='0' width='320' height='200' fill='#f6efe4'/><rect x='0' y='168' width='320' height='32' fill='#e9dcc8'/>"
-   "<rect x='92' y='18' width='136' height='150' rx='4' fill='#fff' stroke='#d8cfc2' stroke-width='3'/>"
-   "<rect x='102' y='28' width='56' height='130' fill='#cfe2f1' stroke='#fff' stroke-width='4'/>"
-   "<g class='sc-vantail'><rect x='162' y='28' width='56' height='130' fill='#cfe2f1' stroke='#fff' stroke-width='4'/></g>"
-   "<g class='sc-poignee'><rect x='164' y='86' width='8' height='26' rx='3' fill='#d4a63a'/></g>"
-   "<g class='sc-ok'><circle cx='238' cy='26' r='16' fill='#2f9e5b'/><path d='M230 26 l6 6 11 -12' stroke='#fff' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></g></svg>",
- "serrure": SC.format(a="Une serrure réparée, la clé tourne") +
-   "<rect x='0' y='0' width='320' height='200' fill='#f6efe4'/><rect x='0' y='168' width='320' height='32' fill='#e9dcc8'/>"
-   "<rect x='96' y='14' width='128' height='154' rx='3' fill='#7a5a43'/><rect x='108' y='26' width='104' height='58' rx='3' fill='#6a4c37'/><rect x='108' y='94' width='104' height='62' rx='3' fill='#6a4c37'/>"
-   "<rect x='192' y='84' width='16' height='34' rx='4' fill='#d4a63a'/><circle cx='200' cy='108' r='3.5' fill='#3a2a1e'/>"
-   "<g class='sc-cle'><rect x='199' y='106' width='30' height='5' rx='2' fill='#c9b48a'/><circle cx='234' cy='108.5' r='8' fill='none' stroke='#c9b48a' stroke-width='5'/></g>"
-   "<g class='sc-ok'><circle cx='238' cy='26' r='16' fill='#2f9e5b'/><path d='M230 26 l6 6 11 -12' stroke='#fff' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></g></svg>",
+ "vitre": ("<div class='sc sc-vitre' role='img' aria-label='Une vitre cassée remplacée par une vitre neuve'>" + PARIS +
+   "<div class='sc-mur'></div><div class='sc-cadre1'><div class='sc-verre sc-vieux'>" + FISSURE + ECLATS + "</div><div class='sc-verre sc-neuf'><b class='sc-reflet'></b></div></div>" + OK + "</div>"),
+ "fenetre": ("<div class='sc sc-fen' role='img' aria-label='Une fenêtre en bois blanc qui s’ouvre sur les toits de Paris'>" + PARIS +
+   "<div class='sc-mur'></div><div class='sc-dormant'><div class='sc-vant g'><div class='sc-carreau'></div><div class='sc-carreau'></div></div>"
+   "<div class='sc-vant d'><div class='sc-carreau'></div><div class='sc-carreau'></div><span class='sc-cremone'></span><span class='sc-poignee'></span></div></div>" + OK + "</div>"),
+ "serrure": ("<div class='sc sc-ser' role='img' aria-label='Une clé qui tourne dans la serrure, la porte s’ouvre'>"
+   "<div class='sc-lumiere'></div><div class='sc-porte'><div class='sc-panneau h'></div><div class='sc-panneau b'></div>"
+   "<div class='sc-plaque'><span class='sc-trou'></span><span class='sc-cle'><i></i></span></div><span class='sc-bec'></span></div>" + OK + "</div>"),
+ "miroir": ("<div class='sc sc-mir' role='img' aria-label='Un miroir sur mesure qui reflète la pièce'>"
+   "<div class='sc-mur2'></div><div class='sc-miroir'><div class='sc-reflet-piece'>"
+   "<svg viewBox='0 0 200 240' preserveAspectRatio='xMidYMid slice' aria-hidden='true'><rect width='200' height='240' fill='#e9e2d6'/><rect x='110' y='30' width='70' height='110' fill='#f7ead2' stroke='#fff' stroke-width='6'/><path d='M145 30 v110 M110 85 h70' stroke='#fff' stroke-width='4'/>"
+   "<rect x='0' y='170' width='200' height='70' fill='#cdbfa9'/><path d='M30 170 q10 -60 -6 -90 M30 170 q14 -50 26 -70 M30 170 q-10 -40 -24 -54' stroke='#4f7d4f' stroke-width='7' fill='none' stroke-linecap='round'/><rect x='14' y='160' width='34' height='34' rx='4' fill='#b86a3c'/>"
+   "<circle cx='76' cy='60' r='14' fill='#fff3d6'/><path d='M76 74 v40' stroke='#8a7a66' stroke-width='3'/></svg></div><b class='sc-eclair'></b></div>" + OK + "</div>"),
 }
 PANNES = [
   ("vitre", "Vitre cassée", None),
