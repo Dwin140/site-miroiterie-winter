@@ -456,3 +456,337 @@ footer .lien-avis{color:#ffb07f}
 @keyframes if-fin{to{opacity:0;visibility:hidden}}
 #intro-fenetre.passe{animation:if-fin .25s ease-in forwards}
 @media (prefers-reduced-motion: reduce){#intro-fenetre{display:none}}
+/* ==========================================================================
+   Style sobre « Anthracite & acier » (choisi par Dwinter le 16/12/2026 :
+   « plus sobre, même univers, les couleurs font enfantin »).
+   Plus de lueurs bleues/violettes ni d'émojis, coins moins ronds,
+   l'orange est gardé pour les boutons d'appel (et les étoiles).
+   ========================================================================== */
+:root{--navy:#23282f;--orange:#d65a1a;--orange-fonce:#b84a12;--acier:#6d7681;--acier-clair:#b9c1cb;
+  --bg:#f1f2f4;--fg:#1c1f24;--muted:#5f6670;--line:#dcdfe4;--surface:#ffffff;
+  --verre:#ffffff;--verre-bord:#dcdfe4;--verre-ombre:none;--halo1:transparent;--halo2:transparent;--entete:rgba(255,255,255,.94);--lien:#1c1f24;
+  --sombre1:#16191e;--sombre2:#23282f;--sombre3:#3a414b;--r:8px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--navy:#16191e;--bg:#111317;--fg:#e9ecef;--muted:#a3aab3;--line:#2c3138;--surface:#1a1d22;
+  --verre:#1a1d22;--verre-bord:#2c3138;--entete:rgba(17,19,23,.94);--lien:#e9ecef;--acier:#9aa3ae;--halo1:transparent;--halo2:transparent}}
+:root[data-theme="dark"]{--navy:#16191e;--bg:#111317;--fg:#e9ecef;--muted:#a3aab3;--line:#2c3138;--surface:#1a1d22;
+  --verre:#1a1d22;--verre-bord:#2c3138;--entete:rgba(17,19,23,.94);--lien:#e9ecef;--acier:#9aa3ae;--halo1:transparent;--halo2:transparent}
+body{background:var(--bg)}
+h2{letter-spacing:-.01em}
+.eyebrow{color:var(--acier);letter-spacing:.14em;font-weight:600;font-size:.78rem}
+
+/* Bandeau anthracite, un seul reflet discret, plus de néon */
+.hero{background:linear-gradient(135deg,var(--sombre1) 0%,var(--sombre2) 50%,var(--sombre3) 100%)}
+.hero::before{left:52%;width:30%;background:linear-gradient(100deg,transparent 0%,rgba(255,255,255,.05) 45%,rgba(255,255,255,.015) 55%,transparent 100%);animation:none}
+.hero::after{height:1px;background:linear-gradient(90deg,transparent,#9aa3ae 50%,transparent);box-shadow:none;animation:none}
+.hero h1{text-transform:none;font-weight:700;letter-spacing:-.01em;text-shadow:none}
+.hero .num{text-shadow:none;font-weight:700}
+.hero .eyebrow,.facts b{color:var(--acier-clair)}
+.facts span{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;border-radius:0;box-shadow:none;padding:2px 22px 2px 0}
+.btn,.appel-fixe{background:var(--orange);box-shadow:none;border-radius:var(--r);font-weight:700}
+.btn-cta{border-radius:var(--r);border:1px solid rgba(255,255,255,.35);background:transparent;box-shadow:none;font-weight:600}
+.btn-cta:hover{background:rgba(255,255,255,.08)}
+
+/* Cartes : blanc plein, trait fin, sans flou ni ombre */
+.services>div,.liste-atouts li,.reviews figure,.faq details,.blocs .bloc,.deux .bloc,.score,.casse-case,.choix-grand,.etape,.grille-prix,.resa-merci,.villes a{background:var(--verre);-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--verre-bord);border-radius:var(--r);box-shadow:none}
+.services>div::before,.casse-case::after{display:none}
+.services .urgent,.casse-case:first-child,.choix-ligne{background:var(--sombre2);color:#fff;border-color:transparent;box-shadow:none}
+.services .urgent h3::before{display:none}
+.services .plus,.lien-fort{color:var(--lien);text-decoration:underline;text-underline-offset:3px}
+.services .urgent .plus{color:#fff}
+.liste-atouts li{border-left:3px solid var(--acier)}
+.villes a:hover{border-color:var(--acier);color:var(--fg)}
+.bloc li::marker,.liste-atouts li::marker,.formule li::marker{color:var(--acier)}
+.faq summary::after{color:var(--acier)}
+
+/* « Montrez-nous la casse » : icônes au trait */
+.casse-etapes span,.etape legend span{background:transparent;color:var(--acier);border:1px solid currentColor;box-shadow:none}
+.casse-case{font-family:var(--body);font-weight:600}
+.casse-ico,.casse-case:first-child .casse-ico{font-size:0;width:44px;height:44px;background:none;box-shadow:none;border-radius:0;animation:none;color:var(--acier)}
+.casse-case:first-child .casse-ico{color:#fff}
+.casse-ico svg,.choix-ico svg{width:100%;height:100%;display:block}
+.choix-ico{width:36px;height:36px;color:var(--acier)}
+.choix-ligne .choix-ico{color:#fff}
+.choix-ligne span:last-child{color:rgba(255,255,255,.8)}
+@media (prefers-reduced-motion:no-preference){.casse-case:hover,.casse-case:active{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.08)}}
+
+/* Réservation */
+.resa-carte{background:linear-gradient(135deg,var(--sombre1),#2c323a);border:1px solid rgba(255,255,255,.1);box-shadow:none;border-radius:var(--r)}
+.resa-prix{background:transparent;box-shadow:none;border:1px solid var(--acier-clair);border-radius:6px;font-weight:700}
+.resa-go{color:var(--acier-clair)}
+.prix-live{background:var(--sombre2);box-shadow:none;border-radius:var(--r)}
+
+/* Photos et vidéos : cadre simple, plus de halo bleu */
+.proof img,.real img,.visuel img,.video video,.dia-vue img{border:0;border-radius:4px;box-shadow:0 12px 30px rgba(0,0,0,.16)}
+
+/* Contact et pied de page anthracite */
+.contact{background:var(--sombre1)}
+.contact::before{display:none}
+.contact .btn{background:var(--orange);color:#fff;box-shadow:none}
+footer{background:#121418}
+footer a:hover,footer .lien-avis{color:var(--acier-clair)}
+
+/* Choix sélectionnés et diaporama : anthracite au lieu de l'orange */
+.choix-verre input:checked+span,.choix-creneau input:checked+span{border-color:var(--fg);box-shadow:0 0 0 1px var(--fg)}
+.jour[aria-checked=true]{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.jour[aria-checked=true] small{color:var(--bg)}
+.choix-creneau:first-child span{color:var(--fg)}
+.photo-zone.ok{border-color:var(--fg)}
+.dia-fleche{background:var(--sombre2);box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.dia-point[aria-current="true"]{background:var(--fg)}
+.grille-prix td,.grille-prix th small,.deplacement b{color:var(--fg)}
+
+/* Variante « Blanc & orange » (demande de Dwinter le 16/12/2026 au soir) : même base sobre,
+   bandeau blanc, l'orange devient la couleur de la marque (boutons, traits, blocs forts). */
+:root{--orange:#e05a14;--bg:#ffffff;--surface:#ffffff;--verre:#ffffff;--verre-bord:#ebe7e2;--line:#ebe7e2;--fg:#1c1f24;--muted:#5f6670;--acier:#e05a14;--acier-clair:#e05a14;
+  --hero-fond:#ffffff;--hero-texte:#1c1f24;--hero-doux:#4d545e;--hero-trait:#ebe7e2;--pied-fond:#ffffff;--pied-texte:#5f6670;--pied-titre:#1c1f24}
+.eyebrow{color:var(--orange)}
+.hero{background:var(--hero-fond);color:var(--hero-texte);border-bottom:1px solid var(--hero-trait)}
+.hero::before{display:none}
+.hero::after{height:3px;background:var(--orange)}
+.hero h1,.hero .num{color:var(--hero-texte)}
+.hero p{color:var(--hero-doux)}
+.hero .eyebrow,.facts b{color:var(--orange)}
+.facts span{color:var(--hero-texte)}
+.btn-cta{color:var(--hero-texte);border:1px solid var(--hero-texte)}
+.btn-cta:hover{background:rgba(224,90,20,.06)}
+.services .urgent,.casse-case:first-child,.choix-ligne,.prix-live{background:var(--orange);color:#fff}
+.casse-ico{color:var(--orange)}
+.choix-ico{color:var(--orange)}
+.liste-atouts li{border-left-color:var(--orange)}
+.casse-etapes span,.etape legend span{color:var(--orange)}
+.resa-carte{background:#fff;color:var(--fg);border:2px solid var(--orange)}
+.resa-prix{background:var(--orange);border:0;color:#fff}
+.resa-txt span{opacity:1;color:var(--muted)}
+.resa-go{color:var(--orange)}
+.dia-fleche{background:var(--orange)}
+.dia-point[aria-current="true"]{background:var(--orange)}
+.contact{background:var(--orange)}
+.contact .btn{background:#fff;color:var(--orange)}
+footer{background:var(--pied-fond);color:var(--pied-texte);border-top:3px solid var(--orange)}
+footer .ftitre,footer .reseaux a{color:var(--pied-titre)}
+footer a:hover,footer .lien-avis{color:var(--orange)}
+
+/* Petit vitrier qui se balade (mascotte, 16/12/2026) : voir la fin de site.js */
+.mv{position:fixed;left:0;bottom:12px;z-index:31;width:84px;pointer-events:none;will-change:transform}
+@media (min-width:760px){.mv{width:104px}}
+.mv-perso{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.mv-perso svg{display:block;width:100%;height:auto;overflow:visible}
+.mv.gauche .mv-perso svg{transform:scaleX(-1)}
+.mv-jambe,.mv-bras{transform-box:fill-box}
+.mv-jg,.mv-jd{transform-origin:50% 0}
+.mv-bras{transform-origin:100% 100%}
+@keyframes mv-pas{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
+@keyframes mv-saut{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes mv-coucou{0%,100%{transform:rotate(0)}25%,75%{transform:rotate(-28deg)}50%{transform:rotate(12deg)}}
+.mv.marche .mv-jg{animation:mv-pas .5s ease-in-out infinite}
+.mv.marche .mv-jd{animation:mv-pas .5s ease-in-out infinite reverse}
+.mv.marche .mv-perso{animation:mv-saut .25s ease-in-out infinite}
+.mv.coucou .mv-bras{animation:mv-coucou .8s ease-in-out 2}
+.mv-ferme{position:absolute;top:-6px;right:-10px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:15px;line-height:1;padding:0;cursor:pointer;pointer-events:auto;opacity:0;transition:opacity .2s}
+.mv:hover .mv-ferme,.mv.parle .mv-ferme,.mv.pose .mv-ferme{opacity:1}
+.mv-bulle{position:absolute;bottom:100%;left:0;margin-bottom:6px;width:max-content;max-width:min(240px,70vw);background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:.88rem;font-weight:600;line-height:1.3;box-shadow:0 8px 22px rgba(0,0,0,.14);pointer-events:auto}
+.mv-bulle::after{content:"";position:absolute;left:24px;top:100%;border:7px solid transparent;border-top-color:var(--surface)}
+.mv-bulle[hidden]{display:none}
+.mv-tel{display:block;margin-top:2px;color:var(--orange);font-family:var(--display);font-weight:800;text-decoration:none;white-space:nowrap}
+@media print{.mv{display:none}}
+.mv.bulle-d .mv-bulle{left:auto;right:0}
+.mv.bulle-d .mv-bulle::after{left:auto;right:24px}
+
+/* Toujours sur fond blanc, même si le téléphone est en mode sombre (demande de Dwinter, 16/12/2026) */
+:root{color-scheme:light}
+.hero{background:#ffffff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--navy:#23282f;--bg:#ffffff;--surface:#ffffff;--verre:#ffffff;--verre-bord:#ebe7e2;--line:#ebe7e2;--fg:#1c1f24;--muted:#5f6670;--entete:rgba(255,255,255,.96);--lien:#1c1f24;--acier:#e05a14;color-scheme:light}
+  :root:not([data-theme="light"]) header.top nav a,:root:not([data-theme="light"]) header.top a.tel{color:var(--fg)}
+  :root:not([data-theme="light"]) header.top .logo img{content:normal}
+  :root:not([data-theme="light"]) section.fond{background:var(--surface)}
+  :root:not([data-theme="light"]) .bloc a{color:var(--lien)}}
+:root[data-theme="dark"]{--navy:#23282f;--bg:#ffffff;--surface:#ffffff;--verre:#ffffff;--verre-bord:#ebe7e2;--line:#ebe7e2;--fg:#1c1f24;--muted:#5f6670;--entete:rgba(255,255,255,.96);--lien:#1c1f24;--acier:#e05a14;color-scheme:light}
+
+/* Fond beige (demande de Dwinter le 16/12/2026, 21h) : les cartes restent blanches pour ressortir */
+:root{--bg:#f4ede2;--hero-fond:#f4ede2;--pied-fond:#efe6d8;--line:#e4d9c8;--verre-bord:#e4d9c8;--hero-trait:#e4d9c8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#f4ede2;--hero-fond:#f4ede2;--pied-fond:#efe6d8;--line:#e4d9c8;--verre-bord:#e4d9c8;--hero-trait:#e4d9c8}}
+:root[data-theme="dark"]{--bg:#f4ede2;--hero-fond:#f4ede2;--pied-fond:#efe6d8;--line:#e4d9c8;--verre-bord:#e4d9c8;--hero-trait:#e4d9c8}
+.hero{background:var(--hero-fond)}
+section.fond{background:#faf6f0}
+header.top{background:rgba(250,246,240,.96)}
+
+/* ---------- « Choisissez votre problème » : scène animée + petit vitrier assis (16/12/2026) ---------- */
+.panne .wrap{gap:18px}
+.panne-carte{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px;margin-top:64px;box-shadow:0 14px 34px rgba(80,55,20,.08)}
+.panne-vitrier{position:absolute;left:10px;top:-78px;width:78px;z-index:2;transform-origin:50% 100%}
+.panne-vitrier .mv-svg{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.panne-vitrier svg,.parcours-vitrier svg{display:block;width:100%;height:auto;overflow:visible}
+.panne-bulle{position:absolute;left:86px;top:12px;white-space:nowrap;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:700;color:var(--orange);box-shadow:0 6px 16px rgba(0,0,0,.08)}
+.panne-scenes{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:#f6efe4}
+.panne-scene{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.panne-scene.actif{opacity:1}
+.panne-scene svg{width:100%;height:100%;display:block}
+.panne-onglets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.panne-onglet{display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font:inherit;font-size:.82rem;font-weight:600;color:var(--fg);cursor:pointer}
+.panne-onglet .casse-ico{width:28px;height:28px}
+.panne-onglet.actif{border-color:var(--orange);background:#fff;box-shadow:0 0 0 2px rgba(224,90,20,.18);color:var(--orange)}
+.panne-liens .panne-lien{display:none;justify-content:center;width:100%;font-size:1.05rem}
+.panne-liens .panne-lien.actif{display:flex}
+@media (min-width:760px){.panne-carte{grid-template-columns:1.3fr 1fr;align-items:center;padding:18px}.panne-scenes{grid-row:1/4}.panne-vitrier{width:96px;top:-96px}.panne-bulle{left:104px;top:18px}}
+
+/* Déroulé de chaque réparation (4,4 s), rejoué à chaque choix */
+.sc-neuf,.sc-ok,.sc-brille{opacity:0}
+.sc-fissure path{stroke-dasharray:80;stroke-dashoffset:80}
+@media (prefers-reduced-motion:no-preference){
+  .joue .sc-fissure path{animation:sc-trace .7s ease-out .2s forwards}
+  .joue .sc-neuf{animation:sc-pose 1s cubic-bezier(.2,.8,.2,1) 1.4s forwards}
+  .joue .sc-ok{transform-box:fill-box;transform-origin:center;animation:sc-ok .5s cubic-bezier(.3,1.6,.5,1) 2.6s forwards}
+  .joue .sc-miroir{animation:sc-tombe 1.1s cubic-bezier(.2,.9,.3,1.2) .2s both}
+  .joue .sc-brille{transform-box:fill-box;transform-origin:center;animation:sc-brille 1.2s ease-out 1.4s forwards}
+  .joue .sc-vantail{transform-box:fill-box;transform-origin:100% 50%;animation:sc-coince .5s ease-in-out .2s 2,sc-ferme .6s ease-out 1.6s forwards}
+  .joue .sc-poignee{transform-box:fill-box;transform-origin:50% 15%;animation:sc-tourne .6s ease-out 1.1s forwards}
+  .joue .sc-cle{transform-box:fill-box;transform-origin:0% 50%;animation:sc-entre .6s ease-out .2s both,sc-tour .7s ease-in-out 1s forwards}
+  .joue .sc-ok,.joue .sc-neuf{will-change:opacity}
+}
+@media (prefers-reduced-motion:reduce){.sc-neuf,.sc-ok{opacity:1}}
+@keyframes sc-trace{to{stroke-dashoffset:0}}
+@keyframes sc-pose{0%{opacity:0;transform:translateY(-60px)}100%{opacity:1;transform:none}}
+@keyframes sc-ok{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes sc-tombe{0%{transform:translateY(-140px)}100%{transform:none}}
+@keyframes sc-brille{0%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}100%{opacity:1;transform:scale(1) rotate(90deg)}}
+@keyframes sc-coince{0%,100%{transform:none}30%{transform:rotate(-2deg)}70%{transform:rotate(2deg)}}
+@keyframes sc-tourne{to{transform:rotate(-90deg)}}
+@keyframes sc-ferme{0%{filter:none}100%{filter:brightness(1.06)}}
+@keyframes sc-entre{0%{transform:translateX(40px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes sc-tour{to{transform:rotate(-180deg) scaleY(.6)}}
+.panne-vitrier.coucou{animation:pv-saute .5s ease-out}
+@keyframes pv-saute{0%,100%{transform:none}40%{transform:translateY(-12px) rotate(-4deg)}}
+
+/* ---------- « Comment ça marche » : ligne des étapes, le petit vitrier descend avec le défilement ---------- */
+.parcours-corps{position:relative;padding-left:58px}
+.parcours-ligne{position:absolute;left:22px;top:0;bottom:0;width:4px;border-radius:2px;background:var(--line)}
+.parcours-rempli{position:absolute;left:0;top:0;width:100%;height:0;background:var(--orange);border-radius:2px}
+.parcours-vitrier{position:absolute;left:-26px;top:0;width:56px;will-change:transform;transition:transform .12s linear}
+.parcours-vitrier.marche .mv-jg{animation:mv-pas .35s ease-in-out infinite}
+.parcours-vitrier.marche .mv-jd{animation:mv-pas .35s ease-in-out infinite reverse}
+.parcours-etapes{list-style:none;margin:0;padding:0;display:grid;gap:34px}
+.et{display:grid;gap:6px}
+.et-scene{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;max-width:520px}
+.et-scene svg{display:block;width:100%;height:auto}
+.et-badge{position:absolute;left:50%;top:50%;display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:10px;padding:8px 12px;font-size:.85rem;font-weight:700;box-shadow:0 8px 22px rgba(0,0,0,.14);transform:translate(-50%,-50%) scale(.6);opacity:0;transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.et-badge i{width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.et:last-child .et-badge i{background:#2f9e5b}
+.et.allume .et-badge{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.et-num{font-family:var(--display);font-weight:800;font-size:1.8rem;color:var(--orange);line-height:1;margin-top:6px}
+.et h3{font-size:1.25rem}
+.et p:last-child{color:var(--muted);max-width:52ch}
+.et-scene,.et h3,.et p{opacity:.35;transition:opacity .4s}
+.et.allume .et-scene,.et.allume h3,.et.allume p{opacity:1}
+@media (prefers-reduced-motion:no-preference){.et.allume .et-vitesse{animation:et-vite .6s linear infinite}}
+@keyframes et-vite{0%{transform:translateX(0)}100%{transform:translateX(-10px)}}
+@media (min-width:760px){.parcours-etapes{grid-template-columns:1fr;gap:44px}.et{grid-template-columns:minmax(0,420px) 1fr;column-gap:32px;align-items:center}.et-scene{grid-row:1/4}.parcours-vitrier{width:64px;left:-30px}}
+/* Le petit vitrier qui se promène s'efface quand celui d'un bloc est à l'écran */
+.mv{transition:opacity .3s}
+.mv-ailleurs .mv{opacity:0;pointer-events:none}
+.mv-ailleurs .mv *{pointer-events:none}
+@media (min-width:760px){
+  .panne-carte{grid-template-rows:1fr auto auto 1fr;row-gap:12px}
+  .panne-scenes{grid-row:1/5;grid-column:1}.panne-onglets{grid-row:2;grid-column:2}.panne-liens{grid-row:3;grid-column:2}
+  .et{grid-template-rows:1fr auto auto auto 1fr;row-gap:6px}
+  .et-scene{grid-row:1/6;grid-column:1}.et-num{grid-row:2;grid-column:2}.et h3{grid-row:3;grid-column:2}.et p:last-child{grid-row:4;grid-column:2}
+}
+
+/* ---------- Scènes réalistes de « Choisissez votre problème » (16/12/2026 soir) ---------- */
+.sc{position:absolute;inset:0;overflow:hidden;perspective:900px;background:#efe6d8}
+.sc-paris{position:absolute;left:30%;right:30%;top:10%;bottom:12%;width:40%;height:78%}
+.sc-mur{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,#f3ece1 0%,#e6dccb 100%);
+  -webkit-mask:linear-gradient(#000,#000) top/100% 10% no-repeat,linear-gradient(#000,#000) bottom/100% 12% no-repeat,linear-gradient(#000,#000) left/30% 100% no-repeat,linear-gradient(#000,#000) right/30% 100% no-repeat;
+  mask:linear-gradient(#000,#000) top/100% 10% no-repeat,linear-gradient(#000,#000) bottom/100% 12% no-repeat,linear-gradient(#000,#000) left/30% 100% no-repeat,linear-gradient(#000,#000) right/30% 100% no-repeat}
+.sc::after{content:"";position:absolute;left:24%;right:24%;bottom:7%;height:6%;background:linear-gradient(#fff,#e9e2d6);border-radius:2px;box-shadow:0 6px 10px rgba(80,60,30,.18)}
+.sc-ser::after,.sc-mir::after{display:none}
+.sc-ok{position:absolute;right:6%;top:8%;width:12%;max-width:52px;opacity:0;z-index:5;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.sc-ok svg{display:block;width:100%;height:auto}
+/* Fenêtre bois blanc (comme l'ouverture du site) */
+.sc-dormant,.sc-cadre1{position:absolute;left:28%;right:28%;top:8%;bottom:10%;border:clamp(6px,2.2vw,11px) solid #fbfaf7;border-radius:3px;box-shadow:0 10px 24px rgba(70,50,20,.22),inset 0 0 0 1px #e3dccf;display:flex;transform-style:preserve-3d}
+.sc-vant{position:relative;flex:1;display:grid;grid-template-rows:1fr 1fr;gap:clamp(4px,1.4vw,7px);padding:clamp(4px,1.4vw,7px);background:linear-gradient(90deg,#f7f5ef,#fff 50%,#efece4);box-shadow:inset 0 0 0 1px #e3dccf;transform-style:preserve-3d;backface-visibility:hidden}
+.sc-vant.g{transform-origin:0 50%}.sc-vant.d{transform-origin:100% 50%}
+.sc-carreau{background:linear-gradient(125deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.08) 35%,rgba(255,255,255,0) 55%,rgba(255,255,255,.22) 75%,rgba(255,255,255,0) 100%),rgba(190,215,235,.35);box-shadow:inset 0 0 0 1px rgba(150,170,190,.5)}
+.sc-cremone{position:absolute;left:4px;top:8%;bottom:8%;width:3px;border-radius:2px;background:linear-gradient(90deg,#b8862b,#f2d27a,#b8862b)}
+.sc-poignee{position:absolute;left:1px;top:46%;width:7px;height:20%;border-radius:4px;background:linear-gradient(90deg,#9c6f1f,#f5d98a 45%,#b8862b);transform-origin:50% 12%;box-shadow:0 2px 4px rgba(0,0,0,.25)}
+/* Vitre cassée */
+.sc-cadre1{display:block;padding:0}
+.sc-verre{position:absolute;inset:0}
+.sc-vieux{background:linear-gradient(125deg,rgba(255,255,255,.5),rgba(255,255,255,.05) 40%,rgba(255,255,255,.2) 70%,rgba(255,255,255,0)),rgba(190,215,235,.4)}
+.sc-fissure{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 0 1px rgba(60,80,100,.8))}
+.sc-eclat{position:absolute;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(190,215,235,.55));box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);opacity:0}
+.e1{left:30%;top:20%;width:30%;height:28%;clip-path:polygon(0 30%,80% 0,100% 100%)}
+.e2{left:55%;top:25%;width:35%;height:30%;clip-path:polygon(0 100%,40% 0,100% 40%)}
+.e3{left:20%;top:45%;width:35%;height:30%;clip-path:polygon(100% 0,0 40%,60% 100%)}
+.e4{left:55%;top:48%;width:30%;height:35%;clip-path:polygon(0 0,100% 30%,40% 100%)}
+.e5{left:40%;top:65%;width:25%;height:30%;clip-path:polygon(50% 0,100% 100%,0 80%)}
+.e6{left:10%;top:15%;width:22%;height:25%;clip-path:polygon(100% 50%,0 0,30% 100%)}
+.sc-neuf{opacity:0;background:linear-gradient(125deg,rgba(255,255,255,.6),rgba(255,255,255,.06) 40%,rgba(255,255,255,.2) 70%,rgba(255,255,255,0)),rgba(190,215,235,.3);overflow:hidden}
+.sc-reflet{position:absolute;top:-20%;bottom:-20%;left:-60%;width:35%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg)}
+/* Serrure */
+.sc-ser{background:#2a2420}
+.sc-lumiere{position:absolute;left:30%;top:6%;bottom:0;width:40%;background:radial-gradient(80% 60% at 30% 50%,#fff3d0,#f3c27e 60%,#c98a4a)}
+.sc-porte{position:absolute;left:30%;top:6%;bottom:0;width:40%;transform-origin:0 50%;background:linear-gradient(90deg,#6a4630,#8a5c3d 40%,#7a5034 70%,#5e3e2a);box-shadow:inset -4px 0 8px rgba(0,0,0,.25);transform-style:preserve-3d}
+.sc-panneau{position:absolute;left:12%;right:12%;border-radius:3px;box-shadow:inset 2px 2px 4px rgba(0,0,0,.35),inset -2px -2px 3px rgba(255,220,180,.18)}
+.sc-panneau.h{top:7%;height:36%}.sc-panneau.b{top:50%;height:40%}
+.sc-plaque{position:absolute;right:7%;top:42%;width:16%;height:22%;border-radius:6px;background:linear-gradient(135deg,#f6dc8e,#c49434 50%,#e9c56c);box-shadow:0 3px 6px rgba(0,0,0,.35)}
+.sc-trou{position:absolute;left:50%;top:55%;width:22%;height:30%;transform:translate(-50%,-50%);background:#1d1510;border-radius:50% 50% 20% 20%}
+.sc-cle{position:absolute;left:50%;top:55%;width:260%;height:16%;transform-origin:0 50%;transform:translate(0,-50%);opacity:0}
+.sc-cle i{position:absolute;inset:0;background:linear-gradient(#f2d98f,#b88a2c);border-radius:2px}
+.sc-cle i::after{content:"";position:absolute;right:-30%;top:50%;width:40%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;border:clamp(3px,1vw,5px) solid #d6aa45;box-sizing:border-box}
+.sc-bec{position:absolute;right:-4%;top:52%;width:8%;height:5%;background:linear-gradient(#d9d9d9,#9a9a9a);border-radius:1px;opacity:1}
+/* Miroir */
+.sc-mir{background:linear-gradient(#efe6d8,#e3d7c3)}
+.sc-mur2{position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 2px,transparent 2px 22px)}
+.sc-miroir{position:absolute;left:50%;top:8%;height:84%;aspect-ratio:5/6;transform:translateX(-50%);border-radius:50%;overflow:hidden;border:clamp(5px,1.6vw,8px) solid #c9a54f;box-shadow:0 0 0 2px #9c7a2c,0 14px 30px rgba(70,50,20,.3)}
+.sc-reflet-piece{position:absolute;inset:-8%}
+.sc-reflet-piece svg{width:100%;height:100%;display:block;filter:saturate(.9) brightness(1.04)}
+.sc-miroir::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,0) 45%,rgba(200,220,235,.18));pointer-events:none}
+.sc-eclair{position:absolute;top:-30%;bottom:-30%;left:-70%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.9),transparent);transform:skewX(-18deg);z-index:2}
+
+@media (prefers-reduced-motion:no-preference){
+  .joue .sc-fen .sc-poignee{animation:r-poignee .5s ease-in-out .4s forwards}
+  .joue .sc-fen .sc-vant.g{animation:r-g 1.3s cubic-bezier(.4,0,.2,1) 1.1s forwards}
+  .joue .sc-fen .sc-vant.d{animation:r-d 1.3s cubic-bezier(.4,0,.2,1) 1.1s forwards}
+  .joue .sc-fen .sc-paris{animation:r-zoom 4s ease-out forwards}
+  .joue .sc-fen .sc-ok{animation:r-ok .5s cubic-bezier(.3,1.6,.5,1) 2.5s forwards}
+
+  .joue .sc-vitre .sc-fissure path{stroke-dasharray:120;stroke-dashoffset:120;animation:r-trace .35s ease-out .3s forwards}
+  .joue .sc-vitre .sc-fissure circle{opacity:0;animation:r-app .1s .3s forwards}
+  .joue .sc-vitre .sc-eclat{animation:r-tombe 1s cubic-bezier(.5,0,.9,.6) 1.1s forwards}
+  .joue .sc-vitre .e2{animation-delay:1.2s}.joue .sc-vitre .e3{animation-delay:1.15s}.joue .sc-vitre .e4{animation-delay:1.3s}.joue .sc-vitre .e5{animation-delay:1.25s}.joue .sc-vitre .e6{animation-delay:1.18s}
+  .joue .sc-vitre .sc-vieux{animation:r-vide .2s linear 1.15s forwards}
+  .joue .sc-vitre .sc-neuf{animation:r-pose .9s cubic-bezier(.2,.8,.2,1) 2.3s both}
+  .joue .sc-vitre .sc-reflet{animation:r-reflet 1s ease-in-out 3.2s forwards}
+  .joue .sc-vitre .sc-ok{animation:r-ok .5s cubic-bezier(.3,1.6,.5,1) 3.4s forwards}
+
+  .joue .sc-ser .sc-cle{animation:r-cle-entre .7s ease-out .3s forwards,r-cle-tourne .6s ease-in-out 1.1s forwards}
+  .joue .sc-ser .sc-bec{animation:r-bec .3s ease-in 1.6s forwards}
+  .joue .sc-ser .sc-porte{animation:r-porte 1.2s cubic-bezier(.4,0,.2,1) 2s forwards}
+  .joue .sc-ser .sc-ok{animation:r-ok .5s cubic-bezier(.3,1.6,.5,1) 2.9s forwards}
+
+  .joue .sc-mir .sc-miroir{animation:r-miroir .9s cubic-bezier(.2,.9,.3,1.15) .1s both}
+  .joue .sc-mir .sc-reflet-piece{animation:r-parallaxe 4s ease-in-out .8s forwards}
+  .joue .sc-mir .sc-eclair{animation:r-reflet 1.1s ease-in-out 1.3s forwards}
+  .joue .sc-mir .sc-ok{animation:r-ok .5s cubic-bezier(.3,1.6,.5,1) 2.4s forwards}
+}
+@media (prefers-reduced-motion:reduce){.sc-ok{opacity:1}.sc-fen .sc-vant.g{transform:rotateY(-70deg)}.sc-fen .sc-vant.d{transform:rotateY(70deg)}.sc-vitre .sc-fissure{display:none}.sc-vitre .sc-neuf{opacity:1}}
+@keyframes r-poignee{to{transform:rotate(-90deg)}}
+@keyframes r-g{to{transform:rotateY(-72deg)}}
+@keyframes r-d{to{transform:rotateY(72deg)}}
+@keyframes r-zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+@keyframes r-ok{0%{opacity:0;transform:scale(.2)}100%{opacity:1;transform:scale(1)}}
+@keyframes r-trace{to{stroke-dashoffset:0}}
+@keyframes r-app{to{opacity:1}}
+@keyframes r-tombe{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(160%) rotate(38deg)}}
+@keyframes r-vide{to{opacity:0}}
+@keyframes r-pose{0%{opacity:0;transform:translateY(-110%)}100%{opacity:1;transform:none}}
+@keyframes r-reflet{to{left:130%}}
+@keyframes r-cle-entre{0%{opacity:0;transform:translate(60%,-50%)}100%{opacity:1;transform:translate(0,-50%)}}
+@keyframes r-cle-tourne{from{transform:translate(0,-50%) scaleY(1)}to{transform:translate(0,-50%) scaleY(-.25)}}
+@keyframes r-bec{to{transform:translateX(-100%);opacity:0}}
+@keyframes r-porte{to{transform:rotateY(-38deg)}}
+@keyframes r-miroir{0%{opacity:0;transform:translateX(-50%) translateY(-18%) scale(.92)}100%{opacity:1;transform:translateX(-50%)}}
+@keyframes r-parallaxe{0%{transform:translateX(4%)}100%{transform:translateX(-4%)}}
+.panne-scene .sc-paris{left:0;top:0;width:100%;height:100%}
+.sc-cle{width:150%}
+.sc-ser .sc-bec{display:none}
