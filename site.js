@@ -36,8 +36,6 @@
    Il marche sur la barre « Appeler » (téléphone) ou en bas de l'écran (ordinateur),
    s'arrête, fait coucou et parle. Un toucher : il montre le numéro. « × » : il part pour la visite. */
 (function(){
-  if(location.pathname.indexOf('/reservation-vitre')===0) return;
-  try{ if(sessionStorage.getItem('mw-vitrier-parti')) return; }catch(e){}
   var calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var svg = '<svg viewBox="0 0 200 220" aria-hidden="true">'
    +'<ellipse cx="100" cy="212" rx="50" ry="6" fill="#000" opacity=".12"/>'
@@ -49,10 +47,12 @@
    +'<g class="mv-yeux"><circle cx="89" cy="72" r="5.5" fill="#1c1f24"/><circle cx="111" cy="72" r="5.5" fill="#1c1f24"/><circle cx="91" cy="70" r="1.8" fill="#fff"/><circle cx="113" cy="70" r="1.8" fill="#fff"/></g>'
    +'<path d="M90 87 q10 8 20 0" stroke="#1c1f24" stroke-width="4" fill="none" stroke-linecap="round"/>'
    +'<path d="M64 62 q36 -42 72 0 z" fill="#f4f4f4"/><rect x="60" y="58" width="80" height="9" rx="4.5" fill="#d9d9d9"/>'
-   +'<g transform="rotate(8 157 125)"><rect x="130" y="72" width="54" height="104" rx="3" fill="#cfe2f1" fill-opacity=".92" stroke="#9fb6c9" stroke-width="2"/><path d="M141 85 l15 -2 -13 22z" fill="#fff" opacity=".7"/></g>'
-   +'<path d="M126 132 l18 -6" stroke="#8d5a3b" stroke-width="12" stroke-linecap="round"/>'
-   +'<circle cx="150" cy="125" r="10" fill="#5f6670"/><rect x="143" y="112" width="18" height="6" rx="3" fill="#e05a14"/>'
+   +'<path d="M126 122 q20 8 20 32" stroke="#8d5a3b" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="146" cy="156" r="8" fill="#8d5a3b"/>'
    +'</svg>';
+  window.MV_SVG = svg;
+  document.querySelectorAll('.mv-svg').forEach(function(n){ n.innerHTML = svg; });
+  if(location.pathname.indexOf('/reservation-vitre')===0) return;
+  try{ if(sessionStorage.getItem('mw-vitrier-parti')) return; }catch(e){}
   var phrases = ['Vitre cassée ? Appelez-moi !','Une photo par SMS, et on vous dit le prix.','On intervient 24h/24, 7 jours sur 7.','Miroir, fenêtre, serrure : on s’en occupe.'];
   var el = document.createElement('div');
   el.className = 'mv'; el.setAttribute('role','complementary'); el.setAttribute('aria-label','Petit vitrier');
@@ -105,4 +105,73 @@
   if(calme){ x = 8; el.style.transform = 'translateX(8px)'; el.classList.add('pose'); return; }
   el.style.transform = 'translateX(-120px)';
   setTimeout(function(){ marcher(16, function(){ coucou(); dire(phrases[0], 5000); n = 1; minuterie = setTimeout(balade, 7000); }); }, document.getElementById('intro-fenetre') ? 3200 : 1500);
+})();
+
+/* « Choisissez votre problème » et « Comment ça marche » (accueil, 16/12/2026) */
+(function(){
+  var calme = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 1. Scènes de réparation : changent toutes les 5 s jusqu'au premier choix du visiteur
+  var carte = document.querySelector('.panne-carte');
+  if(carte){
+    var cles = ['vitre','miroir','fenetre','serrure'], i = 0, auto = null;
+    function montre(k){
+      carte.querySelectorAll('[data-panne]').forEach(function(n){
+        var on = n.getAttribute('data-panne') === k;
+        n.classList.toggle('actif', on);
+        if(n.classList.contains('panne-onglet')) n.setAttribute('aria-pressed', on ? 'true' : 'false');
+        if(on && n.classList.contains('panne-scene')){ n.classList.remove('joue'); void n.offsetWidth; n.classList.add('joue'); }
+      });
+    }
+    carte.querySelectorAll('.panne-onglet').forEach(function(b){
+      b.addEventListener('click', function(){ clearInterval(auto); auto = null; montre(b.getAttribute('data-panne')); });
+    });
+    var bulle = carte.querySelector('.panne-bulle'), perso = carte.querySelector('.panne-vitrier');
+    var mots = ['Touchez un problème !','Une photo suffit.','On s’en occupe.','Touchez-moi'];
+    var m = 0;
+    carte.querySelector('.panne-vitrier .mv-svg').addEventListener('click', function(){
+      perso.classList.remove('coucou'); void perso.offsetWidth; perso.classList.add('coucou');
+      bulle.textContent = mots[m++ % mots.length];
+      clearInterval(auto); auto = null; i = (cles.indexOf(carte.querySelector('.panne-onglet.actif').getAttribute('data-panne')) + 1) % 4; montre(cles[i]);
+    });
+    montre('vitre');
+    if(!calme && 'IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){
+        if(e.isIntersecting && auto === null && !carte.dataset.choisi){ auto = setInterval(function(){ i = (i + 1) % 4; montre(cles[i]); }, 5000); }
+        else if(!e.isIntersecting && auto){ clearInterval(auto); auto = null; }
+      }); }).observe(carte);
+      carte.querySelectorAll('.panne-onglet').forEach(function(b){ b.addEventListener('click', function(){ carte.dataset.choisi = '1'; }); });
+    }
+  }
+  // 2. Le petit vitrier descend la ligne des étapes avec le défilement
+  var corps = document.querySelector('.parcours-corps');
+  if(corps){
+    var ligne = corps.querySelector('.parcours-ligne'), rempli = corps.querySelector('.parcours-rempli'), pv = corps.querySelector('.parcours-vitrier');
+    var etapes = [].slice.call(corps.querySelectorAll('.et'));
+    var prev = 0, enCours = false;
+    function maj(){
+      enCours = false;
+      var r = corps.getBoundingClientRect(), h = window.innerHeight;
+      var p = (h * 0.6 - r.top) / Math.max(1, r.height - 40);
+      p = Math.max(0, Math.min(1, p));
+      var y = p * Math.max(0, ligne.offsetHeight - pv.offsetHeight);
+      pv.style.transform = 'translateY(' + y + 'px)';
+      rempli.style.height = (p * 100) + '%';
+      pv.classList.toggle('marche', Math.abs(p - prev) > 0.001 && p > 0 && p < 1);
+      clearTimeout(pv._t); pv._t = setTimeout(function(){ pv.classList.remove('marche'); }, 180);
+      prev = p;
+      etapes.forEach(function(et){ var er = et.getBoundingClientRect(); et.classList.toggle('allume', er.top < h * 0.72); });
+    }
+    if(calme){ etapes.forEach(function(et){ et.classList.add('allume'); }); }
+    else { window.addEventListener('scroll', function(){ if(!enCours){ enCours = true; requestAnimationFrame(maj); } }, {passive:true}); window.addEventListener('resize', maj); maj(); }
+  }
+  // 3. Le petit vitrier qui se balade se cache quand celui d'un bloc est à l'écran (un seul à la fois)
+  var dedans = document.querySelectorAll('.panne-vitrier, .parcours-corps');
+  if(dedans.length && 'IntersectionObserver' in window){
+    var vus = new Set();
+    var obs = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting) vus.add(e.target); else vus.delete(e.target); });
+      document.documentElement.classList.toggle('mv-ailleurs', vus.size > 0);
+    }, {threshold:0.15});
+    dedans.forEach(function(n){ obs.observe(n); });
+  }
 })();
