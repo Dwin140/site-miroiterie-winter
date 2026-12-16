@@ -502,3 +502,40 @@ footer a:hover,footer .lien-avis{color:var(--acier-clair)}
 .dia-fleche{background:var(--sombre2);box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .dia-point[aria-current="true"]{background:var(--fg)}
 .grille-prix td,.grille-prix th small,.deplacement b{color:var(--fg)}
+
+/* Variante « Blanc & orange » (demande de Dwinter le 16/12/2026 au soir) : même base sobre,
+   bandeau blanc, l'orange devient la couleur de la marque (boutons, traits, blocs forts). */
+:root{--orange:#e05a14;--bg:#ffffff;--surface:#ffffff;--verre:#ffffff;--verre-bord:#ebe7e2;--line:#ebe7e2;--fg:#1c1f24;--muted:#5f6670;--acier:#e05a14;--acier-clair:#e05a14;
+  --hero-fond:linear-gradient(180deg,#ffffff 0%,#fbf7f3 100%);--hero-texte:#1c1f24;--hero-doux:#4d545e;--hero-trait:#ebe7e2;--pied-fond:#faf8f5;--pied-texte:#5f6670;--pied-titre:#1c1f24}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121417;--surface:#1b1e22;--verre:#1b1e22;--verre-bord:#2c3138;--line:#2c3138;--fg:#ecedef;--muted:#a3aab3;
+  --hero-fond:linear-gradient(180deg,#16191e,#1b1e22);--hero-texte:#ffffff;--hero-doux:#c3c8cf;--hero-trait:#2c3138;--pied-fond:#0f1113;--pied-texte:#a3aab3;--pied-titre:#ffffff}}
+:root[data-theme="dark"]{--bg:#121417;--surface:#1b1e22;--verre:#1b1e22;--verre-bord:#2c3138;--line:#2c3138;--fg:#ecedef;--muted:#a3aab3;
+  --hero-fond:linear-gradient(180deg,#16191e,#1b1e22);--hero-texte:#ffffff;--hero-doux:#c3c8cf;--hero-trait:#2c3138;--pied-fond:#0f1113;--pied-texte:#a3aab3;--pied-titre:#ffffff}
+.eyebrow{color:var(--orange)}
+.hero{background:var(--hero-fond);color:var(--hero-texte);border-bottom:1px solid var(--hero-trait)}
+.hero::before{display:none}
+.hero::after{height:3px;background:var(--orange)}
+.hero h1,.hero .num{color:var(--hero-texte)}
+.hero p{color:var(--hero-doux)}
+.hero .eyebrow,.facts b{color:var(--orange)}
+.facts span{color:var(--hero-texte)}
+.btn-cta{color:var(--hero-texte);border:1px solid var(--hero-texte)}
+.btn-cta:hover{background:rgba(224,90,20,.06)}
+.services .urgent,.casse-case:first-child,.choix-ligne,.prix-live{background:var(--orange);color:#fff}
+.casse-ico{color:var(--orange)}
+.choix-ico{color:var(--orange)}
+.liste-atouts li{border-left-color:var(--orange)}
+.casse-etapes span,.etape legend span{color:var(--orange)}
+.resa-carte{background:#fff;color:var(--fg);border:2px solid var(--orange)}
+.resa-prix{background:var(--orange);border:0;color:#fff}
+.resa-txt span{opacity:1;color:var(--muted)}
+.resa-go{color:var(--orange)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .resa-carte{background:var(--surface)}}
+:root[data-theme="dark"] .resa-carte{background:var(--surface)}
+.dia-fleche{background:var(--orange)}
+.dia-point[aria-current="true"]{background:var(--orange)}
+.contact{background:var(--orange)}
+.contact .btn{background:#fff;color:var(--orange)}
+footer{background:var(--pied-fond);color:var(--pied-texte);border-top:3px solid var(--orange)}
+footer .ftitre,footer .reseaux a{color:var(--pied-titre)}
+footer a:hover,footer .lien-avis{color:var(--orange)}
