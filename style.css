@@ -569,3 +569,11 @@ footer a:hover,footer .lien-avis{color:var(--orange)}
   :root:not([data-theme="light"]) section.fond{background:var(--surface)}
   :root:not([data-theme="light"]) .bloc a{color:var(--lien)}}
 :root[data-theme="dark"]{--navy:#23282f;--bg:#ffffff;--surface:#ffffff;--verre:#ffffff;--verre-bord:#ebe7e2;--line:#ebe7e2;--fg:#1c1f24;--muted:#5f6670;--entete:rgba(255,255,255,.96);--lien:#1c1f24;--acier:#e05a14;color-scheme:light}
+
+/* Fond beige (demande de Dwinter le 16/12/2026, 21h) : les cartes restent blanches pour ressortir */
+:root{--bg:#f4ede2;--hero-fond:#f4ede2;--pied-fond:#efe6d8;--line:#e4d9c8;--verre-bord:#e4d9c8;--hero-trait:#e4d9c8}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#f4ede2;--hero-fond:#f4ede2;--pied-fond:#efe6d8;--line:#e4d9c8;--verre-bord:#e4d9c8;--hero-trait:#e4d9c8}}
+:root[data-theme="dark"]{--bg:#f4ede2;--hero-fond:#f4ede2;--pied-fond:#efe6d8;--line:#e4d9c8;--verre-bord:#e4d9c8;--hero-trait:#e4d9c8}
+.hero{background:var(--hero-fond)}
+section.fond{background:#faf6f0}
+header.top{background:rgba(250,246,240,.96)}
