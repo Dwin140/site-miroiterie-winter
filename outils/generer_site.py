@@ -337,14 +337,15 @@ def tete(titre, desc, chemin, ld=(), robots="index,follow", og_image="/images/av
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap"></noscript>
 <link rel="stylesheet" href="/style.css">
 {"".join(jsonld(x) for x in ld)}
 </head>
 <body>
 <a class="sauter" href="#contenu">Aller au contenu</a>
 <header class="top"><div class="wrap">
-  <a href="/" class="logo"><img src="/images/logo-entete.png" alt="Miroiterie Winter, vitrier serrurier" width="271" height="177"></a>
+  <a href="/" class="logo"><picture><source srcset="/images/logo-entete.webp" type="image/webp"><img src="/images/logo-entete.png" alt="Miroiterie Winter, vitrier serrurier" width="271" height="177"></picture></a>
   <nav aria-label="Menu principal"><a href="/#services">Services</a><a href="/#avis">Avis</a><a href="/#zone">Zone</a><a href="/#faq">FAQ</a><a href="/#contact">Contact</a></nav>
   <a class="tel" href="{TEL_LIEN}">{ICON_TEL}<span>{TEL}</span></a>
 </div></header>
@@ -465,7 +466,17 @@ def bloc_videos(page, fond=False):
 '''
 
 def img(nom, alt, lazy=True):
-    return f'<img src="/images/{nom}.jpg" alt="{e(alt)}" width="800" height="1000"{" loading=\"lazy\"" if lazy else ""} decoding="async">'
+    # WebP (plus léger) pour les navigateurs qui le lisent, JPG en secours (outil « PageSpeed », 16/12/2026)
+    jpg, webp = os.path.join(OUT, "images", nom + ".jpg"), os.path.join(OUT, "images", nom + ".webp")
+    if os.path.exists(jpg) and (not os.path.exists(webp) or os.path.getmtime(webp) < os.path.getmtime(jpg)):
+        try:
+            from PIL import Image
+            Image.open(jpg).convert("RGB").save(webp, "WEBP", quality=78, method=6)
+        except Exception:
+            pass
+    if not os.path.exists(webp):
+        return f'<img src="/images/{nom}.jpg" alt="{e(alt)}" width="800" height="1000"{" loading=\"lazy\"" if lazy else ""} decoding="async">'
+    return f'<picture><source srcset="/images/{nom}.webp" type="image/webp"><img src="/images/{nom}.jpg" alt="{e(alt)}" width="800" height="1000"{" loading=\"lazy\"" if lazy else ""} decoding="async"></picture>'
 
 def nom_page(contenu, chemin):
     """Nom lisible de la page, tiré du <title> (ex. « Vitrier Chelles (77500) »)."""
@@ -690,7 +701,7 @@ def diaporama(S, d=None, label="Nos vitres remplacées, avant / après", prefixe
     """Diaporama qui défile tout seul (site.js), glissable au doigt."""
     d = d or S.get("diaporama")
     if not d: return ""
-    vues = "".join(f'<figure class="dia-vue" role="group" aria-roledescription="diapositive" aria-label="{k+1} sur {len(d)}">{img(f, prefixe + t + ". " + x, lazy=premier_lazy or k > 0)}<figcaption><b>{e(t)}</b><span>{e(x)}</span></figcaption></figure>' for k,(f,t,x) in enumerate(d))
+    vues = "".join(f'<figure class="dia-vue" aria-label="{k+1} sur {len(d)}">{img(f, prefixe + t + ". " + x, lazy=premier_lazy or k > 0)}<figcaption><b>{e(t)}</b><span>{e(x)}</span></figcaption></figure>' for k,(f,t,x) in enumerate(d))
     points = "".join(f'<button type="button" class="dia-point" aria-label="Voir la photo {k+1}"></button>' for k in range(len(d)))
     return f'''<div class="diaporama" aria-roledescription="carrousel" aria-label="{e(label)}">
   <div class="dia-piste">{vues}</div>{"" if len(d) < 2 else f'''
@@ -1164,4 +1175,29 @@ page_404()
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{DOMAINE}{p}</loc><lastmod>{DATE}</lastmod><priority>{pr}</priority></url>\n" for p,pr in PAGES) + "</urlset>\n"
 open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAINE}/sitemap.xml\n")
+# llms.txt : fiche courte lue par les assistants IA (ChatGPT, Claude, Gemini) pour citer l'entreprise (16/12/2026)
+open(os.path.join(OUT, "llms.txt"), "w").write(f"""# Miroiterie Winter
+
+> Vitrier, miroitier et serrurier à Rosny-sous-Bois (93). Intervient dans toute l'Île-de-France, 24h/24 et 7j/7 pour les urgences. Devis immédiat. Note Google : {NOTE}/5 ({NB_AVIS} avis).
+
+Contact : 07 83 38 68 24 · miroiterie.winter@gmail.com · 141 rue du Général Leclerc, 93110 Rosny-sous-Bois.
+
+## Services
+- [Urgence vitre cassée]({DOMAINE}/vitrier-urgence/) : remplacement de simple et double vitrage, mise en sécurité.
+- [Remplacement de vitre sur rendez-vous, devis en ligne]({DOMAINE}/reservation-vitre/)
+- [Miroir sur mesure]({DOMAINE}/miroir-sur-mesure/)
+- [Paroi de douche]({DOMAINE}/paroi-de-douche/)
+- [Verrière et marquise (remplacement des verres)]({DOMAINE}/verriere-marquise/)
+- [Pose de fenêtres]({DOMAINE}/pose-de-fenetres/)
+- [Pose de volets roulants]({DOMAINE}/pose-de-volets-roulants/)
+- [Serrurerie, crémone]({DOMAINE}/serrurerie-cremone/)
+- [Pose de chatière dans une vitre]({DOMAINE}/pose-de-chatiere/)
+
+## Zone
+{", ".join(ZONE)}, et toute l'Île-de-France (93, 94, 75, 92, 91, 77, 95, 78).
+
+## Pages utiles
+- [Accueil]({DOMAINE}/)
+- [Plan du site (sitemap)]({DOMAINE}/sitemap.xml)
+""")
 print(len(PAGES), "pages indexables")
