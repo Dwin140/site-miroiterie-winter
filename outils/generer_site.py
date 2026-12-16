@@ -561,7 +561,6 @@ def bloc_casse():
     return f'''<section class="casse panne"><div class="wrap">
   <div><p class="eyebrow">Choisissez votre problème</p><h2>Une photo, et on vous dit le prix.</h2></div>
   <div class="panne-carte">
-    <div class="panne-vitrier"><button type="button" class="mv-svg" aria-label="Le petit vitrier"></button><span class="panne-bulle">Touchez-moi</span></div>
     <div class="panne-scenes">{scenes}</div>
     <div class="panne-onglets" role="group" aria-label="Votre problème">{onglets}</div>
     <div class="panne-liens">{liens}</div>
@@ -588,7 +587,7 @@ def bloc_parcours():
     </li>''' for i, (badge, titre, txt, svg) in enumerate(ETAPES))
     return f'''<section class="parcours"><div class="wrap">
   <div><p class="eyebrow">Comment ça marche</p><h2>De votre photo à la vitre posée</h2></div>
-  <div class="parcours-corps"><div class="parcours-ligne" aria-hidden="true"><span class="parcours-rempli"></span><span class="parcours-vitrier mv-svg"></span></div>
+  <div class="parcours-corps"><div class="parcours-ligne" aria-hidden="true"><span class="parcours-rempli"></span></div>
   <ol class="parcours-etapes">{li}</ol></div>
 </div></section>
 '''
