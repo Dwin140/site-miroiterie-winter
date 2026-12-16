@@ -758,3 +758,6 @@ header.top{background:rgba(250,246,240,.96)}
 .panne-scene .sc-paris{left:0;top:0;width:100%;height:100%}
 .sc-cle{width:150%}
 .sc-ser .sc-bec{display:none}
+
+/* Petit vitrier retiré du site le 16/12/2026 (demande de Dwinter) : plus de place réservée au-dessus du bloc */
+.panne-carte{margin-top:8px}
