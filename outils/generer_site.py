@@ -332,7 +332,7 @@ def tete(titre, desc, chemin, ld=(), robots="index,follow", og_image="/images/av
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{DOMAINE}{og_image}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#16325f">
+<meta name="theme-color" content="#23282f">
 <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -414,18 +414,18 @@ def mail_devis(classe="btn-cta"):
     """Bouton e-mail pour demander un devis (demande de Dwinter 03/12/2026, même usage que le SMS)."""
     from urllib.parse import quote
     corps = "Bonjour,\n\nJe voudrais un devis.\nMa ville :\nCe qu'il faut faire :\nMesures approximatives :\n\nJe joins les photos (le verre ou l'élément, et l'accès).\n\nMon téléphone :\n"
-    return f'<a class="{classe}" href="mailto:{MAIL}?subject={quote("Demande de devis")}&body={quote(corps)}"><span aria-hidden="true">✉️</span> Devis par e-mail</a>'
+    return f'<a class="{classe}" href="mailto:{MAIL}?subject={quote("Demande de devis")}&body={quote(corps)}">Devis par e-mail</a>'
 
 def bouton_cta(cta):
     """Deuxième bouton du bandeau (demande de Dwinter 03/12/2026) : devis en ligne avec prix pour la vitrerie / casse,
     demande de devis sur mesure par SMS (photo + mesures, sans prix) pour les autres services."""
     from urllib.parse import quote
     if cta == "resa":
-        return '<a class="btn-cta" href="/reservation-vitre/"><span aria-hidden="true">🧮</span> Vitre cassée : devis en ligne, dès 170\u00a0€</a>'
+        return '<a class="btn-cta" href="/reservation-vitre/">Vitre cassée : devis en ligne, dès 170\u00a0€</a>'
     if cta == "marquise":  # demande de Dwinter du 04/12/2026 : devis en ligne aussi pour les marquises et verrières (verre simple)
-        return '<a class="btn-cta" href="/reservation-vitre/?verre=marquise"><span aria-hidden="true">🧮</span> Marquise, verrière : devis en ligne</a>' + bouton_cta("devis")
+        return '<a class="btn-cta" href="/reservation-vitre/?verre=marquise">Marquise, verrière : devis en ligne</a>' + bouton_cta("devis")
     if cta == "devis":
-        return (f'<a class="btn-cta" href="{SMS_LIEN}?&body={quote("Bonjour, je voudrais un devis sur mesure. Voici la photo et les mesures :")}"><span aria-hidden="true">📷</span> Devis par SMS : photo + mesures</a>'
+        return (f'<a class="btn-cta" href="{SMS_LIEN}?&body={quote("Bonjour, je voudrais un devis sur mesure. Voici la photo et les mesures :")}">Devis par SMS : photo + mesures</a>'
                 + mail_devis())
     return ""
 
@@ -506,19 +506,90 @@ def ecrire(chemin, contenu):
 
 # Petit jeu « Montrez-nous la casse » (accueil, demande de Dwinter 03/12/2026) : chaque case ouvre un SMS prérempli
 CASSE = [
-  ("💥", "Vitre cassée", "Bonjour, j'ai une vitre cassée. Voici la photo :"),
-  ("🪞", "Miroir", "Bonjour, je voudrais un miroir sur mesure. Voici la photo et les mesures :"),
-  ("🪟", "Fenêtre ou volet", "Bonjour, j'ai un problème de fenêtre ou de volet. Voici la photo :"),
-  ("🔑", "Serrure", "Bonjour, j'ai un problème de serrure ou de crémone. Voici la photo :"),
+  ("<svg viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='8' y='6' width='32' height='36' rx='1'/><path d='M24 22l-9-9M24 22l11-6M24 22l-4 14M24 22l13 9M24 22l-14 5'/></svg>", "Vitre cassée", "Bonjour, j'ai une vitre cassée. Voici la photo :"),
+  ("<svg viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><ellipse cx='24' cy='22' rx='12' ry='16'/><path d='M18 14l6-4M17 21l10-8M24 38v6M18 44h12'/></svg>", "Miroir", "Bonjour, je voudrais un miroir sur mesure. Voici la photo et les mesures :"),
+  ("<svg viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='8' y='6' width='32' height='36' rx='1'/><path d='M24 6v36M8 24h32M28 22v4'/></svg>", "Fenêtre ou volet", "Bonjour, j'ai un problème de fenêtre ou de volet. Voici la photo :"),
+  ("<svg viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='12' y='20' width='24' height='20' rx='2'/><path d='M17 20v-6a7 7 0 0114 0v6M24 28v5'/></svg>", "Serrure", "Bonjour, j'ai un problème de serrure ou de crémone. Voici la photo :"),
 ]
+
+# « Choisissez votre problème » (accueil) : petite scène animée de la réparation + le petit vitrier assis sur le bloc.
+# Demande de Dwinter le 16/12/2026 (inspiration Fixii « Choisis ta panne », dessins et textes originaux).
+# Scènes plus réalistes (16/12/2026 soir, demande « plus réaliste, comme la fenêtre qui s'ouvre sur Paris ») :
+# HTML + CSS 3D + SVG, animations dans style.css (« Scènes réalistes »).
+PARIS = ("<svg class='sc-paris' viewBox='0 0 400 250' preserveAspectRatio='xMidYMid slice' aria-hidden='true'>"
+  "<defs><linearGradient id='ciel' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#7fa6cf'/><stop offset='.55' stop-color='#f3c99a'/><stop offset='1' stop-color='#f7a76b'/></linearGradient>"
+  "<radialGradient id='soleil'><stop offset='0' stop-color='#fff6d8'/><stop offset='.4' stop-color='#ffd98a' stop-opacity='.9'/><stop offset='1' stop-color='#ffb067' stop-opacity='0'/></radialGradient></defs>"
+  "<rect width='400' height='250' fill='url(#ciel)'/><circle cx='300' cy='150' r='70' fill='url(#soleil)'/>"
+  "<path d='M164 184 L186 132 L192 96 L197 52 L199 26 L201 26 L203 52 L208 96 L214 132 L236 184 L222 184 Q200 146 178 184 Z' fill='#6f6a78'/><path d='M183 132 h34 M189 96 h22 M194 64 h12' stroke='#6f6a78' stroke-width='4'/><path d='M199.3 26 v-10' stroke='#6f6a78' stroke-width='1.5'/><path d='M178 182 q22 -40 44 0z' fill='#f2b98a' opacity='.6'/>"
+  "<path d='M0 190 l20 -8 v-14 l14 -6 14 6 v14 h22 v-20 l16 -8 16 8 v20 h18 v-10 l12 -6 12 6 v10 h30 v-16 l18 -8 18 8 v16 h26 v-12 l12 -6 12 6 v12 h24 v-22 l16 -8 16 8 v22 h20 v-14 l14 -6 14 6 v14 h20 V250 H0z' fill='#8a8597'/>"
+  "<path d='M0 214 h34 v-18 l18 -10 18 10 v18 h26 v-24 l20 -10 20 10 v24 h30 v-14 l14 -8 14 8 v14 h40 v-20 l18 -10 18 10 v20 h28 v-16 l16 -8 16 8 v16 h36 v-22 l18 -10 18 10 v22 h22 V250 H0z' fill='#a39fae'/>"
+  "<g fill='#ffe2a8' opacity='.9'><rect x='40' y='222' width='4' height='6'/><rect x='52' y='222' width='4' height='6'/><rect x='130' y='220' width='4' height='6'/><rect x='250' y='224' width='4' height='6'/><rect x='330' y='220' width='4' height='6'/><rect x='342' y='220' width='4' height='6'/></g>"
+  "<rect y='236' width='400' height='14' fill='#bdb7c4'/></svg>")
+OK = "<span class='sc-ok' aria-hidden='true'><svg viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='#2f9e5b'/><path d='M9 16.5l5 5 9-10' stroke='#fff' stroke-width='3.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg></span>"
+FISSURE = ("<svg class='sc-fissure' viewBox='0 0 100 140' preserveAspectRatio='none' aria-hidden='true'><g fill='none' stroke='#fff' stroke-width='.9' stroke-linecap='round'>"
+  "<path d='M58 62 L40 30 L34 12'/><path d='M58 62 L80 40 L96 34'/><path d='M58 62 L74 90 L82 120'/><path d='M58 62 L30 78 L6 84'/><path d='M58 62 L54 100 L48 136'/><path d='M58 62 L70 20'/><path d='M40 30 L22 34'/><path d='M74 90 L94 96'/><path d='M30 78 L26 104'/>"
+  "<circle cx='58' cy='62' r='4' stroke-width='1.4'/></g></svg>")
+ECLATS = "".join(f"<i class='sc-eclat e{i}'></i>" for i in range(1, 7))
+SCENES = {
+ "vitre": ("<div class='sc sc-vitre' role='img' aria-label='Une vitre cassée remplacée par une vitre neuve'>" + PARIS +
+   "<div class='sc-mur'></div><div class='sc-cadre1'><div class='sc-verre sc-vieux'>" + FISSURE + ECLATS + "</div><div class='sc-verre sc-neuf'><b class='sc-reflet'></b></div></div>" + OK + "</div>"),
+ "fenetre": ("<div class='sc sc-fen' role='img' aria-label='Une fenêtre en bois blanc qui s’ouvre sur les toits de Paris'>" + PARIS +
+   "<div class='sc-mur'></div><div class='sc-dormant'><div class='sc-vant g'><div class='sc-carreau'></div><div class='sc-carreau'></div></div>"
+   "<div class='sc-vant d'><div class='sc-carreau'></div><div class='sc-carreau'></div><span class='sc-cremone'></span><span class='sc-poignee'></span></div></div>" + OK + "</div>"),
+ "serrure": ("<div class='sc sc-ser' role='img' aria-label='Une clé qui tourne dans la serrure, la porte s’ouvre'>"
+   "<div class='sc-lumiere'></div><div class='sc-porte'><div class='sc-panneau h'></div><div class='sc-panneau b'></div>"
+   "<div class='sc-plaque'><span class='sc-trou'></span><span class='sc-cle'><i></i></span></div><span class='sc-bec'></span></div>" + OK + "</div>"),
+ "miroir": ("<div class='sc sc-mir' role='img' aria-label='Un miroir sur mesure qui reflète la pièce'>"
+   "<div class='sc-mur2'></div><div class='sc-miroir'><div class='sc-reflet-piece'>"
+   "<svg viewBox='0 0 200 240' preserveAspectRatio='xMidYMid slice' aria-hidden='true'><rect width='200' height='240' fill='#e9e2d6'/><rect x='110' y='30' width='70' height='110' fill='#f7ead2' stroke='#fff' stroke-width='6'/><path d='M145 30 v110 M110 85 h70' stroke='#fff' stroke-width='4'/>"
+   "<rect x='0' y='170' width='200' height='70' fill='#cdbfa9'/><path d='M30 170 q10 -60 -6 -90 M30 170 q14 -50 26 -70 M30 170 q-10 -40 -24 -54' stroke='#4f7d4f' stroke-width='7' fill='none' stroke-linecap='round'/><rect x='14' y='160' width='34' height='34' rx='4' fill='#b86a3c'/>"
+   "<circle cx='76' cy='60' r='14' fill='#fff3d6'/><path d='M76 74 v40' stroke='#8a7a66' stroke-width='3'/></svg></div><b class='sc-eclair'></b></div>" + OK + "</div>"),
+}
+PANNES = [
+  ("vitre", "Vitre cassée", None),
+  ("miroir", "Miroir", "Bonjour, je voudrais un miroir sur mesure. Voici la photo et les mesures :"),
+  ("fenetre", "Fenêtre", "Bonjour, j'ai un problème de fenêtre ou de volet. Voici la photo :"),
+  ("serrure", "Serrure", "Bonjour, j'ai un problème de serrure ou de crémone. Voici la photo :"),
+]
+ICO = {"vitre": CASSE[0][0], "miroir": CASSE[1][0], "fenetre": CASSE[2][0], "serrure": CASSE[3][0]}
 
 def bloc_casse():
     from urllib.parse import quote
-    cases = "".join(f'<a class="casse-case" href="{"/reservation-vitre/" if t == "Vitre cassée" else SMS_LIEN + "?&body=" + quote(m)}"><span class="casse-ico" aria-hidden="true">{i}</span><b>{e(t)}</b>{"<small>Devis en ligne</small>" if t == "Vitre cassée" else ""}</a>' for i,t,m in CASSE)
-    return f'''<section class="casse"><div class="wrap">
-  <div><p class="eyebrow">Montrez-nous la casse</p><h2>Une photo, et on vous dit le prix.</h2></div>
-  <ol class="casse-etapes"><li><span>1</span>Touchez votre problème</li><li><span>2</span>Envoyez la photo par SMS</li><li><span>3</span>Devis immédiat</li></ol>
-  <div class="casse-grille">{cases}</div>
+    scenes = "".join(f'<div class="panne-scene{" actif" if i == 0 else ""}" data-panne="{k}">{SCENES[k]}</div>' for i, (k, t, m) in enumerate(PANNES))
+    onglets = "".join(f'<button type="button" class="panne-onglet{" actif" if i == 0 else ""}" data-panne="{k}" aria-pressed="{"true" if i == 0 else "false"}"><span class="casse-ico" aria-hidden="true">{ICO[k]}</span>{e(t)}</button>' for i, (k, t, m) in enumerate(PANNES))
+    liens = "".join(f'<a class="btn panne-lien{" actif" if i == 0 else ""}" data-panne="{k}" href="{"/reservation-vitre/" if m is None else SMS_LIEN + "?&body=" + quote(m)}">{"Vitre cassée : devis en ligne" if m is None else "Envoyer la photo par SMS"}</a>' for i, (k, t, m) in enumerate(PANNES))
+    return f'''<section class="casse panne"><div class="wrap">
+  <div><p class="eyebrow">Choisissez votre problème</p><h2>Une photo, et on vous dit le prix.</h2></div>
+  <div class="panne-carte">
+    <div class="panne-vitrier"><button type="button" class="mv-svg" aria-label="Le petit vitrier"></button><span class="panne-bulle">Touchez-moi</span></div>
+    <div class="panne-scenes">{scenes}</div>
+    <div class="panne-onglets" role="group" aria-label="Votre problème">{onglets}</div>
+    <div class="panne-liens">{liens}</div>
+  </div>
+</div></section>
+'''
+
+# « Comment ça marche » (accueil) : 4 étapes sur une ligne, le petit vitrier descend avec le défilement.
+ETAPES = [
+  ("Photo reçue", "Vous envoyez une photo", "Par SMS au 07&nbsp;83&nbsp;38&nbsp;68&nbsp;24, ou en ligne pour une vitre cassée.",
+   "<rect x='120' y='20' width='80' height='140' rx='12' fill='#1c1f24'/><rect x='127' y='34' width='66' height='108' rx='4' fill='#cfe2f1'/><path d='M135 120 l18 -26 14 18 10 -12 16 20z' fill='#7aa7c7'/><circle cx='176' cy='56' r='7' fill='#e05a14'/>"),
+  ("Devis envoyé", "Devis immédiat", "Nous vous répondons avec le prix, sans attendre.",
+   "<rect x='112' y='22' width='96' height='132' rx='6' fill='#fff' stroke='#d8cfc2' stroke-width='3'/><path d='M126 48 h60 M126 66 h68 M126 84 h50' stroke='#d8cfc2' stroke-width='6' stroke-linecap='round'/><rect x='126' y='108' width='60' height='24' rx='5' fill='#e05a14'/><text x='156' y='125' text-anchor='middle' font-family='Arial' font-weight='700' font-size='14' fill='#fff'>PRIX</text>"),
+  ("En route", "On intervient", "Nous venons chez vous, 24h/24 et 7j/7 pour les urgences.",
+   "<rect x='70' y='70' width='130' height='64' rx='8' fill='#e05a14'/><path d='M200 88 h34 l22 22 v24 h-56z' fill='#e05a14'/><path d='M208 94 h22 l14 14 h-36z' fill='#cfe2f1'/><rect x='84' y='84' width='70' height='18' rx='3' fill='#fff' opacity='.9'/><circle cx='104' cy='138' r='13' fill='#1c1f24'/><circle cx='224' cy='138' r='13' fill='#1c1f24'/><circle cx='104' cy='138' r='5' fill='#ccc'/><circle cx='224' cy='138' r='5' fill='#ccc'/><path d='M40 96 h20 M30 112 h28 M44 128 h16' stroke='#d8cfc2' stroke-width='5' stroke-linecap='round' class='et-vitesse'/>"),
+  ("Terminé", "C'est réparé", "Travail propre : protection des lieux et débris emportés.",
+   "<rect x='110' y='18' width='100' height='132' rx='4' fill='#fff' stroke='#d8cfc2' stroke-width='3'/><rect x='120' y='28' width='80' height='112' fill='#d6e8f6'/><path d='M128 40 l26 -2 -22 34z' fill='#fff' opacity='.7'/><circle cx='206' cy='30' r='17' fill='#2f9e5b'/><path d='M198 30 l6 6 11 -12' stroke='#fff' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/>"),
+]
+
+def bloc_parcours():
+    li = "".join(f'''<li class="et">
+      <div class="et-scene"><svg viewBox="0 0 320 170" aria-hidden="true"><rect width="320" height="170" fill="#f6efe4"/>{svg}</svg><span class="et-badge"><i></i>{e(badge)}</span></div>
+      <p class="et-num">{i+1:02d}</p><h3>{e(titre)}</h3><p>{txt}</p>
+    </li>''' for i, (badge, titre, txt, svg) in enumerate(ETAPES))
+    return f'''<section class="parcours"><div class="wrap">
+  <div><p class="eyebrow">Comment ça marche</p><h2>De votre photo à la vitre posée</h2></div>
+  <div class="parcours-corps"><div class="parcours-ligne" aria-hidden="true"><span class="parcours-rempli"></span><span class="parcours-vitrier mv-svg"></span></div>
+  <ol class="parcours-etapes">{li}</ol></div>
 </div></section>
 '''
 
@@ -536,7 +607,7 @@ def page_accueil():
   <div><p class="eyebrow">Nos services</p><h2>Verre, miroir, fenêtres et serrurerie</h2></div>
   {cartes_services()}
 </div></section>
-<section class="fond"><div class="wrap">
+{bloc_parcours()}<section class="fond"><div class="wrap">
   <div class="proof">
     {img("avant-apres-vitre-cassee-nuit","Avant et après le remplacement d'une vitre cassée par Miroiterie Winter")}
     <div class="txt">
@@ -930,8 +1001,8 @@ def page_reservation():
     from urllib.parse import quote
     sms = SMS_LIEN + "?&body=" + quote("Bonjour, j'ai un verre à remplacer. Voici la photo et les mesures :")
     grille = f'''<div class="deux-choix">
-  <a class="choix-grand choix-ligne" href="#resa"><span class="choix-ico" aria-hidden="true">🧮</span><b>Faire mon devis en ligne</b><span>Le prix s'affiche tout de suite. Vous choisissez votre créneau.</span></a>
-  <a class="choix-grand" href="{sms}"><span class="choix-ico" aria-hidden="true">💬</span><b>Envoyer une photo par SMS</b><span>Envoyez la photo et les mesures, nous vous répondons avec le prix.</span></a>
+  <a class="choix-grand choix-ligne" href="#resa"><span class="choix-ico" aria-hidden="true"><svg viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='11' y='5' width='26' height='38' rx='2'/><rect x='16' y='10' width='16' height='8'/><path d='M17 25h2M23 25h2M29 25h2M17 31h2M23 31h2M29 31h2M17 37h2M23 37h2M29 37h2'/></svg></span><b>Faire mon devis en ligne</b><span>Le prix s'affiche tout de suite. Vous choisissez votre créneau.</span></a>
+  <a class="choix-grand" href="{sms}"><span class="choix-ico" aria-hidden="true"><svg viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 10h32v22H22l-9 7v-7H8z'/><path d='M15 19h18M15 25h12'/></svg></span><b>Envoyer une photo par SMS</b><span>Envoyez la photo et les mesures, nous vous répondons avec le prix.</span></a>
 </div>
 <p class="aide centre">Dès {RESA["minimum"]}\u00a0€ tout compris : verre, pose et déplacement. Vous préférez l'e-mail ? {mail_devis("lien-mail")}. Ou appelez le <a href="{TEL_LIEN}">{TEL}</a>.</p>'''
     data = json.dumps({"prix":{k:p for k,_n,_d,p in RESA["verres"]},"m2_min":RESA["m2_min"],"taux":RESA["taux"],"forfait":RESA["forfait"],"min":RESA["minimum"],"deux":RESA["deux_a"],"max":RESA["max_cote"],"acompte":RESA["acompte"],"seuil":RESA["acompte_seuil"],"dep":RESA["deplacement_km"],"haut":RESA["hauteur"],"arc":RESA["arrondi"],"trou":RESA["trou"],"marge":RESA["marge_marquise"],"demi":RESA["demi_journee"],"jour":RESA["journee"]}, ensure_ascii=False)
@@ -988,8 +1059,8 @@ def page_reservation():
 
   <fieldset class="etape"><legend><span>4</span> Les photos (obligatoires)</legend>
     <div class="photos">
-      <label class="photo-zone"><input type="file" name="photo_verre" id="photo" accept="image/*" required><span class="photo-btn">📷 Photo du verre</span><small>La vitre en entier, avec le cadre</small><img id="apercu-photo" alt="" hidden></label>
-      <label class="photo-zone"><input type="file" name="photo_acces" id="photo_acces" accept="image/*" required><span class="photo-btn">🪜 Photo de l'accès</span><small>Escalier, couloir, ou la fenêtre vue de loin</small><img id="apercu-photo_acces" alt="" hidden></label>
+      <label class="photo-zone"><input type="file" name="photo_verre" id="photo" accept="image/*" required><span class="photo-btn">Photo du verre</span><small>La vitre en entier, avec le cadre</small><img id="apercu-photo" alt="" hidden></label>
+      <label class="photo-zone"><input type="file" name="photo_acces" id="photo_acces" accept="image/*" required><span class="photo-btn">Photo de l'accès</span><small>Escalier, couloir, ou la fenêtre vue de loin</small><img id="apercu-photo_acces" alt="" hidden></label>
     </div>
     <label class="acces">Accès<select name="acces" required>
       <option value="">Choisir…</option><option>Rez-de-chaussée</option><option>Étage avec ascenseur</option><option>Étage sans ascenseur</option><option>En hauteur, il faut une échelle</option></select></label>
@@ -1021,7 +1092,7 @@ def page_reservation():
   <h2 id="merci-titre">Dernière étape : payez l'acompte pour réserver votre créneau.</h2>
   <p class="merci-prix" id="merci-prix"></p>
   <div class="prepaiement" id="prepaiement">
-  {f'<a class="btn btn-payer" id="btn-payer" href="{SUMUP_LIEN}"><span>💳 Payer l\'acompte de <span id="merci-ac">{RESA["acompte"]}</span>&nbsp;€</span></a><small>Paiement sécurisé par carte bancaire avec SumUp.</small>' if SUMUP_LIEN else '<small>Nous vous envoyons le lien de paiement par SMS.</small>'}
+  {f'<a class="btn btn-payer" id="btn-payer" href="{SUMUP_LIEN}"><span>Payer l\'acompte de <span id="merci-ac">{RESA["acompte"]}</span>&nbsp;€</span></a><small>Paiement sécurisé par carte bancaire avec SumUp.</small>' if SUMUP_LIEN else '<small>Nous vous envoyons le lien de paiement par SMS.</small>'}
   <p id="merci-acompte">Votre créneau est réservé dès le paiement. Sans acompte, il n'est pas réservé. Le reste se paie à la fin de l'intervention.</p></div>
   <p class="aide" id="merci-intro">Si nous sommes encore sur une autre intervention à l'heure de votre créneau, nous vous appelons pour vous prévenir de notre heure d'arrivée.</p>
   <a class="btn btn-bleu" href="{TEL_LIEN}">{ICON_TEL} {TEL}</a>
