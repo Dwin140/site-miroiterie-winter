@@ -539,3 +539,29 @@ footer a:hover,footer .lien-avis{color:var(--acier-clair)}
 footer{background:var(--pied-fond);color:var(--pied-texte);border-top:3px solid var(--orange)}
 footer .ftitre,footer .reseaux a{color:var(--pied-titre)}
 footer a:hover,footer .lien-avis{color:var(--orange)}
+
+/* Petit vitrier qui se balade (mascotte, 16/12/2026) : voir la fin de site.js */
+.mv{position:fixed;left:0;bottom:12px;z-index:31;width:84px;pointer-events:none;will-change:transform}
+@media (min-width:760px){.mv{width:104px}}
+.mv-perso{display:block;width:100%;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
+.mv-perso svg{display:block;width:100%;height:auto;overflow:visible}
+.mv.gauche .mv-perso svg{transform:scaleX(-1)}
+.mv-jambe,.mv-bras{transform-box:fill-box}
+.mv-jg,.mv-jd{transform-origin:50% 0}
+.mv-bras{transform-origin:100% 100%}
+@keyframes mv-pas{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
+@keyframes mv-saut{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes mv-coucou{0%,100%{transform:rotate(0)}25%,75%{transform:rotate(-28deg)}50%{transform:rotate(12deg)}}
+.mv.marche .mv-jg{animation:mv-pas .5s ease-in-out infinite}
+.mv.marche .mv-jd{animation:mv-pas .5s ease-in-out infinite reverse}
+.mv.marche .mv-perso{animation:mv-saut .25s ease-in-out infinite}
+.mv.coucou .mv-bras{animation:mv-coucou .8s ease-in-out 2}
+.mv-ferme{position:absolute;top:-6px;right:-10px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:15px;line-height:1;padding:0;cursor:pointer;pointer-events:auto;opacity:0;transition:opacity .2s}
+.mv:hover .mv-ferme,.mv.parle .mv-ferme,.mv.pose .mv-ferme{opacity:1}
+.mv-bulle{position:absolute;bottom:100%;left:0;margin-bottom:6px;width:max-content;max-width:min(240px,70vw);background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:.88rem;font-weight:600;line-height:1.3;box-shadow:0 8px 22px rgba(0,0,0,.14);pointer-events:auto}
+.mv-bulle::after{content:"";position:absolute;left:24px;top:100%;border:7px solid transparent;border-top-color:var(--surface)}
+.mv-bulle[hidden]{display:none}
+.mv-tel{display:block;margin-top:2px;color:var(--orange);font-family:var(--display);font-weight:800;text-decoration:none;white-space:nowrap}
+@media print{.mv{display:none}}
+.mv.bulle-d .mv-bulle{left:auto;right:0}
+.mv.bulle-d .mv-bulle::after{left:auto;right:24px}
