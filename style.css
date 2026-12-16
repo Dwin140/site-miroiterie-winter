@@ -506,11 +506,7 @@ footer a:hover,footer .lien-avis{color:var(--acier-clair)}
 /* Variante « Blanc & orange » (demande de Dwinter le 16/12/2026 au soir) : même base sobre,
    bandeau blanc, l'orange devient la couleur de la marque (boutons, traits, blocs forts). */
 :root{--orange:#e05a14;--bg:#ffffff;--surface:#ffffff;--verre:#ffffff;--verre-bord:#ebe7e2;--line:#ebe7e2;--fg:#1c1f24;--muted:#5f6670;--acier:#e05a14;--acier-clair:#e05a14;
-  --hero-fond:linear-gradient(180deg,#ffffff 0%,#fbf7f3 100%);--hero-texte:#1c1f24;--hero-doux:#4d545e;--hero-trait:#ebe7e2;--pied-fond:#faf8f5;--pied-texte:#5f6670;--pied-titre:#1c1f24}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121417;--surface:#1b1e22;--verre:#1b1e22;--verre-bord:#2c3138;--line:#2c3138;--fg:#ecedef;--muted:#a3aab3;
-  --hero-fond:linear-gradient(180deg,#16191e,#1b1e22);--hero-texte:#ffffff;--hero-doux:#c3c8cf;--hero-trait:#2c3138;--pied-fond:#0f1113;--pied-texte:#a3aab3;--pied-titre:#ffffff}}
-:root[data-theme="dark"]{--bg:#121417;--surface:#1b1e22;--verre:#1b1e22;--verre-bord:#2c3138;--line:#2c3138;--fg:#ecedef;--muted:#a3aab3;
-  --hero-fond:linear-gradient(180deg,#16191e,#1b1e22);--hero-texte:#ffffff;--hero-doux:#c3c8cf;--hero-trait:#2c3138;--pied-fond:#0f1113;--pied-texte:#a3aab3;--pied-titre:#ffffff}
+  --hero-fond:#ffffff;--hero-texte:#1c1f24;--hero-doux:#4d545e;--hero-trait:#ebe7e2;--pied-fond:#ffffff;--pied-texte:#5f6670;--pied-titre:#1c1f24}
 .eyebrow{color:var(--orange)}
 .hero{background:var(--hero-fond);color:var(--hero-texte);border-bottom:1px solid var(--hero-trait)}
 .hero::before{display:none}
@@ -530,8 +526,6 @@ footer a:hover,footer .lien-avis{color:var(--acier-clair)}
 .resa-prix{background:var(--orange);border:0;color:#fff}
 .resa-txt span{opacity:1;color:var(--muted)}
 .resa-go{color:var(--orange)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .resa-carte{background:var(--surface)}}
-:root[data-theme="dark"] .resa-carte{background:var(--surface)}
 .dia-fleche{background:var(--orange)}
 .dia-point[aria-current="true"]{background:var(--orange)}
 .contact{background:var(--orange)}
@@ -565,3 +559,13 @@ footer a:hover,footer .lien-avis{color:var(--orange)}
 @media print{.mv{display:none}}
 .mv.bulle-d .mv-bulle{left:auto;right:0}
 .mv.bulle-d .mv-bulle::after{left:auto;right:24px}
+
+/* Toujours sur fond blanc, même si le téléphone est en mode sombre (demande de Dwinter, 16/12/2026) */
+:root{color-scheme:light}
+.hero{background:#ffffff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--navy:#23282f;--bg:#ffffff;--surface:#ffffff;--verre:#ffffff;--verre-bord:#ebe7e2;--line:#ebe7e2;--fg:#1c1f24;--muted:#5f6670;--entete:rgba(255,255,255,.96);--lien:#1c1f24;--acier:#e05a14;color-scheme:light}
+  :root:not([data-theme="light"]) header.top nav a,:root:not([data-theme="light"]) header.top a.tel{color:var(--fg)}
+  :root:not([data-theme="light"]) header.top .logo img{content:normal}
+  :root:not([data-theme="light"]) section.fond{background:var(--surface)}
+  :root:not([data-theme="light"]) .bloc a{color:var(--lien)}}
+:root[data-theme="dark"]{--navy:#23282f;--bg:#ffffff;--surface:#ffffff;--verre:#ffffff;--verre-bord:#ebe7e2;--line:#ebe7e2;--fg:#1c1f24;--muted:#5f6670;--entete:rgba(255,255,255,.96);--lien:#1c1f24;--acier:#e05a14;color-scheme:light}
