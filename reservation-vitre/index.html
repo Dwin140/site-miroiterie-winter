@@ -51,6 +51,7 @@
   <div class="chat-tete"><span class="chat-perso" id="chat-perso" aria-hidden="true"></span><div><b>Le petit vitrier</b><small>Miroiterie Winter · devis en ligne immédiat</small></div></div>
   <div class="chat-fil" id="chat-fil"></div>
   <div class="chat-reponse" id="chat-reponse"></div>
+  <div class="chat-fichiers" id="chat-fichiers"></div>
   <div class="chat-suite" id="chat-suite" hidden>
     <button class="btn" type="button" id="chat-reserver">Réserver mon créneau</button>
     <button class="chat-lien" type="button" id="chat-recommencer">Changer une réponse</button>
@@ -76,7 +77,7 @@
     <p class="aide petit">Si vous ne finissez pas, nous gardons votre demande et nous pouvons vous rappeler. Vos réponses restent aussi sur ce téléphone pour reprendre plus tard.</p>
   </fieldset>
 
-  <fieldset class="etape"><legend><span>2</span> Votre verre</legend>
+  <fieldset class="etape" id="etape-verre"><legend><span>2</span> Votre verre</legend>
     <p class="aide">Prix immédiat pour les verres simples. Double vitrage et miroir : sur devis, envoyez quand même vos photos et vos mesures, nous vous répondons avec un prix.</p>
     <div class="grille-verres"><label class="choix-verre"><input type="radio" name="type_verre" value="Verre clair" data-cle="clair" required checked><span><b>Verre clair</b><small>Transparent, le plus courant</small></span></label><label class="choix-verre"><input type="radio" name="type_verre" value="Imprimé, cathédrale, G200" data-cle="imprime" required><span><b>Imprimé, cathédrale, G200</b><small>À motifs : laisse passer la lumière sans voir à travers</small></span></label><label class="choix-verre"><input type="radio" name="type_verre" value="Dépoli / opale" data-cle="depoli" required><span><b>Dépoli / opale</b><small>Blanc laiteux ou sablé (salle de bain, porte)</small></span></label><label class="choix-verre"><input type="radio" name="type_verre" value="Verre armé" data-cle="arme" required><span><b>Verre armé</b><small>Avec un grillage dans le verre (cave, marquise, porte de service)</small></span></label><label class="choix-verre"><input type="radio" name="type_verre" value="Je ne sais pas" data-cle="inconnu" required><span><b>Je ne sais pas</b><small>On le verra sur votre photo</small></span></label><label class="choix-verre"><input type="radio" name="type_verre" value="Double vitrage" data-cle="double" required><span><b>Double vitrage</b><small>Sur devis : nous vous répondons avec un prix d&#x27;après vos photos</small></span></label><label class="choix-verre"><input type="radio" name="type_verre" value="Miroir" data-cle="miroir" required><span><b>Miroir</b><small>Sur devis : nous vous répondons avec un prix d&#x27;après vos photos</small></span></label></div>
     <div class="coord">
@@ -90,7 +91,7 @@
     </div>
   </fieldset>
 
-  <fieldset class="etape"><legend><span>3</span> Les mesures, à peu près</legend>
+  <fieldset class="etape" id="etape-mesures"><legend><span>3</span> Les mesures, à peu près</legend>
     <p class="aide">Mesurez le verre en centimètres. Une mesure à peu près suffit : nous apportons toujours un verre un peu plus grand et nous le coupons sur place à la bonne taille.</p>
     <div class="mesures">
       <label>Largeur (cm)<input type="number" name="largeur_cm" id="largeur" inputmode="numeric" min="5" max="400" step="1" placeholder="ex. 60" required></label>
@@ -106,7 +107,7 @@
     <p class="prix-detail" id="prix-detail">Indiquez vos mesures pour voir le prix.</p>
   </div>
 
-  <fieldset class="etape"><legend><span>4</span> Les photos (obligatoires)</legend>
+  <fieldset class="etape" id="etape-photos"><legend><span>4</span> Les photos (obligatoires)</legend>
     <div class="photos">
       <label class="photo-zone"><input type="file" name="photo_verre" id="photo" accept="image/*" required><span class="photo-btn">Photo du verre</span><small>La vitre en entier, avec le cadre</small><img id="apercu-photo" alt="" hidden></label>
       <label class="photo-zone"><input type="file" name="photo_acces" id="photo_acces" accept="image/*" required><span class="photo-btn">Photo de l'accès</span><small>Escalier, couloir, ou la fenêtre vue de loin</small><img id="apercu-photo_acces" alt="" hidden></label>
@@ -115,7 +116,7 @@
       <option value="">Choisir…</option><option>Rez-de-chaussée</option><option>Étage avec ascenseur</option><option>Étage sans ascenseur</option><option>En hauteur, il faut une échelle</option></select></label>
   </fieldset>
 
-  <fieldset class="etape"><legend><span>5</span> Votre créneau</legend>
+  <fieldset class="etape" id="etape-creneau"><legend><span>5</span> Votre créneau</legend>
     <div class="jours" id="jours" role="radiogroup" aria-label="Jour du rendez-vous"></div>
     <input type="hidden" name="jour" id="jour">
     <div class="creneaux"><label class="choix-creneau"><input type="radio" name="creneau" value="Dès que possible (urgence)" required checked><span>Dès que possible (urgence)</span></label><label class="choix-creneau"><input type="radio" name="creneau" value="8h – 10h" required><span>8h – 10h</span></label><label class="choix-creneau"><input type="radio" name="creneau" value="10h – 12h" required><span>10h – 12h</span></label><label class="choix-creneau"><input type="radio" name="creneau" value="14h – 16h" required><span>14h – 16h</span></label><label class="choix-creneau"><input type="radio" name="creneau" value="16h – 18h" required><span>16h – 18h</span></label><label class="choix-creneau"><input type="radio" name="creneau" value="18h – 20h" required><span>18h – 20h</span></label></div>
@@ -124,7 +125,7 @@
     <p class="aide">Votre créneau est réservé dès le paiement de l'acompte. Si nous sommes encore sur une autre intervention à ce moment-là, nous vous appelons pour vous prévenir de notre heure d'arrivée.</p>
   </fieldset>
 
-  <fieldset class="etape"><legend><span>6</span> L'adresse</legend>
+  <fieldset class="etape" id="etape-adresse"><legend><span>6</span> L'adresse</legend>
     <div class="coord">
       <label class="large">Adresse de l'intervention<input name="adresse" autocomplete="street-address" required></label>
       <label class="large">Ville<input name="ville" autocomplete="address-level2" required></label>

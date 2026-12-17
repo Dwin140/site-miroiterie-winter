@@ -1071,6 +1071,7 @@ def page_reservation():
   <div class="chat-tete"><span class="chat-perso" id="chat-perso" aria-hidden="true"></span><div><b>Le petit vitrier</b><small>Miroiterie Winter · devis en ligne immédiat</small></div></div>
   <div class="chat-fil" id="chat-fil"></div>
   <div class="chat-reponse" id="chat-reponse"></div>
+  <div class="chat-fichiers" id="chat-fichiers"></div>
   <div class="chat-suite" id="chat-suite" hidden>
     <button class="btn" type="button" id="chat-reserver">Réserver mon créneau</button>
     <button class="chat-lien" type="button" id="chat-recommencer">Changer une réponse</button>
@@ -1096,7 +1097,7 @@ def page_reservation():
     <p class="aide petit">Si vous ne finissez pas, nous gardons votre demande et nous pouvons vous rappeler. Vos réponses restent aussi sur ce téléphone pour reprendre plus tard.</p>
   </fieldset>
 
-  <fieldset class="etape"><legend><span>2</span> Votre verre</legend>
+  <fieldset class="etape" id="etape-verre"><legend><span>2</span> Votre verre</legend>
     <p class="aide">Prix immédiat pour les verres simples. Double vitrage et miroir : sur devis, envoyez quand même vos photos et vos mesures, nous vous répondons avec un prix.</p>
     <div class="grille-verres">{verres}</div>
     <div class="coord">
@@ -1110,7 +1111,7 @@ def page_reservation():
     </div>
   </fieldset>
 
-  <fieldset class="etape"><legend><span>3</span> Les mesures, à peu près</legend>
+  <fieldset class="etape" id="etape-mesures"><legend><span>3</span> Les mesures, à peu près</legend>
     <p class="aide">Mesurez le verre en centimètres. Une mesure à peu près suffit : nous apportons toujours un verre un peu plus grand et nous le coupons sur place à la bonne taille.</p>
     <div class="mesures">
       <label>Largeur (cm)<input type="number" name="largeur_cm" id="largeur" inputmode="numeric" min="5" max="400" step="1" placeholder="ex. 60" required></label>
@@ -1126,7 +1127,7 @@ def page_reservation():
     <p class="prix-detail" id="prix-detail">Indiquez vos mesures pour voir le prix.</p>
   </div>
 
-  <fieldset class="etape"><legend><span>4</span> Les photos (obligatoires)</legend>
+  <fieldset class="etape" id="etape-photos"><legend><span>4</span> Les photos (obligatoires)</legend>
     <div class="photos">
       <label class="photo-zone"><input type="file" name="photo_verre" id="photo" accept="image/*" required><span class="photo-btn">Photo du verre</span><small>La vitre en entier, avec le cadre</small><img id="apercu-photo" alt="" hidden></label>
       <label class="photo-zone"><input type="file" name="photo_acces" id="photo_acces" accept="image/*" required><span class="photo-btn">Photo de l'accès</span><small>Escalier, couloir, ou la fenêtre vue de loin</small><img id="apercu-photo_acces" alt="" hidden></label>
@@ -1135,7 +1136,7 @@ def page_reservation():
       <option value="">Choisir…</option><option>Rez-de-chaussée</option><option>Étage avec ascenseur</option><option>Étage sans ascenseur</option><option>En hauteur, il faut une échelle</option></select></label>
   </fieldset>
 
-  <fieldset class="etape"><legend><span>5</span> Votre créneau</legend>
+  <fieldset class="etape" id="etape-creneau"><legend><span>5</span> Votre créneau</legend>
     <div class="jours" id="jours" role="radiogroup" aria-label="Jour du rendez-vous"></div>
     <input type="hidden" name="jour" id="jour">
     <div class="creneaux">{creneaux}</div>
@@ -1144,7 +1145,7 @@ def page_reservation():
     <p class="aide">Votre créneau est réservé dès le paiement de l'acompte. Si nous sommes encore sur une autre intervention à ce moment-là, nous vous appelons pour vous prévenir de notre heure d'arrivée.</p>
   </fieldset>
 
-  <fieldset class="etape"><legend><span>6</span> L'adresse</legend>
+  <fieldset class="etape" id="etape-adresse"><legend><span>6</span> L'adresse</legend>
     <div class="coord">
       <label class="large">Adresse de l'intervention<input name="adresse" autocomplete="street-address" required></label>
       <label class="large">Ville<input name="ville" autocomplete="address-level2" required></label>
