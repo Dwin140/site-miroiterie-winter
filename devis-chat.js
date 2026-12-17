@@ -57,12 +57,13 @@
 
   // Formulaire caché tant que la discussion n'est pas finie (sauf demande reprise ou choix « formulaire classique »)
   function ouvrirForm(cible){
-    f.hidden=false; suite.hidden=true;
+    f.hidden=false; suite.hidden=true; if(rp&&garde) rp.hidden=false;
     var c=cible?$(cible):f; if(c){c.scrollIntoView({behavior:lent?'smooth':'auto',block:'start'});}
   }
-  if($('reprise')&&!$('reprise').hidden){ chat.hidden=true; f.hidden=false; return; }
+  // Le question-réponse remplace le formulaire : même une demande gardée passe par le petit vitrier
+  var rp=$('reprise'), garde=!!(rp&&!rp.hidden); if(rp) rp.hidden=true;
   f.hidden=true;
-  $('chat-formulaire').addEventListener('click',function(e){e.preventDefault();chat.hidden=true;ouvrirForm();});
+  var cf=$('chat-formulaire'); if(cf) cf.addEventListener('click',function(e){e.preventDefault();chat.hidden=true;ouvrirForm();});
 
   function fixer(el,val){ if(!el)return; el.value=val; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }
   function bas(){ var r=chat.getBoundingClientRect(); if(r.bottom>innerHeight) window.scrollBy({top:Math.min(r.bottom-innerHeight+16,400),behavior:lent?'smooth':'auto'}); }
@@ -159,6 +160,15 @@
   $('chat-reserver').addEventListener('click',function(){ ouvrirForm('etape-coord'); setTimeout(function(){var n=$('nom'); if(n) n.focus({preventScroll:true});},500); });
   $('chat-recommencer').addEventListener('click',function(){ fil.innerHTML=''; zone.innerHTML=''; suite.hidden=true; f.hidden=true; mq=false; qEmplacement(); });
   // Lancement quand la discussion arrive à l'écran
-  var parti=false, go=function(){ if(!parti){ parti=true; qEmplacement(); } };
+  function accueil(){
+    if(!garde) return qEmplacement();
+    anime('coucou',1800); dit('Re-bonjour ! J\'ai gardé votre demande de la dernière fois. <b>On la reprend ?</b>',function(){
+      boutons([['Oui, reprendre ma demande','oui'],['Non, recommencer','non']],function(v){
+        if(v==='oui'){ zone.innerHTML=''; ouvrirForm('etape-coord'); return; }
+        try{localStorage.removeItem('resa-vitre-v1');}catch(e){} garde=false; qEmplacement();
+      });
+    });
+  }
+  var parti=false, go=function(){ if(!parti){ parti=true; accueil(); } };
   if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); go(); } },{threshold:.2}); io.observe(chat); } else go();
 })();
