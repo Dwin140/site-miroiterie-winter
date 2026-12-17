@@ -58,11 +58,20 @@
   // Formulaire caché tant que la discussion n'est pas finie (sauf demande reprise ou choix « formulaire classique »)
   function ouvrirForm(cible){
     f.hidden=false; suite.hidden=true; if(rp&&garde) rp.hidden=false;
+    var v=f.querySelector('input[name="ville"]'); if(v&&!v.value) v.value=$('cp').value.replace(/\s*\(\d{5}\)\s*$/,'');
     var c=cible?$(cible):f; if(c){c.scrollIntoView({behavior:lent?'smooth':'auto',block:'start'});}
   }
   // Le question-réponse remplace le formulaire : même une demande gardée passe par le petit vitrier
   var rp=$('reprise'), garde=!!(rp&&!rp.hidden); if(rp) rp.hidden=true;
   f.hidden=true;
+  // Ce que le petit vitrier a déjà demandé (verre, mesures, photos) n'est plus redemandé dans le formulaire (demande du 17/12/2026) :
+  // il reste seulement coordonnées → créneau → adresse complète → paiement. Le prix est rappelé en haut.
+  ['etape-verre','etape-mesures','etape-photos'].forEach(function(id){var x=$(id); if(x) x.hidden=true;});
+  var pl=$('prix-live'), ec=$('etape-coord'); if(pl&&ec) ec.parentNode.insertBefore(pl,ec);
+  [['etape-coord',1],['etape-creneau',2],['etape-adresse',3]].forEach(function(e){var x=$(e[0]); var s=x&&x.querySelector('legend span'); if(s) s.textContent=e[1];});
+  // Les champs photo passent dans la discussion (toujours liés au formulaire par form="resa")
+  var fich=$('chat-fichiers');
+  ['photo','photo_acces'].forEach(function(id){var i=$(id); if(i&&fich){ i.setAttribute('form','resa'); fich.appendChild(i); }});
   var cf=$('chat-formulaire'); if(cf) cf.addEventListener('click',function(e){e.preventDefault();chat.hidden=true;ouvrirForm();});
 
   function fixer(el,val){ if(!el)return; el.value=val; el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }
@@ -154,8 +163,32 @@
       :/Sur devis/.test(m)?'C\'est <b>sur devis</b> : '+esc(d)+' Continuez avec vos photos, nous vous répondons avec un prix.'
       :'Votre prix : <span class="chat-prix">'+esc(m)+'</span><small>'+esc(d)+'</small>';
     dit((chiffre?'Et voilà ! ':'')+html,function(){
-      if(chiffre) anime('joie',1600); zone.innerHTML=''; suite.hidden=false; bas();
+      if(chiffre) anime('joie',1600); zone.innerHTML=''; setTimeout(qPhoto,lent?900:0);
     });
+  }
+  // Photos demandées dans la discussion (obligatoires)
+  function boutonPhoto(id,texte,fn){
+    var inp=$(id); zone.innerHTML='';
+    var l=document.createElement('label'); l.className='btn chat-photo'; l.htmlFor=id;
+    l.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg> '+esc(texte);
+    zone.appendChild(l); bas();
+    var h=function(){ if(!inp.files||!inp.files[0]) return; inp.removeEventListener('change',h);
+      var b=document.createElement('div'); b.className='bulle moi bulle-photo'; var im=document.createElement('img'); im.alt='Votre photo'; im.src=URL.createObjectURL(inp.files[0]); b.appendChild(im); fil.appendChild(b);
+      zone.innerHTML=''; fn(); };
+    inp.addEventListener('change',h);
+  }
+  function aDeja(id){ var i=$(id); return i&&i.files&&i.files.length; }
+  function qPhoto(){
+    if(aDeja('photo')) return qPhotoAcces();
+    dit('Maintenant, <b>une photo du verre</b>, en entier avec le cadre. Elle nous montre le type de verre et le cadre.',function(){ boutonPhoto('photo','Photo du verre',qPhotoAcces); });
+  }
+  function qPhotoAcces(){
+    if(aDeja('photo_acces')) return qAcces();
+    dit(ok()+'Et <b>une photo de l\'accès</b> : l\'escalier, le couloir, ou la fenêtre vue de loin.',function(){ boutonPhoto('photo_acces','Photo de l\'accès',qAcces); });
+  }
+  function qAcces(){
+    var s=f.querySelector('select[name="acces"]'); var o=[].slice.call(s.options).filter(function(x){return x.value;}).map(function(x){return [x.text,x.value];});
+    dit(ok()+'<b>Le verre est à quel niveau ?</b>',function(){ boutons(o,function(v){ fixer(s,v); dit('Merci ! Il ne reste que vos coordonnées, le créneau et l\'adresse.',function(){ zone.innerHTML=''; suite.hidden=false; bas(); }); }); });
   }
   $('chat-reserver').addEventListener('click',function(){ ouvrirForm('etape-coord'); setTimeout(function(){var n=$('nom'); if(n) n.focus({preventScroll:true});},500); });
   $('chat-recommencer').addEventListener('click',function(){ fil.innerHTML=''; zone.innerHTML=''; suite.hidden=true; f.hidden=true; mq=false; qEmplacement(); });
@@ -164,7 +197,7 @@
     if(!garde) return qEmplacement();
     anime('coucou',1800); dit('Re-bonjour ! J\'ai gardé votre demande de la dernière fois. <b>On la reprend ?</b>',function(){
       boutons([['Oui, reprendre ma demande','oui'],['Non, recommencer','non']],function(v){
-        if(v==='oui'){ zone.innerHTML=''; ouvrirForm('etape-coord'); return; }
+        if(v==='oui'){ zone.innerHTML=''; mq=/Marquise/.test(em.value); return prix(); }
         try{localStorage.removeItem('resa-vitre-v1');}catch(e){} garde=false; qEmplacement();
       });
     });

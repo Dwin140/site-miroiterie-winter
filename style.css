@@ -847,3 +847,8 @@ footer .lien-avis{color:#a3400a}
 .hero .btn.btn-devis{background:#1d232c;color:#fff;box-shadow:0 6px 18px rgba(29,35,44,.25)}
 .hero .btn.btn-devis:hover{background:#2c3440}
 @media (max-width:600px){.hero .row .btn.btn-devis{width:100%;justify-content:center}}
+/* Photos dans le devis en conversation (17/12/2026) */
+.chat-fichiers input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.chat .chat-photo{cursor:pointer;margin-left:auto}
+.chat .bulle-photo{padding:6px}.chat .bulle-photo img{display:block;max-width:160px;max-height:160px;border-radius:10px}
+.resa-form fieldset[hidden]{display:none!important}
