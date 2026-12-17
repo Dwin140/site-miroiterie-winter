@@ -792,3 +792,48 @@ footer .lien-avis{color:#a3400a}
 
 /* Sous-titre du H1 (« Vitrier à Rosny-sous-Bois (93) »), Search Console 16/12/2026 */
 .h1-sous{display:block;margin-top:.35em;font-size:max(1.05rem,.42em);font-weight:700;letter-spacing:.01em;text-transform:none;color:var(--muted)}
+
+/* Devis en conversation sur /reservation-vitre/ (17/12/2026) : questions une par une, réponses en boutons (devis-chat.js) */
+.chat{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(80,55,20,.08);padding:14px;display:grid;gap:12px;scroll-margin-top:90px}
+.chat-tete{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.chat-tete img{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);object-fit:contain;background:#fff}
+.chat-tete div{display:grid;line-height:1.2}
+.chat-tete small{color:var(--muted);font-size:.8rem}
+.chat-tete small::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2fa84f;margin-right:6px;vertical-align:1px}
+.chat-fil{display:grid;gap:8px}
+.bulle{max-width:86%;padding:10px 13px;border-radius:16px;line-height:1.4;font-size:1rem}
+.bulle.bot{justify-self:start;background:#f4ede2;border-bottom-left-radius:4px;color:var(--fg)}
+.bulle.moi{justify-self:end;background:var(--orange);color:#fff;border-bottom-right-radius:4px;font-weight:600}
+.bulle small{display:block;color:var(--muted);font-size:.85rem;margin:2px 0 8px}
+.chat-prix{display:block;font-family:var(--display);font-weight:800;font-size:2rem;color:var(--orange);margin-top:4px}
+.points{display:inline-flex;gap:4px}
+.points i{width:7px;height:7px;border-radius:50%;background:#b9ad9b;animation:pt 1s infinite}
+.points i:nth-child(2){animation-delay:.15s}.points i:nth-child(3){animation-delay:.3s}
+@keyframes pt{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.chat-reponse{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.chat-choix{display:grid;gap:2px;text-align:left;font:inherit;padding:9px 13px;border-radius:12px;border:1.5px solid var(--orange);background:#fff;color:var(--fg);cursor:pointer;max-width:100%}
+.chat-choix b{font-weight:700;color:var(--orange)}
+.chat-choix small{color:var(--muted);font-size:.8rem}
+.chat-choix:hover,.chat-choix:focus-visible{background:#fff4ec}
+.chat-saisie{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;width:100%;justify-content:flex-end}
+.chat-saisie label{display:grid;gap:4px;font-size:.85rem;color:var(--muted);flex:1 1 130px}
+.chat-saisie input{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--fg);width:100%}
+.chat-saisie input:focus{outline:none;border-color:var(--orange)}
+.chat-saisie .btn{padding:11px 18px}
+.chat-erreur{flex-basis:100%;margin:0;color:#b3261e;font-size:.85rem;text-align:right}
+.chat-suite{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center}
+.chat-lien{font:inherit;background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.points i{animation:none}}
+/* Le petit vitrier, guide du devis en conversation (17/12/2026) */
+.chat-perso{width:58px;height:64px;flex:0 0 58px;margin-top:-18px}
+.chat-perso svg{width:100%;height:100%;overflow:visible;display:block}
+.chat-perso .mv-bras{transform-box:fill-box;transform-origin:100% 100%}
+.chat-perso.coucou .mv-bras{animation:pv-coucou .6s ease-in-out 3}
+.chat-perso.parle svg{animation:pv-parle .5s ease-in-out infinite}
+.chat-perso.joie svg{animation:pv-joie .5s cubic-bezier(.3,.7,.4,1) 3}
+@keyframes pv-coucou{0%,100%{transform:rotate(0)}50%{transform:rotate(-30deg)}}
+@keyframes pv-parle{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg) translateY(-1px)}}
+@keyframes pv-joie{0%,100%{transform:none}40%{transform:translateY(-12px) scale(1.05)}}
+@media (min-width:760px){.chat-perso{width:72px;height:80px;flex-basis:72px}}
+.chat-suite[hidden],.chat [hidden]{display:none}
+.chat{scroll-margin-top:130px}.chat-perso{margin-top:-6px}

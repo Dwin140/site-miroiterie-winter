@@ -1062,13 +1062,23 @@ def page_reservation():
     from urllib.parse import quote
     sms = SMS_LIEN + "?&body=" + quote("Bonjour, j'ai un verre à remplacer. Voici la photo et les mesures :")
     grille = f'''<div class="deux-choix">
-  <a class="choix-grand choix-ligne" href="#resa"><span class="choix-ico" aria-hidden="true"><svg viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='11' y='5' width='26' height='38' rx='2'/><rect x='16' y='10' width='16' height='8'/><path d='M17 25h2M23 25h2M29 25h2M17 31h2M23 31h2M29 31h2M17 37h2M23 37h2M29 37h2'/></svg></span><b>Faire mon devis en ligne</b><span>Le prix s'affiche tout de suite. Vous choisissez votre créneau.</span></a>
+  <a class="choix-grand choix-ligne" href="#chat"><span class="choix-ico" aria-hidden="true"><svg viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><rect x='11' y='5' width='26' height='38' rx='2'/><rect x='16' y='10' width='16' height='8'/><path d='M17 25h2M23 25h2M29 25h2M17 31h2M23 31h2M29 31h2M17 37h2M23 37h2M29 37h2'/></svg></span><b>Faire mon devis en ligne</b><span>Le prix s'affiche tout de suite. Vous choisissez votre créneau.</span></a>
   <a class="choix-grand" href="{sms}"><span class="choix-ico" aria-hidden="true"><svg viewBox='0 0 48 48' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 10h32v22H22l-9 7v-7H8z'/><path d='M15 19h18M15 25h12'/></svg></span><b>Envoyer une photo par SMS</b><span>Envoyez la photo et les mesures, nous vous répondons avec le prix.</span></a>
 </div>
 <p class="aide centre">Dès {RESA["minimum"]}\u00a0€ tout compris : verre, pose et déplacement. Vous préférez l'e-mail ? {mail_devis("lien-mail")}. Ou appelez le <a href="{TEL_LIEN}">{TEL}</a>.</p>'''
     data = json.dumps({"prix":{k:p for k,_n,_d,p in RESA["verres"]},"m2_min":RESA["m2_min"],"taux":RESA["taux"],"forfait":RESA["forfait"],"min":RESA["minimum"],"deux":RESA["deux_a"],"max":RESA["max_cote"],"acompte":RESA["acompte"],"seuil":RESA["acompte_seuil"],"dep":RESA["deplacement_km"],"haut":RESA["hauteur"],"arc":RESA["arrondi"],"trou":RESA["trou"],"marge":RESA["marge_marquise"],"demi":RESA["demi_journee"],"jour":RESA["journee"]}, ensure_ascii=False)
     h += f'''<section><div class="wrap resa">
 {grille}
+<div class="chat" id="chat" aria-live="polite">
+  <div class="chat-tete"><span class="chat-perso" id="chat-perso" aria-hidden="true"></span><div><b>Le petit vitrier</b><small>Miroiterie Winter · devis en ligne immédiat</small></div></div>
+  <div class="chat-fil" id="chat-fil"></div>
+  <div class="chat-reponse" id="chat-reponse"></div>
+  <div class="chat-suite" id="chat-suite" hidden>
+    <button class="btn" type="button" id="chat-reserver">Réserver mon créneau</button>
+    <button class="chat-lien" type="button" id="chat-recommencer">Changer une réponse</button>
+  </div>
+  <p class="aide petit centre"><a href="#resa" id="chat-formulaire">Je préfère remplir le formulaire classique</a> · <a href="{TEL_LIEN}">{TEL}</a></p>
+</div>
 <p class="mode-test" id="mode-test" hidden>🧪 MODE TEST activé sur ce téléphone : l'acompte sera de 1&nbsp;€ (les clients paient l'acompte normal).</p>
 <p class="reprise" id="reprise" hidden>Nous avons gardé votre demande. <button type="button" id="effacer">Recommencer à zéro</button></p>
 <form name="demande-incomplete" data-netlify="true" netlify-honeypot="adresse_web" hidden><input name="nom"><input name="telephone"><input name="email"><input name="resume"><input name="adresse_web"></form>
@@ -1079,7 +1089,7 @@ def page_reservation():
   <input type="hidden" name="detail_calcul" id="detail_calcul">
   <input type="hidden" name="reference" id="reference">
 
-  <fieldset class="etape"><legend><span>1</span> Vos coordonnées</legend>
+  <fieldset class="etape" id="etape-coord"><legend><span>1</span> Vos coordonnées</legend>
     <div class="coord">
       <label>Prénom<input name="nom" id="nom" autocomplete="given-name" required></label>
       <label>Téléphone<input type="tel" name="telephone" id="tel" autocomplete="tel" inputmode="tel" required></label>
@@ -1161,6 +1171,7 @@ def page_reservation():
 </div></section>
 {bloc_faq(faq, "Réservation en ligne : vos questions")}
 <script src="/reservation.js" defer></script>
+<script src="/devis-chat.js" defer></script>
 '''
     h += pied()
     ecrire(chemin, h); PAGES.append((chemin, "0.9"))
