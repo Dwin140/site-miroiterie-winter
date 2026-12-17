@@ -10,17 +10,46 @@
   var esc=function(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML;};
   // Le petit vitrier (mascotte du 16/12/2026) revient SEULEMENT ici, comme guide du devis (demande de Dwinter du 17/12/2026).
   // Il fait coucou au début, bouge la tête quand il « écrit », saute de joie quand le prix arrive.
-  var PERSO = '<svg viewBox="0 0 200 220" aria-hidden="true">'
-   +'<ellipse cx="100" cy="212" rx="50" ry="6" fill="#000" opacity=".12"/>'
-   +'<g class="mv-jambe mv-jg"><rect x="80" y="166" width="14" height="38" rx="6" fill="#2b3038"/><rect x="74" y="198" width="24" height="10" rx="5" fill="#1c1f24"/></g>'
-   +'<g class="mv-jambe mv-jd"><rect x="106" y="166" width="14" height="38" rx="6" fill="#2b3038"/><rect x="102" y="198" width="24" height="10" rx="5" fill="#1c1f24"/></g>'
-   +'<rect x="70" y="106" width="60" height="70" rx="16" fill="#e05a14"/><rect x="84" y="116" width="32" height="24" rx="4" fill="#c94d10"/>'
-   +'<g class="mv-bras"><path d="M74 122 q-22 6 -24 -20" stroke="#8d5a3b" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="50" cy="100" r="8" fill="#8d5a3b"/></g>'
-   +'<circle cx="100" cy="72" r="34" fill="#8d5a3b"/>'
-   +'<g class="mv-yeux"><circle cx="89" cy="72" r="5.5" fill="#1c1f24"/><circle cx="111" cy="72" r="5.5" fill="#1c1f24"/><circle cx="91" cy="70" r="1.8" fill="#fff"/><circle cx="113" cy="70" r="1.8" fill="#fff"/></g>'
-   +'<path d="M90 87 q10 8 20 0" stroke="#1c1f24" stroke-width="4" fill="none" stroke-linecap="round"/>'
-   +'<path d="M64 62 q36 -42 72 0 z" fill="#f4f4f4"/><rect x="60" y="58" width="80" height="9" rx="4.5" fill="#d9d9d9"/>'
-   +'<path d="M126 122 q20 8 20 32" stroke="#8d5a3b" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="146" cy="156" r="8" fill="#8d5a3b"/>'
+  var PERSO = '<svg viewBox="0 0 200 240" aria-hidden="true">'
+   +'<defs><linearGradient id="pv-veste" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f27a35"/><stop offset="1" stop-color="#d4540f"/></linearGradient>'
+   +'<linearGradient id="pv-casque" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9dde2"/></linearGradient>'
+   +'<radialGradient id="pv-peau" cx=".4" cy=".35" r=".75"><stop offset="0" stop-color="#a06a48"/><stop offset="1" stop-color="#7c4c30"/></radialGradient>'
+   +'<clipPath id="pv-corps"><rect x="64" y="118" width="72" height="66" rx="20"/></clipPath></defs>'
+   +'<ellipse cx="100" cy="230" rx="52" ry="6" fill="#000" opacity=".13"/>'
+   // jambes et chaussures de sécurité
+   +'<rect x="77" y="182" width="19" height="38" rx="7" fill="#2f3d59"/><rect x="104" y="182" width="19" height="38" rx="7" fill="#2f3d59"/>'
+   +'<rect x="70" y="214" width="30" height="13" rx="6.5" fill="#1f2228"/><rect x="100" y="214" width="30" height="13" rx="6.5" fill="#1f2228"/>'
+   +'<rect x="70" y="222" width="30" height="5" rx="2.5" fill="#e05a14"/><rect x="100" y="222" width="30" height="5" rx="2.5" fill="#e05a14"/>'
+   // bras droit (au repos), gant
+   +'<path d="M128 132 Q152 142 149 168" stroke="url(#pv-veste)" stroke-width="17" stroke-linecap="round" fill="none"/>'
+   +'<path d="M140 146 l12 4" stroke="#e9edf1" stroke-width="5" stroke-linecap="round"/>'
+   +'<circle cx="149" cy="172" r="10" fill="#4a5361"/><circle cx="146" cy="169" r="3" fill="#6b7482"/>'
+   // veste de travail orange avec bandes réfléchissantes
+   +'<rect x="64" y="118" width="72" height="66" rx="20" fill="url(#pv-veste)"/>'
+   +'<g clip-path="url(#pv-corps)"><rect x="60" y="152" width="80" height="7" fill="#e9edf1"/><rect x="60" y="152" width="80" height="2" fill="#fff" opacity=".7"/></g>'
+   +'<path d="M88 118 L100 134 L112 118" fill="#c24a0c"/><path d="M100 134 V178" stroke="#b9450b" stroke-width="2"/>'
+   +'<rect x="106" y="126" width="20" height="15" rx="3" fill="#fff"/><g fill="#2b3038"><rect x="108.5" y="128.5" width="4" height="10" rx="2"/><rect x="114" y="128.5" width="4" height="10" rx="2"/><rect x="119.5" y="128.5" width="4" height="10" rx="2"/></g>'
+   +'<g fill="#e05a14"><path d="M108.5 138.5 l4 -3 v3z"/><path d="M114 138.5 l4 -3 v3z"/><path d="M119.5 138.5 l4 -3 v3z"/></g>'
+   // ceinture, boucle et mètre ruban
+   +'<rect x="64" y="174" width="72" height="10" rx="3" fill="#2b2f36"/><rect x="95" y="174" width="10" height="10" rx="2" fill="#c9a54f"/>'
+   +'<rect x="116" y="171" width="18" height="16" rx="4" fill="#f2c230"/><circle cx="125" cy="179" r="4" fill="#2b2f36"/><rect x="132" y="181" width="6" height="3" rx="1" fill="#d9dde2"/>'
+   // bras gauche qui fait coucou, gant
+   +'<g class="mv-bras"><path d="M72 132 Q48 130 45 104" stroke="url(#pv-veste)" stroke-width="17" stroke-linecap="round" fill="none"/>'
+   +'<path d="M50 120 l-9 -6" stroke="#e9edf1" stroke-width="5" stroke-linecap="round"/>'
+   +'<circle cx="45" cy="97" r="10" fill="#4a5361"/><circle cx="42" cy="94" r="3" fill="#6b7482"/></g>'
+   // cou, oreilles, tête
+   +'<rect x="92" y="108" width="16" height="14" rx="5" fill="#7c4c30"/>'
+   +'<circle cx="64" cy="86" r="8" fill="#7c4c30"/><circle cx="136" cy="86" r="8" fill="#7c4c30"/>'
+   +'<circle cx="100" cy="82" r="37" fill="url(#pv-peau)"/>'
+   +'<g class="pv-yeux"><ellipse cx="87" cy="86" rx="7" ry="8" fill="#fff"/><ellipse cx="113" cy="86" rx="7" ry="8" fill="#fff"/>'
+   +'<circle cx="88" cy="87" r="4.5" fill="#1c1f24"/><circle cx="114" cy="87" r="4.5" fill="#1c1f24"/><circle cx="89.5" cy="85" r="1.6" fill="#fff"/><circle cx="115.5" cy="85" r="1.6" fill="#fff"/></g>'
+   +'<path d="M79 75 q8 -5 15 -1" stroke="#2b1a10" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="M106 74 q7 -4 15 1" stroke="#2b1a10" stroke-width="3.2" fill="none" stroke-linecap="round"/>'
+   +'<circle cx="77" cy="99" r="5.5" fill="#e0806a" opacity=".45"/><circle cx="123" cy="99" r="5.5" fill="#e0806a" opacity=".45"/>'
+   +'<path d="M90 100 Q100 112 110 100 Z" fill="#4a2414"/><path d="M95 105 Q100 109 105 105" fill="#e07a6a"/>'
+   // casque de chantier blanc avec le petit logo
+   +'<path d="M62 74 Q62 32 100 32 Q138 32 138 74 Z" fill="url(#pv-casque)"/><rect x="95" y="33" width="10" height="40" rx="5" fill="#fff"/>'
+   +'<rect x="55" y="68" width="90" height="11" rx="5.5" fill="#e3e7ec"/><rect x="55" y="68" width="90" height="4" rx="2" fill="#fff"/>'
+   +'<path d="M66 62 H134" stroke="#e05a14" stroke-width="3"/>'
    +'</svg>';
   var perso=$('chat-perso'); if(perso) perso.innerHTML=PERSO;
   function anime(c,ms){ if(!perso||!lent) return; perso.classList.remove('coucou','parle','joie'); void perso.offsetWidth; perso.classList.add(c); if(ms) setTimeout(function(){perso.classList.remove(c);},ms); }

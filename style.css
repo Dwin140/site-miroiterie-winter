@@ -837,3 +837,9 @@ footer .lien-avis{color:#a3400a}
 @media (min-width:760px){.chat-perso{width:72px;height:80px;flex-basis:72px}}
 .chat-suite[hidden],.chat [hidden]{display:none}
 .chat{scroll-margin-top:130px}.chat-perso{margin-top:-6px}
+/* Petit vitrier redessiné (17/12/2026) : plus grand, il cligne des yeux */
+.chat-perso{width:74px;height:88px;flex-basis:74px;margin-top:-14px}
+@media (min-width:760px){.chat-perso{width:90px;height:108px;flex-basis:90px}}
+.chat-perso .pv-yeux{transform-box:fill-box;transform-origin:50% 50%;animation:pv-cligne 4.5s infinite}
+@keyframes pv-cligne{0%,92%,100%{transform:none}95%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.chat-perso .pv-yeux{animation:none}}
