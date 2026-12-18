@@ -106,7 +106,7 @@
   function qEmplacement(){
     var opts=[].slice.call(em.options).filter(function(o){return o.value;}).map(function(o){return [o.text,o.value];});
     if(opts.length===1){ fixer(em,opts[0][1]); mq=/Marquise/.test(opts[0][1]); anime('coucou',1800); return dit('Bonjour ! Je suis le petit vitrier de Miroiterie Winter. Je vous fais le prix de votre <b>marquise ou verrière</b> tout de suite. Quel verre faut-il mettre ?',qVerre); }
-    anime('coucou',1800); dit('Bonjour ! Je suis le petit vitrier de Miroiterie Winter. Je vous fais le prix tout de suite, en quelques questions. <b>Où est le verre à remplacer ?</b>',function(){
+    anime('coucou',1800); dit('Bonjour ! Je suis le petit vitrier de Miroiterie Winter. Je vous fais le prix tout de suite, en quelques questions. <b>Où est le verre à remplacer ?</b><small>Paroi ou pare-douche : c\'est du verre de sécurité spécial, sur devis seulement.</small>',function(){
       boutons(opts,function(v){ fixer(em,v); mq=/Marquise/.test(v); qVerre(); });
     });
   }
