@@ -347,3 +347,46 @@ CARTES_SERVICES = {
 
 # Ordre d'affichage des services
 SERVICES_POSE = {k: SERVICES_POSE[k] for k in ["urgences","fenetres","volets","miroirs","douches","verrieres","serrurerie","chatieres"]}
+
+# Murs de miroirs (19/12/2026, demande de Dwinter : « apparaître partout comme les autres pages »).
+# La page principale /mur-de-miroirs/ est faite à part (page_mur_miroir dans generer_site.py, avec formulaire) ;
+# cette entrée sert aux pages ville × service, aux encarts et aux liens.
+SERVICES_POSE["murs"] = dict(
+    slug="mur-de-miroirs", court="Mur de miroirs", nom="pose d'un mur de miroirs",
+    titre="Mur de miroirs sur mesure : sport, hôtel | Miroiterie Winter",
+    desc="Murs de miroirs et damiers en miroir sur mesure pour salles de sport, hôtels, studios, coiffeurs et particuliers.",
+    h1="Murs de miroirs sur mesure",
+    lead="Salles de sport, hôtels, studios de danse, coiffeurs et particuliers : nous découpons et posons vos miroirs à la taille de votre mur, en plein mur ou en damier, en miroir de sécurité si besoin.",
+    image=None,
+    blocs=[
+      ("Ce que nous posons",["Murs de miroirs pour salles de sport et studios de danse","Miroirs de sécurité : feuilletés ou avec film collé au dos","Damiers et carreaux de miroir, bords polis","Miroirs pour halls d'hôtel, couloirs, chambres et restaurants","Postes de coiffage et cabines d'essayage"]),
+      ("Comment ça se passe",["Vous nous envoyez une photo du mur et ses dimensions à peu près","Nous vous répondons avec un devis","Nous venons prendre les mesures exactes","Les miroirs sont découpés et façonnés à vos mesures","Pose à un horaire convenu ensemble"]),
+    ],
+    faq=[("Quel miroir pour une salle de sport ?","Un miroir de sécurité : miroir feuilleté, ou miroir avec un film de sécurité collé au dos. Si le miroir reçoit un choc, les morceaux restent tenus au lieu de tomber."),
+         ("Pouvez-vous faire un mur en damier de miroirs ?","Oui. Nous découpons des carreaux de miroir à la taille voulue, bords polis, et nous les posons en damier, en quinconce ou en bandes."),
+         ("Sur quel mur peut-on poser un miroir ?","Sur la plupart des murs : plâtre, plaque de plâtre, béton, carrelage. Nous regardons le mur avant la pose pour choisir la bonne fixation.")],
+)
+CARTES_SERVICES["murs"] = "Murs de miroirs et damiers pour salles de sport, hôtels, studios, coiffeurs et particuliers, en miroir de sécurité si besoin."
+SERVICES_POSE = {k: SERVICES_POSE[k] for k in ["urgences","fenetres","volets","miroirs","murs","douches","verrieres","serrurerie","chatieres"]}
+
+# Texte « mur de miroirs » propre à chaque ville (19/12/2026)
+TEXTES_MUR = {
+  "rosny-sous-bois":"À Rosny-sous-Bois, notre ville, nous posons des murs de miroirs dans les salles de sport, les commerces et les appartements, du centre au plateau d'Avron.",
+  "montreuil":"À Montreuil, studios de danse, ateliers et salles de sport nous confient leurs grands murs de miroirs : nous les découpons sur mesure et les posons.",
+  "noisy-le-sec":"À Noisy-le-Sec, voisine de Rosny-sous-Bois, nous posons des murs de miroirs pour les salles de sport, les salons de coiffure et les particuliers.",
+  "villemomble":"À Villemomble, nous posons des murs de miroirs et des damiers dans les maisons : salon, entrée ou salle de sport à la maison.",
+  "bondy":"À Bondy, nous posons des miroirs muraux pour les clubs de sport, les commerces et les logements, en miroir de sécurité si besoin.",
+  "bagnolet":"À Bagnolet, aux portes de Paris, nous posons des murs de miroirs dans les salles de sport, les studios et les salons de coiffure.",
+  "fontenay-sous-bois":"À Fontenay-sous-Bois, nous posons des murs de miroirs pour les salles de sport, les bureaux et les particuliers.",
+  "vincennes":"À Vincennes, un mur de miroirs agrandit un hall, un couloir ou une boutique : nous le découpons à vos mesures et le posons.",
+  "romainville":"À Romainville, nous posons des murs de miroirs dans les salles de sport, les studios de danse et les logements neufs.",
+  "gagny":"À Gagny, nous posons des murs de miroirs et des damiers dans les maisons comme dans les salles de sport.",
+  "le-raincy":"Au Raincy, nous posons des murs de miroirs et des damiers aux bords polis, pour les commerces et les maisons.",
+  "neuilly-plaisance":"À Neuilly-Plaisance, voisine de Rosny-sous-Bois, nous posons des murs de miroirs pour les particuliers et les professionnels.",
+  "neuilly-sur-marne":"À Neuilly-sur-Marne, nous posons des murs de miroirs dans les salles de sport, les halls de résidence et les logements.",
+  "le-perreux-sur-marne":"Au Perreux-sur-Marne, nous posons des murs de miroirs dans les maisons, les restaurants et les salles de sport.",
+  "nogent-sur-marne":"À Nogent-sur-Marne, hôtels, restaurants et salons de coiffure nous confient leurs miroirs muraux, découpés et posés sur mesure.",
+  "noisy-le-grand":"À Noisy-le-Grand, nous posons des murs de miroirs pour les salles de sport, les bureaux, les hôtels et les commerces.",
+  "bobigny":"À Bobigny, nous posons des murs de miroirs pour les clubs de sport, les commerces et les halls d'immeuble.",
+  "paris":"À Paris, nous posons des murs de miroirs dans les salles de sport, studios de danse, hôtels, restaurants et salons de coiffure, surtout dans l'est parisien.",
+}
