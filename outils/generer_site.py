@@ -374,7 +374,7 @@ def pied():
     <div><p class="ftitre">Miroiterie Winter</p><p>Vitrier, miroitier et serrurier à Rosny-sous-Bois (93), intervention 24h/24 dans toute l'Île-de-France.</p>
       <p class="reseaux"><a href="{INSTAGRAM}" rel="noopener" target="_blank" aria-label="Instagram Miroiterie Winter">{ICON_IG}<span>Instagram</span></a><a href="{MAPS}" rel="noopener" target="_blank" aria-label="Miroiterie Winter sur Google Maps">{ICON_MAP}<span>Google Maps</span></a></p>
       <p><a class="lien-avis" href="{AVIS}" rel="noopener" target="_blank">★ Laisser un avis Google</a></p></div>
-    <div><p class="ftitre">Sur le site</p><ul><li><a href="/#services">Nos services</a></li><li><a href="/vitrier-urgence/">Vitrier d'urgence 24h/24</a></li><li><a href="/reservation-vitre/">Réserver en ligne, dès 170 €</a></li><li><a href="/pose-de-fenetres/">Pose de fenêtres</a></li><li><a href="/pose-de-volets-roulants/">Pose de volets roulants</a></li><li><a href="/miroir-sur-mesure/">Miroir sur mesure</a></li><li><a href="/paroi-de-douche/">Paroi de douche</a></li><li><a href="/verriere-marquise/">Verrière et marquise</a></li><li><a href="/serrurerie-cremone/">Serrurerie et crémones</a></li><li><a href="/pose-de-chatiere/">Pose de chatière</a></li><li><a href="/#avis">Avis clients</a></li><li><a href="/#zone">Zone d'intervention</a></li><li><a href="/#faq">Questions fréquentes</a></li><li><a href="/#contact">Contact et devis</a></li></ul></div>
+    <div><p class="ftitre">Sur le site</p><ul><li><a href="/#services">Nos services</a></li><li><a href="/vitrier-urgence/">Vitrier d'urgence 24h/24</a></li><li><a href="/reservation-vitre/">Réserver en ligne, dès 170 €</a></li><li><a href="/pose-de-fenetres/">Pose de fenêtres</a></li><li><a href="/pose-de-volets-roulants/">Pose de volets roulants</a></li><li><a href="/miroir-sur-mesure/">Miroir sur mesure</a></li><li><a href="/mur-de-miroirs/">Murs de miroirs : sport, hôtels</a></li><li><a href="/paroi-de-douche/">Paroi de douche</a></li><li><a href="/verriere-marquise/">Verrière et marquise</a></li><li><a href="/serrurerie-cremone/">Serrurerie et crémones</a></li><li><a href="/pose-de-chatiere/">Pose de chatière</a></li><li><a href="/#avis">Avis clients</a></li><li><a href="/#zone">Zone d'intervention</a></li><li><a href="/#faq">Questions fréquentes</a></li><li><a href="/#contact">Contact et devis</a></li></ul></div>
     <div><p class="ftitre">Villes</p><ul class="villes-pied"><li><a href="/">Vitrier Rosny-sous-Bois</a></li>{"".join(f'<li><a href="/{v["slug"]}/">Vitrier {e(v["nom"])}</a></li>' for v in VILLES if v["slug"] in VILLES_PIED)}</ul></div>
     <div><p class="ftitre">Départements</p><ul><li><a href="/vitrier-paris/">Vitrier Paris (75)</a></li>{"".join(f'<li><a href="/{d["slug"]}/">Vitrier {e(d["nom"])} ({d["num"]})</a></li>' for d in DEPARTEMENTS)}</ul></div>
   </div>
@@ -429,6 +429,8 @@ def bouton_cta(cta):
         return '<a class="btn-cta" href="/reservation-vitre/">Vitre cassée : devis en ligne, dès 170\u00a0€</a>'
     if cta == "marquise":  # demande de Dwinter du 04/12/2026 : devis en ligne aussi pour les marquises et verrières (verre simple)
         return '<a class="btn-cta" href="/reservation-vitre/?verre=marquise">Marquise, verrière : devis en ligne</a>' + bouton_cta("devis")
+    if cta == "projet":  # page murs de miroirs (19/12/2026)
+        return '<a class="btn btn-devis" href="#projet">Décrire mon projet</a>'
     if cta == "chat":  # demande de Dwinter du 17/12/2026 : bouton bien visible vers le devis en question-réponse
         return '<a class="btn btn-devis" href="#chat"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg> Faire mon devis en ligne</a>'
     if cta == "devis":
@@ -754,6 +756,91 @@ def bloc_attente(S):
 </div></div></section>
 '''
 
+# ---------------------------------------------------------------- murs de miroirs (19/12/2026)
+# Demande de Dwinter : une offre « murs de miroirs sur mesure » (damiers, projets muraux) pour salles de sport,
+# hôtels, studios, coiffeurs et particuliers, à partir de la page miroirs. Formulaire « projet-mur-miroir » (Netlify Forms).
+MUR_FAQ = [
+  ("Quel miroir pour une salle de sport ?","Un miroir de sécurité : miroir feuilleté, ou miroir avec un film de sécurité collé au dos. Si le miroir reçoit un choc, les morceaux restent tenus au lieu de tomber. Nous vous conseillons la bonne solution selon la salle."),
+  ("Pouvez-vous faire un mur en damier de miroirs ?","Oui. Nous découpons des carreaux de miroir à la taille voulue, bords polis, et nous les posons en damier, en quinconce ou en bandes, sur tout le mur ou sur une partie."),
+  ("Comment se passe un devis pour un mur de miroirs ?","Envoyez-nous une photo du mur et ses dimensions à peu près. Nous vous répondons avec un devis, puis nous venons prendre les mesures exactes avant la découpe."),
+  ("Sur quel mur peut-on poser un miroir ?","Sur la plupart des murs : plâtre, plaque de plâtre, béton, carrelage. Nous regardons le mur avant la pose pour choisir la bonne fixation."),
+  ("Intervenez-vous pour les professionnels dans toute l'Île-de-France ?","Oui. Nous posons des miroirs pour les salles de sport, hôtels, restaurants, studios de danse, salons de coiffure, boutiques et particuliers, à Paris et dans toute l'Île-de-France."),
+]
+MUR_LIEUX = [
+  ("Salles de sport et studios","Musculation, danse, yoga, boxe, cross-training : grands miroirs du sol jusqu'en haut, joints bien alignés, en miroir de sécurité."),
+  ("Hôtels et restaurants","Halls, couloirs, chambres, salles de bain, ascenseurs : des miroirs qui agrandissent l'espace et apportent de la lumière."),
+  ("Coiffeurs, instituts, boutiques","Postes de coiffage, cabines d'essayage, murs de boutique : miroirs découpés à la taille de chaque emplacement."),
+  ("Particuliers","Salon, entrée, chambre, dressing : un mur de miroirs ou un damier pour agrandir la pièce."),
+]
+MUR_ENCART = """<section class="fond"><div class="wrap"><div class="encart-mur"><p class="eyebrow">Professionnels</p><h2>Murs de miroirs et damiers</h2><p>Salles de sport, hôtels, studios, coiffeurs : nous posons des murs entiers de miroirs, en miroir de sécurité si besoin.</p><p><a class="lien-fort" href="/mur-de-miroirs/">Voir les murs de miroirs →</a></p></div></div></section>
+"""
+MUR_FORM = """<section id="projet"><div class="wrap resa">
+  <div><p class="eyebrow">Votre projet</p><h2>Décrivez votre mur de miroirs</h2><p>Nous vous répondons avec un devis. Pour aller plus vite, ajoutez une photo du mur. Vous pouvez aussi nous appeler au <a href="TEL_LIEN">TEL</a>.</p></div>
+  <form class="resa-form mur-form" name="projet-mur-miroir" method="POST" action="/mur-de-miroirs/merci/" data-netlify="true" netlify-honeypot="adresse_web" enctype="multipart/form-data">
+    <input type="hidden" name="form-name" value="projet-mur-miroir">
+    <p class="cache"><label>Ne pas remplir<input name="adresse_web"></label></p>
+    <fieldset class="etape"><div class="coord">
+      <label>Type de lieu<select name="lieu" required><option value="">Choisir…</option><option>Salle de sport</option><option>Studio de danse ou de yoga</option><option>Hôtel</option><option>Restaurant ou bar</option><option>Coiffeur ou institut</option><option>Boutique</option><option>Logement (particulier)</option><option>Autre</option></select></label>
+      <label>Votre projet<select name="projet" required><option value="">Choisir…</option><option>Mur de miroirs (plein mur)</option><option>Damier en miroir</option><option>Plusieurs miroirs séparés</option><option>Je ne sais pas encore</option></select></label>
+      <label>Taille du mur, à peu près<input name="taille" placeholder="ex. 6 m de long × 2,5 m de haut" required></label>
+      <label>Ville<input name="ville" autocomplete="address-level2" required></label>
+      <label>Prénom et nom<input name="nom" autocomplete="name" required></label>
+      <label>Entreprise (facultatif)<input name="entreprise" autocomplete="organization"></label>
+      <label>Téléphone<input type="tel" name="telephone" autocomplete="tel" inputmode="tel" required></label>
+      <label>E-mail<input type="email" name="email" autocomplete="email" inputmode="email"></label>
+      <label class="large">Photo du mur (facultatif)<input type="file" name="photo_mur" accept="image/*"></label>
+      <label class="large">Précisions (facultatif)<textarea name="message" rows="3" placeholder="Hauteur sous plafond, type de mur, date souhaitée…"></textarea></label>
+    </div></fieldset>
+    <button class="btn btn-resa" type="submit">Envoyer mon projet</button>
+  </form>
+</div></section>
+"""
+MUR_CORPS = """<section><div class="wrap">
+  <div><p class="eyebrow">Pour qui</p><h2>Un mur de miroirs pour chaque lieu</h2></div>
+  <div class="blocs deux mur-lieux">CARTES</div>
+</div></section>
+<section class="fond"><div class="wrap"><div class="blocs deux">
+  <div class="bloc"><h2>Miroir de sécurité pour les salles de sport</h2><ul>
+    <li>Miroir feuilleté, ou miroir avec un film de sécurité collé au dos.</li>
+    <li>En cas de choc, les morceaux restent tenus au lieu de tomber.</li>
+    <li>Grands formats posés du sol jusqu'en haut, joints alignés.</li>
+    <li>Fixation choisie selon votre mur : plâtre, béton, carrelage.</li></ul></div>
+  <div class="bloc"><h2>Damiers et projets muraux</h2><ul>
+    <li>Carreaux de miroir découpés à la taille voulue, bords polis.</li>
+    <li>Pose en damier, en quinconce, en bandes ou en plein mur.</li>
+    <li>Un mur entier ou seulement une partie : derrière un comptoir, dans un couloir, au-dessus d'un banc.</li>
+    <li>Nous venons prendre les mesures exactes avant la découpe.</li></ul></div>
+</div></div></section>
+<section><div class="wrap">
+  <div><p class="eyebrow">Comment ça se passe</p><h2>De la photo du mur à la pose</h2></div>
+  <ol class="mur-etapes"><li><b>Vous nous envoyez</b> une photo du mur et ses dimensions à peu près.</li><li><b>Nous vous répondons</b> avec un devis.</li><li><b>Nous venons</b> prendre les mesures exactes.</li><li><b>Nous découpons et posons</b> vos miroirs, à un horaire convenu ensemble.</li></ol>
+</div></section>
+"""
+def page_mur_miroir():
+    chemin = "/mur-de-miroirs/"
+    ariane = [("Accueil","/"),("Miroir sur mesure","/miroir-sur-mesure/"),("Murs de miroirs",chemin)]
+    svc = {"@context":"https://schema.org","@type":"Service","name":"Murs de miroirs sur mesure","serviceType":"Pose de murs de miroirs","description":"Murs de miroirs et damiers en miroir sur mesure pour salles de sport, hôtels, studios, coiffeurs et particuliers.","provider":{"@id":DOMAINE+"/#entreprise"},"areaServed":[{"@type":"AdministrativeArea","name":"Île-de-France"}],"url":DOMAINE+chemin}
+    ld = [ENTREPRISE, svc, fil_ld(ariane), faq_ld(MUR_FAQ)]
+    h = tete("Mur de miroirs sur mesure : sport, hôtel | Miroiterie Winter",
+             "Murs de miroirs et damiers en miroir sur mesure pour salles de sport, hôtels, studios, coiffeurs et particuliers. Paris et Île-de-France. Devis immédiat.", chemin, ld)
+    h += '<div class="wrap">' + fil(ariane) + '</div>'
+    h += hero("Miroiterie Winter · Professionnels et particuliers", "Murs de miroirs sur mesure.",
+              "Salles de sport, hôtels, studios de danse, coiffeurs et particuliers : nous découpons et posons vos miroirs à la taille de votre mur, en plein mur ou en damier. Paris et toute l'Île-de-France.", cta="projet")
+    cartes = "".join(f'<div class="bloc"><h3>{e(t)}</h3><p>{e(d)}</p></div>' for t, d in MUR_LIEUX)
+    h += MUR_CORPS.replace("CARTES", cartes)
+    h += bloc_photos("miroirs", fond=True, sous_titre="Nos miroirs posés")
+    h += MUR_FORM.replace("TEL_LIEN", TEL_LIEN).replace(">TEL<", ">" + TEL + "<")
+    h += '<section class="fond"><div class="wrap"><p>Un seul miroir, rond ou ovale ? Voir <a class="lien-fort" href="/miroir-sur-mesure/">Miroir sur mesure →</a></p></div></section>\n'
+    h += bloc_avis()
+    h += bloc_faq(MUR_FAQ, "Murs de miroirs : vos questions")
+    h += pied()
+    ecrire(chemin, h); PAGES.append((chemin, "0.9"))
+    chemin = "/mur-de-miroirs/merci/"
+    h = tete("Projet reçu | Miroiterie Winter", "Votre projet de mur de miroirs est bien reçu.", chemin, robots="noindex")
+    h += hero("C'est envoyé", "Merci, votre projet est bien reçu.", "Nous regardons votre demande et nous vous répondons avec un devis. Pour une question, appelez-nous directement.", facts=False, cta=None)
+    h += pied()
+    ecrire(chemin, h)
+
 def page_pose(key):
     S = SERVICES_POSE[key]
     chemin = f'/{S["slug"]}/'
@@ -770,7 +857,7 @@ def page_pose(key):
     villes = "".join(f'<a href="/{S["slug"]}/{vs}/">{e(S["court"])} {e(n)}</a>' for vs,n,_c,_a,_f,_v,_l in VILLES_POSE)
     deps = "".join(f'<a href="/{d["slug"]}/">{e(d["nom"])} ({d["num"]})</a>' for d in DEPARTEMENTS)
     h += f'''<section><div class="wrap"><div class="blocs deux">{image + blocs if key == "chatieres" else blocs + image}</div></div></section>
-{galerie}{bloc_diaporama(S, fond=True)}{bloc_photos(key, fond=not S.get("diaporama"))}{bloc_resa() if key == "urgences" else ""}{bloc_sujets() if key == "urgences" else ""}{bloc_videos(key)}<section class="fond"><div class="wrap"><div><p class="eyebrow">Près de chez vous</p><h2>{e(S["court"])} dans votre ville</h2></div><div class="villes">{villes}</div>
+{galerie}{MUR_ENCART if key == "miroirs" else ""}{bloc_diaporama(S, fond=True)}{bloc_photos(key, fond=not S.get("diaporama"))}{bloc_resa() if key == "urgences" else ""}{bloc_sujets() if key == "urgences" else ""}{bloc_videos(key)}<section class="fond"><div class="wrap"><div><p class="eyebrow">Près de chez vous</p><h2>{e(S["court"])} dans votre ville</h2></div><div class="villes">{villes}</div>
 <p>Nous intervenons aussi dans toute l'Île-de-France :</p><div class="villes">{deps}</div>
 {liens_autres_services(key)}</div></section>
 {bloc_avis()}
@@ -1218,6 +1305,7 @@ def page_404():
     open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write(marquer_contacts(h.replace(" ?", "\u00a0?"), "/404/"))
 
 page_accueil()
+page_mur_miroir()
 for v in VILLES:
     if v["slug"] in VILLES_ACTIVES: page_ville(v)
 for v in ARRONDISSEMENTS:
