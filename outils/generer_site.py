@@ -15,7 +15,7 @@ TEL_LIEN = "tel:+33783386824"
 SMS_LIEN = "sms:+33783386824"
 MAIL = "miroiterie.winter@gmail.com"
 ADRESSE = "141 rue du Général Leclerc, 93110 Rosny-sous-Bois"
-NOTE, NB_AVIS = "4,9", 62
+NOTE, NB_AVIS = "4,9", 63
 INSTAGRAM = "https://www.instagram.com/miroiterie_winter/"
 MAPS = "https://maps.google.com/maps?cid=10857902701694603854"
 AVIS = "https://search.google.com/local/writereview?placeid=ChIJ51-lGxwT5kcRTtJCxPoEr5Y"
@@ -269,10 +269,10 @@ REALISATIONS = [
 ]
 
 AVIS_CLIENTS = [  # (texte, prénom, mois) : avis Google 5 étoiles, prénom seulement
+  ("Moins de 4 heures entre le premier rendez-vous pour la prise de cotes et la pose d'une vitre toute neuve. Sérieux, disponible, professionnel et ponctuel, je le recommande vivement !","Ariel","décembre 2026"),
   ("Remplacement d'une vitre de porte-fenêtre pour y ajouter une chatière. Prestation nickel et intervention très rapide. Je recommande la Miroiterie Winter sans hésitation !","Victor","novembre 2026"),
   ("J'ai fait appel à la Miroiterie Winter pour la réparation d'un volet roulant. Je suis très satisfaite. Professionnel sérieux et réactif, je recommande !","Audrey","novembre 2026"),
   ("L'installation de ma fenêtre s'est très bien passée. Intervention rapide, efficace et soignée, avec un vrai professionnalisme. Le résultat est nickel !","Melinda","novembre 2026"),
-  ("Dépannage d'urgence sur une porte-fenêtre bloquée en position ouverte : il est venu de nuit ! Hyper réactif et très professionnel.","Sarah","octobre 2026"),
 ]
 
 FAQ_ACCUEIL = [
