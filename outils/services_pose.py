@@ -12,7 +12,8 @@ SERVICES_POSE = {
     lead="Effraction, choc, tempête ou accident : une vitre brisée ne peut pas attendre. Nous répondons 24h/24 et 7j/7, nous sécurisons votre logement ou votre commerce, puis nous posons un verre neuf aux bonnes mesures. Devis immédiat.",
     image=("avant-apres-vitre-cassee-nuit","Avant / après : vitre fendue tenue par du ruban adhésif, remplacée par un verre neuf dans le cadre d'origine"),
     # Diaporama avant / après (demande de Dwinter du 12/12/2026) : défile tout seul sur la page et les pages villes
-    diaporama=[("avant-apres-double-vitrage-fendu-nuit","Double vitrage fendu","Le double vitrage était fendu en bas. Nous avons remplacé seulement le vitrage : la fenêtre est conservée."),
+    diaporama=[("avant-apres-double-vitrage-paris-9-nuit","Double vitrage à Paris 9e","Le double vitrage était éclaté et tenu par du ruban. Nouveau double vitrage posé, la fenêtre PVC est gardée."),
+               ("avant-apres-double-vitrage-fendu-nuit","Double vitrage fendu","Le double vitrage était fendu en bas. Nous avons remplacé seulement le vitrage : la fenêtre est conservée."),
                ("avant-apres-vitre-cassee-nuit","Vitre cassée remplacée","La vitre était fendue et tenue par du ruban adhésif. Verre neuf coupé aux mesures et posé dans le cadre d'origine."),
                ("avant-apres-chatiere-nuit","Chatière dans un double vitrage","Double vitrage refait, percé pour la chatière, sans changer la porte-fenêtre."),
                # 22 avant / après envoyés par Dwinter le 13/12/2026
