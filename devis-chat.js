@@ -102,6 +102,29 @@
     zone.appendChild(fo); var p=fo.querySelector('input'); if(p&&matchMedia('(min-width:760px)').matches) p.focus(); bas();
   }
 
+  // Mesures au curseur (demande de Dwinter du 30/12/2026 : « pas besoin de les écrire ») : on fait glisser,
+  // + / − pour ajuster au centimètre, la vitre dessinée change de taille. fn(largeur, hauteur)
+  function curseurs(fn){
+    zone.innerHTML=''; var l=parseInt($('largeur').value,10)||60, h=parseInt($('hauteur').value,10)||100, MAX=300;
+    var fo=document.createElement('form'); fo.className='chat-mesures'; fo.noValidate=true;
+    var ligne=function(id,nom,v){return '<div class="cm-ligne"><label for="'+id+'">'+nom+' <output id="'+id+'-o">'+v+' cm</output></label>'
+      +'<div class="cm-regle"><button type="button" class="cm-pas" data-c="'+id+'" data-d="-1" aria-label="'+nom+' : 1 cm de moins">−</button>'
+      +'<input type="range" id="'+id+'" min="10" max="'+MAX+'" step="1" value="'+v+'">'
+      +'<button type="button" class="cm-pas" data-c="'+id+'" data-d="1" aria-label="'+nom+' : 1 cm de plus">+</button></div></div>';};
+    fo.innerHTML='<div class="cm-champs">'+ligne('c-l','Largeur',l)+ligne('c-h','Hauteur',h)+'</div>'
+      +'<div class="cm-apercu" aria-hidden="true"><span class="cm-vitre" id="cm-vitre"></span><small id="cm-surf"></small></div>'
+      +'<button class="btn" type="submit">Valider</button>';
+    zone.appendChild(fo);
+    var il=fo.querySelector('#c-l'), ih=fo.querySelector('#c-h'), v=fo.querySelector('#cm-vitre');
+    function maj(){ l=+il.value; h=+ih.value; fo.querySelector('#c-l-o').textContent=l+' cm'; fo.querySelector('#c-h-o').textContent=h+' cm';
+      var k=96/Math.max(200,l,h); v.style.width=Math.max(8,l*k)+'px'; v.style.height=Math.max(8,h*k)+'px';
+      fo.querySelector('#cm-surf').textContent=(l*h/1e4).toFixed(2).replace('.',',')+' m²'; }
+    il.addEventListener('input',maj); ih.addEventListener('input',maj);
+    fo.addEventListener('click',function(e){ var b=e.target.closest('.cm-pas'); if(!b) return; var i=fo.querySelector('#'+b.dataset.c); i.value=Math.min(MAX,Math.max(10,+i.value+(+b.dataset.d))); maj(); });
+    fo.addEventListener('submit',function(e){ e.preventDefault(); repond(l+' cm × '+h+' cm'); fn(String(l),String(h)); });
+    maj(); bas();
+  }
+
   var em=$('emplacement'), mq=false;
   function qEmplacement(){
     var opts=[].slice.call(em.options).filter(function(o){return o.value;}).map(function(o){return [o.text,o.value];});
@@ -114,14 +137,17 @@
     var r=[].slice.call(f.querySelectorAll('input[name="type_verre"]')).map(function(x){var s=x.parentElement;return [x.value,x.getAttribute('data-cle'),(s.querySelector('small')||{}).textContent||''];});
     var go=function(){ boutons(r,function(cle){
       var x=f.querySelector('input[name="type_verre"][data-cle="'+cle+'"]'); if(x){x.checked=true;x.dispatchEvent(new Event('change',{bubbles:true}));}
-      if(cle==='double'||cle==='miroir') return dit('Pour un '+(cle==='double'?'double vitrage':'miroir')+', le prix se fait <b>sur devis</b>. Donnez-moi quand même les mesures : avec vos photos, nous vous répondons vite avec un prix.',mq?qHauteur:qNombre);
-      mq?qHauteur():qNombre();
+      if(cle==='double'||cle==='miroir') return dit('Pour un '+(cle==='double'?'double vitrage':'miroir')+', le prix se fait <b>sur devis</b>. Donnez-moi quand même les mesures : avec vos photos, nous vous répondons vite avec un prix.',qHauteur);
+      qHauteur();
     }); };
     if(fil.children.length>1) dit(ok()+'<b>Quel type de verre ?</b> Pas sûr ? Choisissez « Je ne sais pas » : on le verra sur votre photo.',go); else go();
   }
   function qHauteur(){
+    // (flux : type de verre → hauteur → forme si marquise → nombre)
     var o=[].slice.call($('hauteur_sol').options).filter(function(x){return x.value;}).map(function(x){return [x.text,x.value];});
-    dit(ok()+'<b>À quelle hauteur</b> est la marquise ou la verrière, à peu près ?',function(){ boutons(o,function(v){ fixer($('hauteur_sol'),v); qForme(); }); });
+    // Demandé pour TOUS les verres (demande de Dwinter du 30/12/2026), pas seulement les marquises : à 2 m et plus, supplément par verre compté dans le prix, jamais détaillé.
+    var q=mq?'<b>À quelle hauteur</b> est la marquise ou la verrière, à peu près ?':'<b>Le verre est-il en hauteur ?</b> Depuis là où l\'on se tient pour travailler (une fenêtre d\'étage changée de l\'intérieur est « à hauteur d\'homme »).';
+    dit(ok()+q,function(){ boutons(o,function(v){ fixer($('hauteur_sol'),v); mq?qForme():qNombre(); }); });
   }
   function qForme(){
     var o=[].slice.call($('forme').options).filter(function(x){return x.value;}).map(function(x){return [x.text,x.value];});
@@ -139,9 +165,28 @@
     });
   }
   function qMesures(){
-    var n=parseInt($('nombre').value,10)||1;
-    dit('Je sors mon mètre… <b>Les mesures du verre</b>, à peu près, en centimètres'+(n>1?' (le plus grand si elles changent)':'')+'. Pas besoin d\'être précis : nous coupons le verre sur place à la bonne taille.',function(){
-      saisie([['c-l','Largeur (cm)','number','ex. 60'],['c-h','Hauteur (cm)','number','ex. 100']],'Valider',function(v){ fixer($('largeur'),v[0]); fixer($('hauteur'),v[1]); qVille(); });
+    var n=parseInt($('nombre').value,10)||1, mv=$('mesures-verres'); if(mv) fixer(mv,'');
+    var expl=' Pas besoin d\'être précis : nous coupons le verre sur place à la bonne taille.';
+    var une=function(intro){ dit(intro+expl,function(){ curseurs(function(l,h){ fixer($('largeur'),l); fixer($('hauteur'),h); qVille(); }); }); };
+    if(n<2||!mv) return une('Je sors mon mètre… <b>Réglez les mesures du verre</b> en faisant glisser les ronds orange.');
+    // Plusieurs verres : ont-ils tous la même taille ? Sinon, une mesure par verre (demande de Dwinter du 30/12/2026).
+    dit(ok()+'Les '+n+' verres font-ils <b>tous les mêmes mesures</b> ?',function(){
+      boutons([['Oui, la même taille','oui'],['Non, des tailles différentes','non']],function(v){
+        if(v==='oui') return une('Je sors mon mètre… <b>Réglez les mesures d\'un verre</b> en faisant glisser les ronds orange.');
+        var L=[];
+        (function suivant(){
+          var i=L.length;
+          dit((i?ok():'Je sors mon mètre… On fait verre par verre. ')+'<b>Verre '+(i+1)+' sur '+n+'</b> : réglez ses mesures.'+(i?'':expl),function(){
+            curseurs(function(l,h){
+              L.push([+l,+h]); if(L.length<n){ fixer($('largeur'),l); fixer($('hauteur'),h); return suivant(); }
+              // Le plus grand verre va dans largeur / hauteur (lecture rapide, e-mails) ; le détail verre par verre dans mesures_verres.
+              var g=L.slice().sort(function(a,b){return b[0]*b[1]-a[0]*a[1];})[0];
+              fixer($('largeur'),String(g[0])); fixer($('hauteur'),String(g[1]));
+              fixer(mv,L.map(function(x){return x[0]+'x'+x[1];}).join(';')); qVille();
+            });
+          });
+        })();
+      });
     });
   }
   function qVille(){

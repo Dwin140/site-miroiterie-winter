@@ -31,22 +31,27 @@
     var v=f.querySelector('input[name="type_verre"]:checked'), cle=v?v.getAttribute('data-cle'):'clair', nomV=v?v.value:'Verre';
     // Verre en hauteur (2 m et plus, marquise, verrière ou échelle) : supplément par verre compté dans le prix, sans le détailler au client.
     var emp=$('emplacement').value, ech=(f.querySelector('select[name="acces"]')||{}).value||'', hs=$('hauteur_sol').value;
-    var mq=/Marquise/.test(emp); $('bloc-hauteur').hidden=!mq; $('hauteur_sol').required=mq; if(!mq)$('hauteur_sol').value=''; // question posée seulement pour marquise ou verrière
+    var mq=/Marquise/.test(emp); $('bloc-hauteur').hidden=false; $('hauteur_sol').required=mq; // question posée pour tous les verres depuis le 30/12/2026 (obligatoire pour marquise ou verrière)
     var fo=$('forme').value; $('bloc-forme').hidden=!mq; $('forme').required=mq; if(!mq)$('forme').value='';
     $('bloc-arc').hidden=!(mq&&fo==='melange');
     var haut=/Marquise/.test(emp)||/hauteur/i.test(ech)||/^(2|3|Plus)/.test(hs), maj=haut?n*(G.haut||40):0;
-    var pm=G.prix[cle], z=zone(cp), dim=nomV+' '+l+' × '+h+' cm'+(n>1?', '+n+' verres':'');
+    // Verres de tailles différentes (demande de Dwinter du 30/12/2026) : « 60x100;80x120 » dans mesures_verres, un par verre.
+    // Sinon, tous les verres ont la même taille (largeur × hauteur). Avec des tailles égales, le calcul est le même qu'avant.
+    var MV=(($('mesures-verres')||{}).value||'').split(';').map(function(x){var m=x.match(/^(\d+)x(\d+)$/);return m?[+m[1],+m[2]]:null;}).filter(Boolean);
+    var V=MV.length===n?MV:Array.apply(null,Array(n)).map(function(){return [l,h];}), diff=MV.length===n&&MV.some(function(x){return x[0]!==MV[0][0]||x[1]!==MV[0][1];});
+    var pm=G.prix[cle], z=zone(cp), dim=nomV+' '+(diff?V.map(function(x){return x[0]+' × '+x[1];}).join(' + ')+' cm':l+' × '+h+' cm'+(n>1?', '+n+' verres':''));
     var devis=function(t){montant.textContent='Sur devis';detail.textContent=t;prixChamp.value='Sur devis';detailChamp.value=dim+', ville : '+cp;};
     if(!l||!h){montant.textContent='dès '+G.min+' €';detail.textContent='Indiquez vos mesures pour voir le prix.';prixChamp.value='';detailChamp.value='';return;}
     if(!pm) return devis(dim+' : nous regardons vos photos et nous vous répondons avec un devis.');
-    if(Math.max(l,h)>G.max) return devis('Verre de plus de 2,50 m : envoyez quand même votre demande, nous vous appelons avec le prix.');
+    if(V.some(function(x){return Math.max(x[0],x[1])>G.max;})) return devis('Verre de plus de 2,50 m : envoyez quand même votre demande, nous vous appelons avec le prix.');
     if(z===false) return devis('Ville hors Île-de-France ou pas trouvée : choisissez-la dans la liste, ou envoyez quand même votre demande, nous vous appelons avec le prix.');
     // 2 compagnons : un côté de 2 m ou plus, toute marquise/verrière, ou 3 verres et plus de 1,50 × 1,50 m (demande de Dwinter du 03/12/2026).
-    var s=Math.max(l*h/1e4,G.m2_min), c=(Math.max(l,h)>=G.deux||mq||(n>=3&&Math.min(l,h)>=150))?2:1;
+    var SV=V.map(function(x){return Math.max(x[0]*x[1]/1e4,G.m2_min);}), st=SV.reduce(function(a,b){return a+b;},0), s=st/n;
+    var c=(V.some(function(x){return Math.max(x[0],x[1])>=G.deux;})||mq||V.filter(function(x){return Math.min(x[0],x[1])>=150;}).length>=3)?2:1;
     // Marquise/verrière : supplément par verre arrondi + marge de 30 % ; trou (chatière, clim) : prix de base. Rien de tout ça n'est détaillé au client.
     var na=!mq?0:fo==='arrondi'?n:fo==='melange'?Math.min(parseInt($('arcs').value,10)||1,n):0, arc=na*(G.arc||10), tk=$('trou').value, _a=($('aide-trou')&&($('aide-trou').hidden=!tk)), tr=tk?((G.trou||{})[tk]||0):0, marge=mq?(G.marge!=null?G.marge:0.1):0;
     // Chantier long : demi-journée (marquise/verrière, 4 verres et plus) = au moins G.demi h de pose ; journée (10 verres et plus) = au moins G.jour h. Rien n'est dit au client.
-    var lg=n>=10?2:(mq||n>=4)?1:0, t=Math.max(lg===2?(G.jour||8):lg?(G.demi||4):1,Math.ceil((0.5+n*(0.25+0.5*s))*2)/2), verre=n*s*pm, pose=t*G.taux*c;
+    var lg=n>=10?2:(mq||n>=4)?1:0, t=Math.max(lg===2?(G.jour||8):lg?(G.demi||4):1,Math.ceil((0.5+n*0.25+0.5*st)*2)/2), verre=st*pm, pose=t*G.taux*c;
     var tps=(t+' h').replace('.5',' h 30').replace(' h 30 h',' h 30');
     var lignes='Verre '+Math.round(verre)+' € · pose ('+tps+(lg===2?', journée bloquée':lg?', demi-journée bloquée':'')+(c===2?' à 2':'')+') '+Math.round(pose)+' € · intervention '+G.forfait+' €'+(maj?' · travail en hauteur'+(hs?' ('+hs+')':'')+' '+n+' × '+(G.haut||40)+' € = '+maj+' €':'')+(arc?' · '+na+' verre(s) arrondi(s) × '+(G.arc||10)+' € = '+arc+' €':'')+(tr?' · trou '+(tk==='chatiere'?'chatière':'clim/tuyau')+' '+tr+' €':'');
     if(!z){var sans=Math.ceil((verre+pose+G.forfait+maj+arc+tr)*(1+marge)/5)*5;montant.textContent=Math.max(G.min,sans)+' € + déplacement';detail.textContent=dim+' · choisissez votre ville pour le déplacement';prixChamp.value='';detailChamp.value='';return;}
