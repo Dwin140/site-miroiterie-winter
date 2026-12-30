@@ -313,6 +313,9 @@ ICON_SMS = '<svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><
 ICON_IG = '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM21.9 8c0-1.6-.4-3-1.6-4.2S17.6 2.1 16 2.1C14.4 2 9.6 2 8 2.1c-1.6 0-3 .4-4.2 1.6S2.1 6.4 2.1 8C2 9.6 2 14.4 2.1 16c0 1.6.4 3 1.6 4.2s2.6 1.6 4.2 1.6c1.6.1 6.4.1 8 0 1.6 0 3-.4 4.2-1.6s1.6-2.6 1.6-4.2c.1-1.6.1-6.4 0-8zM19.8 18a3 3 0 0 1-1.7 1.7c-1.2.5-4 .4-5.3.4s-4.1.1-5.3-.4A3 3 0 0 1 5.8 18c-.5-1.2-.4-4-.4-5.3s-.1-4.1.4-5.3A3 3 0 0 1 7.5 5.7c1.2-.5 4-.4 5.3-.4s4.1-.1 5.3.4A3 3 0 0 1 19.8 7.4c.5 1.2.4 4 .4 5.3s.1 4.1-.4 5.3z"/></svg>'
 ICON_MAP = '<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>'
 
+# Ouverture de fenêtre à l'arrivée (demande du 16/12/2026), styles en fin de style.css
+INTRO_FENETRE = '<script>/* Ouverture de fenêtre : une fois par visite, passée si moins de mouvement demandé */(function(){try{if(sessionStorage.getItem(\'mw-intro\')||matchMedia(\'(prefers-reduced-motion: reduce)\').matches)return;sessionStorage.setItem(\'mw-intro\',\'1\')}catch(e){return}document.write(\'<div id="intro-fenetre" aria-hidden="true"><div class="if-dormant"></div><div class="if-vantail g"><i class="if-carreau"></i><i class="if-carreau"></i></div><div class="if-vantail d"><i class="if-carreau"></i><i class="if-carreau"></i><span class="if-cremone"><span class="if-boitier"><b class="if-poignee"></b></span></span></div></div>\');var f=document.getElementById(\'intro-fenetre\'),fin=function(){if(f&&f.parentNode)f.parentNode.removeChild(f)};f.addEventListener(\'click\',function(){f.classList.add(\'passe\');setTimeout(fin,260)});setTimeout(fin,2600)})()</script>'
+
 def tete(titre, desc, chemin, ld=(), robots="index,follow", og_image="/images/partage-logo.jpg"):
     url = DOMAINE + chemin
     return f'''<!doctype html>
@@ -347,6 +350,7 @@ def tete(titre, desc, chemin, ld=(), robots="index,follow", og_image="/images/pa
 {"".join(jsonld(x) for x in ld)}
 </head>
 <body>
+{INTRO_FENETRE}
 <a class="sauter" href="#contenu">Aller au contenu</a>
 <header class="top"><div class="wrap">
   <a href="/" class="logo"><picture><source srcset="/images/logo-entete.webp" type="image/webp"><img src="/images/logo-entete.png" alt="Miroiterie Winter, vitrier serrurier" width="271" height="177"></picture></a>

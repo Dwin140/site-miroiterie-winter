@@ -30,6 +30,7 @@
 
 </head>
 <body>
+<script>/* Ouverture de fenêtre : une fois par visite, passée si moins de mouvement demandé */(function(){try{if(sessionStorage.getItem('mw-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;sessionStorage.setItem('mw-intro','1')}catch(e){return}document.write('<div id="intro-fenetre" aria-hidden="true"><div class="if-dormant"></div><div class="if-vantail g"><i class="if-carreau"></i><i class="if-carreau"></i></div><div class="if-vantail d"><i class="if-carreau"></i><i class="if-carreau"></i><span class="if-cremone"><span class="if-boitier"><b class="if-poignee"></b></span></span></div></div>');var f=document.getElementById('intro-fenetre'),fin=function(){if(f&&f.parentNode)f.parentNode.removeChild(f)};f.addEventListener('click',function(){f.classList.add('passe');setTimeout(fin,260)});setTimeout(fin,2600)})()</script>
 <a class="sauter" href="#contenu">Aller au contenu</a>
 <header class="top"><div class="wrap">
   <a href="/" class="logo"><picture><source srcset="/images/logo-entete.webp" type="image/webp"><img src="/images/logo-entete.png" alt="Miroiterie Winter, vitrier serrurier" width="271" height="177"></picture></a>
