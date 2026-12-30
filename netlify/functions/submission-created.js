@@ -51,7 +51,7 @@ exports.handler = async (event) => {
   const lignes = [
     ["Verre", d.type_verre],
     ["Emplacement", [d.emplacement, d.emplacement_detail].filter(Boolean).join(" · ")],
-    ["Mesures", d.largeur_cm && d.hauteur_cm ? `${d.largeur_cm} × ${d.hauteur_cm} cm${d.nombre_verres > 1 ? `, ${d.nombre_verres} verres` : ""}` : ""],
+    ["Mesures", d.mesures_verres ? d.mesures_verres.split(";").map(x => x.replace("x", " × ") + " cm").join(" + ") : d.largeur_cm && d.hauteur_cm ? `${d.largeur_cm} × ${d.hauteur_cm} cm${d.nombre_verres > 1 ? `, ${d.nombre_verres} verres` : ""}` : ""],
     ["Adresse", fiche.adresse],
     ["Créneau souhaité", [d.jour, d.creneau].filter(Boolean).join(", ")],
     ["Prix annoncé", prix ? `${prix} €, verre, pose et déplacement compris` : "sur devis : nous regardons vos photos et nous vous répondons avec un prix"],

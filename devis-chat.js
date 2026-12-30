@@ -162,9 +162,28 @@
     });
   }
   function qMesures(){
-    var n=parseInt($('nombre').value,10)||1;
-    dit('Je sors mon mètre… <b>Réglez les mesures du verre</b> en faisant glisser les ronds orange'+(n>1?' (le plus grand si elles changent)':'')+'. Pas besoin d\'être précis : nous coupons le verre sur place à la bonne taille.',function(){
-      curseurs(function(l,h){ fixer($('largeur'),l); fixer($('hauteur'),h); qVille(); });
+    var n=parseInt($('nombre').value,10)||1, mv=$('mesures-verres'); if(mv) fixer(mv,'');
+    var expl=' Pas besoin d\'être précis : nous coupons le verre sur place à la bonne taille.';
+    var une=function(intro){ dit(intro+expl,function(){ curseurs(function(l,h){ fixer($('largeur'),l); fixer($('hauteur'),h); qVille(); }); }); };
+    if(n<2||!mv) return une('Je sors mon mètre… <b>Réglez les mesures du verre</b> en faisant glisser les ronds orange.');
+    // Plusieurs verres : ont-ils tous la même taille ? Sinon, une mesure par verre (demande de Dwinter du 30/12/2026).
+    dit(ok()+'Les '+n+' verres font-ils <b>tous les mêmes mesures</b> ?',function(){
+      boutons([['Oui, la même taille','oui'],['Non, des tailles différentes','non']],function(v){
+        if(v==='oui') return une('Je sors mon mètre… <b>Réglez les mesures d\'un verre</b> en faisant glisser les ronds orange.');
+        var L=[];
+        (function suivant(){
+          var i=L.length;
+          dit((i?ok():'Je sors mon mètre… On fait verre par verre. ')+'<b>Verre '+(i+1)+' sur '+n+'</b> : réglez ses mesures.'+(i?'':expl),function(){
+            curseurs(function(l,h){
+              L.push([+l,+h]); if(L.length<n){ fixer($('largeur'),l); fixer($('hauteur'),h); return suivant(); }
+              // Le plus grand verre va dans largeur / hauteur (lecture rapide, e-mails) ; le détail verre par verre dans mesures_verres.
+              var g=L.slice().sort(function(a,b){return b[0]*b[1]-a[0]*a[1];})[0];
+              fixer($('largeur'),String(g[0])); fixer($('hauteur'),String(g[1]));
+              fixer(mv,L.map(function(x){return x[0]+'x'+x[1];}).join(';')); qVille();
+            });
+          });
+        })();
+      });
     });
   }
   function qVille(){
