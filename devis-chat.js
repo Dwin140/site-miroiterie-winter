@@ -102,6 +102,29 @@
     zone.appendChild(fo); var p=fo.querySelector('input'); if(p&&matchMedia('(min-width:760px)').matches) p.focus(); bas();
   }
 
+  // Mesures au curseur (demande de Dwinter du 30/12/2026 : « pas besoin de les écrire ») : on fait glisser,
+  // + / − pour ajuster au centimètre, la vitre dessinée change de taille. fn(largeur, hauteur)
+  function curseurs(fn){
+    zone.innerHTML=''; var l=parseInt($('largeur').value,10)||60, h=parseInt($('hauteur').value,10)||100, MAX=300;
+    var fo=document.createElement('form'); fo.className='chat-mesures'; fo.noValidate=true;
+    var ligne=function(id,nom,v){return '<div class="cm-ligne"><label for="'+id+'">'+nom+' <output id="'+id+'-o">'+v+' cm</output></label>'
+      +'<div class="cm-regle"><button type="button" class="cm-pas" data-c="'+id+'" data-d="-1" aria-label="'+nom+' : 1 cm de moins">−</button>'
+      +'<input type="range" id="'+id+'" min="10" max="'+MAX+'" step="1" value="'+v+'">'
+      +'<button type="button" class="cm-pas" data-c="'+id+'" data-d="1" aria-label="'+nom+' : 1 cm de plus">+</button></div></div>';};
+    fo.innerHTML='<div class="cm-champs">'+ligne('c-l','Largeur',l)+ligne('c-h','Hauteur',h)+'</div>'
+      +'<div class="cm-apercu" aria-hidden="true"><span class="cm-vitre" id="cm-vitre"></span><small id="cm-surf"></small></div>'
+      +'<button class="btn" type="submit">Valider</button>';
+    zone.appendChild(fo);
+    var il=fo.querySelector('#c-l'), ih=fo.querySelector('#c-h'), v=fo.querySelector('#cm-vitre');
+    function maj(){ l=+il.value; h=+ih.value; fo.querySelector('#c-l-o').textContent=l+' cm'; fo.querySelector('#c-h-o').textContent=h+' cm';
+      var k=96/Math.max(200,l,h); v.style.width=Math.max(8,l*k)+'px'; v.style.height=Math.max(8,h*k)+'px';
+      fo.querySelector('#cm-surf').textContent=(l*h/1e4).toFixed(2).replace('.',',')+' m²'; }
+    il.addEventListener('input',maj); ih.addEventListener('input',maj);
+    fo.addEventListener('click',function(e){ var b=e.target.closest('.cm-pas'); if(!b) return; var i=fo.querySelector('#'+b.dataset.c); i.value=Math.min(MAX,Math.max(10,+i.value+(+b.dataset.d))); maj(); });
+    fo.addEventListener('submit',function(e){ e.preventDefault(); repond(l+' cm × '+h+' cm'); fn(String(l),String(h)); });
+    maj(); bas();
+  }
+
   var em=$('emplacement'), mq=false;
   function qEmplacement(){
     var opts=[].slice.call(em.options).filter(function(o){return o.value;}).map(function(o){return [o.text,o.value];});
@@ -140,8 +163,8 @@
   }
   function qMesures(){
     var n=parseInt($('nombre').value,10)||1;
-    dit('Je sors mon mètre… <b>Les mesures du verre</b>, à peu près, en centimètres'+(n>1?' (le plus grand si elles changent)':'')+'. Pas besoin d\'être précis : nous coupons le verre sur place à la bonne taille.',function(){
-      saisie([['c-l','Largeur (cm)','number','ex. 60'],['c-h','Hauteur (cm)','number','ex. 100']],'Valider',function(v){ fixer($('largeur'),v[0]); fixer($('hauteur'),v[1]); qVille(); });
+    dit('Je sors mon mètre… <b>Réglez les mesures du verre</b> en faisant glisser les ronds orange'+(n>1?' (le plus grand si elles changent)':'')+'. Pas besoin d\'être précis : nous coupons le verre sur place à la bonne taille.',function(){
+      curseurs(function(l,h){ fixer($('largeur'),l); fixer($('hauteur'),h); qVille(); });
     });
   }
   function qVille(){
