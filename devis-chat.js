@@ -137,14 +137,17 @@
     var r=[].slice.call(f.querySelectorAll('input[name="type_verre"]')).map(function(x){var s=x.parentElement;return [x.value,x.getAttribute('data-cle'),(s.querySelector('small')||{}).textContent||''];});
     var go=function(){ boutons(r,function(cle){
       var x=f.querySelector('input[name="type_verre"][data-cle="'+cle+'"]'); if(x){x.checked=true;x.dispatchEvent(new Event('change',{bubbles:true}));}
-      if(cle==='double'||cle==='miroir') return dit('Pour un '+(cle==='double'?'double vitrage':'miroir')+', le prix se fait <b>sur devis</b>. Donnez-moi quand même les mesures : avec vos photos, nous vous répondons vite avec un prix.',mq?qHauteur:qNombre);
-      mq?qHauteur():qNombre();
+      if(cle==='double'||cle==='miroir') return dit('Pour un '+(cle==='double'?'double vitrage':'miroir')+', le prix se fait <b>sur devis</b>. Donnez-moi quand même les mesures : avec vos photos, nous vous répondons vite avec un prix.',qHauteur);
+      qHauteur();
     }); };
     if(fil.children.length>1) dit(ok()+'<b>Quel type de verre ?</b> Pas sûr ? Choisissez « Je ne sais pas » : on le verra sur votre photo.',go); else go();
   }
   function qHauteur(){
+    // (flux : type de verre → hauteur → forme si marquise → nombre)
     var o=[].slice.call($('hauteur_sol').options).filter(function(x){return x.value;}).map(function(x){return [x.text,x.value];});
-    dit(ok()+'<b>À quelle hauteur</b> est la marquise ou la verrière, à peu près ?',function(){ boutons(o,function(v){ fixer($('hauteur_sol'),v); qForme(); }); });
+    // Demandé pour TOUS les verres (demande de Dwinter du 30/12/2026), pas seulement les marquises : à 2 m et plus, supplément par verre compté dans le prix, jamais détaillé.
+    var q=mq?'<b>À quelle hauteur</b> est la marquise ou la verrière, à peu près ?':'<b>Le verre est-il en hauteur ?</b> Depuis là où l\'on se tient pour travailler (une fenêtre d\'étage changée de l\'intérieur est « à hauteur d\'homme »).';
+    dit(ok()+q,function(){ boutons(o,function(v){ fixer($('hauteur_sol'),v); mq?qForme():qNombre(); }); });
   }
   function qForme(){
     var o=[].slice.call($('forme').options).filter(function(x){return x.value;}).map(function(x){return [x.text,x.value];});

@@ -31,7 +31,7 @@
     var v=f.querySelector('input[name="type_verre"]:checked'), cle=v?v.getAttribute('data-cle'):'clair', nomV=v?v.value:'Verre';
     // Verre en hauteur (2 m et plus, marquise, verrière ou échelle) : supplément par verre compté dans le prix, sans le détailler au client.
     var emp=$('emplacement').value, ech=(f.querySelector('select[name="acces"]')||{}).value||'', hs=$('hauteur_sol').value;
-    var mq=/Marquise/.test(emp); $('bloc-hauteur').hidden=!mq; $('hauteur_sol').required=mq; if(!mq)$('hauteur_sol').value=''; // question posée seulement pour marquise ou verrière
+    var mq=/Marquise/.test(emp); $('bloc-hauteur').hidden=false; $('hauteur_sol').required=mq; // question posée pour tous les verres depuis le 30/12/2026 (obligatoire pour marquise ou verrière)
     var fo=$('forme').value; $('bloc-forme').hidden=!mq; $('forme').required=mq; if(!mq)$('forme').value='';
     $('bloc-arc').hidden=!(mq&&fo==='melange');
     var haut=/Marquise/.test(emp)||/hauteur/i.test(ech)||/^(2|3|Plus)/.test(hs), maj=haut?n*(G.haut||40):0;
