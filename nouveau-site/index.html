@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Miroiterie Winter | Essai nouveau site</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0a1328">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Public+Sans:wght@400;600&display=swap">
+<style>
+/* Essai « Cockpit » (30/12/2026) : univers appli de verre sombre, aux couleurs Miroiterie Winter.
+   Page à part, non indexée, ne touche pas au site en ligne. */
+:root{
+  --nuit:#070e20; --marine:#16325f; --marine2:#1f4680; --orange:#e8601c; --orange2:#ff8a3d;
+  --acier:#9db8dc; --blanc:#fff; --txt:#e9eef7; --txt2:#9aa8bf;
+  --verre:rgba(255,255,255,.065); --verre2:rgba(255,255,255,.11); --trait:rgba(255,255,255,.13);
+  --r:22px; --flou:blur(18px) saturate(140%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Public Sans",system-ui,sans-serif;color:var(--txt);background:var(--nuit);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,.titre{font-family:Archivo,sans-serif;letter-spacing:-.01em}
+/* Fond : nuit marine + lueurs orange et bleues, quadrillage léger, reflets de verre */
+.fond{position:fixed;inset:0;z-index:-1;overflow:hidden;background:
+  radial-gradient(60% 50% at 85% 0%,rgba(232,96,28,.38),transparent 70%),
+  radial-gradient(55% 55% at 0% 100%,rgba(31,70,128,.85),transparent 70%),
+  radial-gradient(40% 40% at 50% 55%,rgba(22,50,95,.7),transparent 70%),
+  linear-gradient(160deg,#0b1730,#070e20 60%)}
+.fond:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(80% 70% at 50% 40%,#000,transparent)}
+.fond i{position:absolute;width:140%;height:120px;left:-20%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.06),transparent);transform:rotate(-18deg);animation:reflet 11s linear infinite}
+.fond i:nth-child(2){animation-delay:-5.5s;height:60px}
+@keyframes reflet{from{top:-30%}to{top:130%}}
+.verre{background:var(--verre);border:1px solid var(--trait);border-radius:var(--r);backdrop-filter:var(--flou);-webkit-backdrop-filter:var(--flou);box-shadow:0 20px 50px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.12)}
+
+/* Cadre de l'appli */
+.app{display:grid;grid-template-columns:240px 1fr;gap:18px;min-height:100vh;padding:18px}
+.cote{position:sticky;top:18px;height:calc(100vh - 36px);display:flex;flex-direction:column;padding:22px 14px}
+.cote .logo{display:block;padding:4px 10px 22px}
+.cote .logo img{width:150px;height:auto;display:block}
+.cote small{display:block;font-size:11px;color:var(--txt2);text-transform:uppercase;letter-spacing:.14em;padding:0 12px 10px}
+.nav{display:flex;flex-direction:column;gap:4px}
+.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:14px;font-weight:600;font-size:15px;color:#c9d3e4;transition:.25s}
+.nav a svg{width:20px;height:20px;flex:none;opacity:.8}
+.nav a:hover{background:var(--verre)}
+.nav a.on{background:linear-gradient(90deg,rgba(232,96,28,.28),rgba(232,96,28,.06));color:#fff;box-shadow:inset 2px 0 0 var(--orange)}
+.nav a.on svg{opacity:1;color:var(--orange2)}
+.cote .bas{margin-top:auto;display:grid;gap:10px}
+.dispo{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--txt2);padding:0 8px}
+.dispo i{width:8px;height:8px;border-radius:50%;background:#3ad07a;box-shadow:0 0 0 0 rgba(58,208,122,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(58,208,122,0)}100%{box-shadow:0 0 0 0 rgba(58,208,122,0)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border-radius:999px;font-weight:700;font-family:Archivo,sans-serif;font-size:16px;transition:.2s;white-space:nowrap}
+.btn svg{width:19px;height:19px}
+.btn-o{background:linear-gradient(180deg,var(--orange2),var(--orange));color:#fff;box-shadow:0 10px 30px -8px rgba(232,96,28,.8),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-o:hover{transform:translateY(-2px)}
+.btn-v{background:var(--verre2);border:1px solid var(--trait);color:#fff}
+.btn-v:hover{background:rgba(255,255,255,.17)}
+
+.ecran{min-width:0}
+.vue{display:none;animation:entree .5s cubic-bezier(.2,.8,.2,1)}
+.vue.on{display:block}
+@keyframes entree{from{opacity:0;transform:translateY(14px) scale(.99);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.entete{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:8px 6px 18px}
+.surtitre{font-size:12px;color:var(--txt2);text-transform:uppercase;letter-spacing:.16em;margin-bottom:6px}
+.entete h1{font-size:clamp(28px,3.4vw,42px);font-weight:800;line-height:1.05}
+.entete h1 em{font-style:normal;color:var(--orange2)}
+.pastille{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;background:var(--verre);border:1px solid var(--trait)}
+.grille{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+.carte{padding:20px;position:relative;overflow:hidden}
+.carte h3{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--txt2);font-weight:700;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}.c6{grid-column:span 6}.c12{grid-column:span 12}.c3{grid-column:span 3}
+
+/* Accueil : scan holographique */
+.scan{min-height:430px;display:flex;flex-direction:column}
+.scan-zone{position:relative;flex:1;display:flex;align-items:center;justify-content:center;min-height:330px}
+.scan-zone svg.fenetre{width:min(240px,52%);height:auto;filter:drop-shadow(0 0 18px rgba(157,184,220,.45));position:relative;z-index:1}
+.sol{position:absolute;bottom:14px;left:50%;width:300px;height:70px;transform:translateX(-50%);border-radius:50%;border:1px solid rgba(157,184,220,.45);box-shadow:0 0 40px rgba(157,184,220,.35),inset 0 0 30px rgba(157,184,220,.25)}
+.sol:after{content:"";position:absolute;inset:14px 50px;border-radius:50%;border:1px solid rgba(232,96,28,.6)}
+.faisceau{position:absolute;left:18%;right:18%;height:3px;top:20%;background:linear-gradient(90deg,transparent,var(--orange2),transparent);box-shadow:0 0 22px 6px rgba(255,138,61,.45);animation:balaye 3.6s ease-in-out infinite;z-index:2}
+@keyframes balaye{0%,100%{top:14%}50%{top:80%}}
+.lbl{position:absolute;z-index:3;font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:10px;background:rgba(10,20,44,.72);border:1px solid rgba(157,184,220,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);white-space:nowrap;transition:.25s}
+.lbl b{display:block;font-family:Archivo;font-size:14px;color:#fff}
+.lbl span{color:var(--txt2);font-weight:400}
+.lbl:hover{border-color:var(--orange);transform:translateY(-2px)}
+.lbl:before{content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:var(--orange2);box-shadow:0 0 10px var(--orange2);top:50%;margin-top:-4.5px}
+.lbl.g:before{right:-22px}.lbl.d:before{left:-22px}
+.lbl:after{content:"";position:absolute;top:50%;height:1px;width:16px;background:rgba(157,184,220,.6)}
+.lbl.g:after{right:-15px}.lbl.d:after{left:-15px}
+.l1{top:12%;left:4%}.l2{top:44%;left:2%}.l3{bottom:18%;left:6%}.l4{top:16%;right:4%}.l5{top:48%;right:2%}
+.vitrier{position:absolute;z-index:1;height:78%;bottom:20px;right:24%;opacity:0;transform:translateX(30px);transition:.6s;pointer-events:none;filter:drop-shadow(0 0 14px rgba(157,184,220,.55))}
+.avec-perso .vitrier{opacity:1;transform:none}
+.avec-perso .scan-zone svg.fenetre{transform:translateX(-30px)}
+.scan-zone svg.fenetre{transition:.6s}
+.bascule{display:inline-flex;align-items:center;gap:8px;font-size:12px;text-transform:none;letter-spacing:0;color:var(--txt);font-weight:600}
+.bascule i{width:36px;height:20px;border-radius:999px;background:rgba(255,255,255,.18);position:relative;transition:.25s}
+.bascule i:after{content:"";position:absolute;width:16px;height:16px;border-radius:50%;background:#fff;top:2px;left:2px;transition:.25s}
+.avec-perso .bascule i{background:var(--orange)}
+.avec-perso .bascule i:after{left:18px}
+.bulle{position:absolute;z-index:4;right:6%;bottom:22%;max-width:210px;font-size:13px;padding:10px 13px;border-radius:14px 14px 4px 14px;background:rgba(232,96,28,.92);color:#fff;font-weight:600;opacity:0;transform:scale(.9);transition:.4s .3s;pointer-events:none}
+.avec-perso .bulle{opacity:1;transform:none}
+.scan-pied{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+
+.chiffre{font-family:Archivo;font-weight:800;font-size:44px;line-height:1}
+.chiffre small{font-size:18px;color:var(--txt2);font-weight:600}
+.anneau{width:92px;height:92px;flex:none}
+.anneau circle{fill:none;stroke-width:8}
+.ligne-stat{display:flex;align-items:center;gap:16px}
+.etoiles{color:var(--orange2);letter-spacing:2px;font-size:16px}
+.sous{color:var(--txt2);font-size:14px;line-height:1.45}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.mini div{padding:12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--trait)}
+.mini b{display:block;font-family:Archivo;font-size:20px}
+.mini span{font-size:12px;color:var(--txt2)}
+
+.raccourcis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.raccourci{padding:16px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid var(--trait);display:flex;flex-direction:column;gap:10px;min-height:118px;transition:.25s}
+.raccourci:hover{transform:translateY(-3px);border-color:rgba(232,96,28,.6)}
+.raccourci .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(232,96,28,.2);color:var(--orange2)}
+.raccourci .ic svg{width:20px;height:20px}
+.raccourci b{font-family:Archivo;font-size:16px}
+.raccourci span{font-size:12.5px;color:var(--txt2)}
+.raccourci.urg{background:linear-gradient(160deg,rgba(255,138,61,.55),rgba(232,96,28,.25))}
+.raccourci.urg .ic{background:rgba(255,255,255,.2);color:#fff}
+.raccourci.urg span{color:#ffe3d3}
+
+.services{display:flex;flex-wrap:wrap;gap:8px}
+.services a{padding:10px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--trait);font-size:14px;font-weight:600;transition:.2s}
+.services a:hover{border-color:var(--orange);background:rgba(232,96,28,.15)}
+
+.etapes{list-style:none;display:grid;gap:4px;counter-reset:e}
+.etapes li{display:flex;gap:14px;align-items:flex-start;padding:10px 6px;position:relative}
+.etapes li:not(:last-child):before{content:"";position:absolute;left:19px;top:44px;bottom:-8px;width:2px;background:linear-gradient(var(--orange),rgba(232,96,28,.15))}
+.etapes .n{counter-increment:e;width:28px;height:28px;margin:4px 0 0 6px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:12px;font-weight:800;font-family:Archivo;background:var(--orange);box-shadow:0 0 16px rgba(232,96,28,.7)}
+.etapes .n:before{content:counter(e)}
+.etapes b{font-family:Archivo;display:block;font-size:15px}
+.etapes span{font-size:13px;color:var(--txt2)}
+
+.avis{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.avis blockquote{padding:16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--trait);font-size:14px;line-height:1.5;color:#dbe3f0}
+.avis cite{display:block;margin-top:10px;font-style:normal;font-size:12.5px;color:var(--txt2)}
+.avis cite b{color:#fff}
+
+/* Photos : carrousel 3D */
+.filtres{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.filtres button{padding:9px 15px;border-radius:999px;font-size:14px;font-weight:600;background:var(--verre);border:1px solid var(--trait);transition:.2s}
+.filtres button.on{background:var(--orange);border-color:var(--orange);box-shadow:0 6px 20px -6px rgba(232,96,28,.9)}
+.scene3d{position:relative;height:min(62vh,560px);perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-top:10px}
+.piste{position:absolute;inset:0;transform-style:preserve-3d}
+.diapo{position:absolute;left:50%;top:50%;width:min(340px,64vw);aspect-ratio:4/5;margin-left:calc(min(340px,64vw)/-2);transform-origin:center;border-radius:20px;overflow:hidden;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s,filter .7s;background:#0d1a33;border:1px solid rgba(255,255,255,.2);box-shadow:0 40px 80px -30px #000;cursor:pointer;translate:0 -50%}
+.diapo img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.diapo:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.22),transparent 35%);pointer-events:none}
+.legende{text-align:center;margin-top:8px;min-height:48px}
+.legende b{font-family:Archivo;font-size:18px;display:block}
+.legende span{font-size:13px;color:var(--txt2)}
+.fleches{position:absolute;inset:50% 0 auto;display:flex;justify-content:space-between;pointer-events:none;z-index:50;padding:0 8px}
+.fleches button{pointer-events:auto;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:22px}
+.points{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.points i{width:6px;height:6px;border-radius:9px;background:rgba(255,255,255,.3);transition:.3s}
+.points i.on{width:22px;background:var(--orange2)}
+.boite{position:fixed;inset:0;z-index:100;background:rgba(4,8,18,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+.boite.on{display:flex;animation:entree .35s}
+.boite img{max-width:100%;max-height:86vh;border-radius:16px;box-shadow:0 30px 80px #000}
+.boite button{position:absolute;top:calc(14px + env(safe-area-inset-top));right:14px;width:46px;height:46px;border-radius:50%;font-size:22px}
+
+/* Devis : étapes + questions */
+.devis{display:grid;grid-template-columns:300px 1fr;gap:16px;align-items:start}
+.suivi{padding:20px;position:sticky;top:18px}
+.suivi .haut{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.suivi ol{list-style:none;display:grid;gap:2px}
+.suivi li{display:flex;align-items:center;gap:12px;padding:10px;border-radius:12px;font-size:14px;color:var(--txt2);transition:.3s}
+.suivi li i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.25);flex:none;display:grid;place-items:center;font-style:normal;font-size:12px;transition:.3s}
+.suivi li.fait{color:#dfe6f2;cursor:pointer}
+.suivi li.fait i{background:var(--orange);border-color:var(--orange)}
+.suivi li.fait i:before{content:"✓";color:#fff;font-weight:800}
+.suivi li.ici{background:rgba(255,255,255,.08);color:#fff}
+.suivi li.ici i{border-color:var(--orange2);box-shadow:0 0 12px rgba(255,138,61,.8)}
+.suivi li small{margin-left:auto;font-size:12px;color:var(--orange2);max-width:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.question{padding:26px;min-height:460px;display:flex;flex-direction:column}
+.question .q-num{font-size:12px;color:var(--orange2);font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.question h2{font-size:clamp(24px,2.6vw,32px);margin:6px 0 6px;font-weight:800}
+.question .aide{color:var(--txt2);font-size:14.5px;margin-bottom:20px}
+.choix{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.choix button{text-align:left;padding:16px;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid var(--trait);transition:.2s;display:flex;flex-direction:column;gap:6px;min-height:104px}
+.choix button:hover{border-color:rgba(232,96,28,.7);transform:translateY(-2px)}
+.choix button.on{border-color:var(--orange);background:linear-gradient(160deg,rgba(232,96,28,.35),rgba(232,96,28,.08));box-shadow:0 0 0 3px rgba(232,96,28,.18)}
+.choix b{font-family:Archivo;font-size:16px}
+.choix span{font-size:12.5px;color:var(--txt2);line-height:1.35}
+.choix .ech{width:34px;height:34px;border-radius:10px;margin-bottom:4px;border:1px solid rgba(255,255,255,.35)}
+.mesures{display:grid;grid-template-columns:1fr 240px;gap:24px;align-items:center}
+.champ{display:grid;gap:8px;margin-bottom:18px}
+.champ label{font-weight:600;font-size:14px;display:flex;justify-content:space-between}
+.champ label output{font-family:Archivo;color:var(--orange2);font-size:18px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:9px;background:rgba(255,255,255,.15);outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--orange);border:3px solid #fff;box-shadow:0 0 14px rgba(232,96,28,.9)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--orange);border:3px solid #fff}
+.saisie{width:100%;padding:15px 16px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid var(--trait);color:#fff;font-size:17px;font-family:inherit;outline:none}
+.saisie:focus{border-color:var(--orange)}
+.apercu{aspect-ratio:1;border-radius:18px;background:rgba(0,0,0,.25);border:1px dashed rgba(157,184,220,.35);display:grid;place-items:center;position:relative}
+.apercu .vitre{border:2px solid var(--acier);background:linear-gradient(135deg,rgba(157,184,220,.35),rgba(157,184,220,.08) 50%,rgba(157,184,220,.25));box-shadow:0 0 24px rgba(157,184,220,.5);transition:.3s;position:relative}
+.apercu .vitre:after{content:"";position:absolute;left:12%;top:10%;width:30%;height:40%;background:linear-gradient(135deg,rgba(255,255,255,.5),transparent);clip-path:polygon(0 0,100% 0,0 100%)}
+.apercu small{position:absolute;bottom:8px;font-size:12px;color:var(--txt2)}
+.compteur{display:flex;align-items:center;gap:18px}
+.compteur button{width:58px;height:58px;border-radius:50%;font-size:28px;font-weight:700}
+.compteur output{font-family:Archivo;font-size:64px;font-weight:800;min-width:90px;text-align:center}
+.q-bas{margin-top:auto;padding-top:24px;display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.retour{color:var(--txt2);font-weight:600;font-size:14px;padding:10px 4px}
+.prix-final{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.gros-prix{font-family:Archivo;font-weight:800;font-size:clamp(56px,8vw,92px);line-height:1;background:linear-gradient(180deg,#fff,#ffc9a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.recap{display:grid;gap:8px;font-size:14px}
+.recap div{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.05)}
+.recap span{color:var(--txt2)}
+.liste-villes{display:grid;gap:6px;margin-top:10px;max-height:220px;overflow:auto}
+.liste-villes button{text-align:left;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid transparent;font-size:15px}
+.liste-villes button:hover,.liste-villes button:focus{border-color:var(--orange)}
+.liste-villes small{color:var(--txt2);margin-left:6px}
+.alerte{padding:14px 16px;border-radius:14px;background:rgba(232,96,28,.15);border:1px solid rgba(232,96,28,.45);font-size:14px;line-height:1.5}
+
+/* Zone : radar */
+.radar-carte{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.radar{position:relative;aspect-ratio:1;max-height:620px;width:100%}
+.radar canvas{width:100%;height:100%;display:block}
+.radar .point{position:absolute;transform:translate(-50%,-50%);font-size:11.5px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:6px;color:#dbe4f2}
+.radar .point i{width:9px;height:9px;border-radius:50%;background:var(--orange2);box-shadow:0 0 10px var(--orange2);flex:none}
+.radar .point.base i{width:14px;height:14px;background:#fff;box-shadow:0 0 0 6px rgba(232,96,28,.45),0 0 24px var(--orange2)}
+.radar .point:hover{color:#fff}
+.radar .point.proche{font-size:0;gap:0}
+.radar .point.gauche{flex-direction:row-reverse}
+.radar .point.base{flex-direction:column-reverse;gap:8px;transform:translate(-50%,calc(-100% + 7px));font-weight:800;color:#fff;z-index:6}
+.radar .point.base,.radar .point.gauche{text-shadow:0 1px 6px #000}
+@media (max-width:700px){.radar .point.loin{font-size:0;gap:0}.radar .point{font-size:10.5px}}
+.radar .point.proche:hover{font-size:11.5px;gap:6px;z-index:5}
+.depts{display:grid;gap:8px}
+.depts a{display:flex;align-items:center;gap:8px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--trait);font-weight:600;transition:.2s}
+.depts a:hover{border-color:var(--orange);transform:translateX(3px)}
+.depts a span{margin-left:auto;text-align:right;font-size:12.5px;color:var(--txt2);font-weight:400}
+.depts a b{margin-right:12px;font-family:Archivo;color:var(--orange2);font-size:18px;width:40px}
+
+.pied{padding:26px 6px 10px;font-size:13px;color:var(--txt2);display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.pied a{text-decoration:underline}
+
+/* Barre du téléphone */
+.haut-mobile,.barre{display:none}
+@media (max-width:980px){
+  .app{grid-template-columns:1fr;padding:12px 12px 112px;gap:0}
+  .cote{display:none}
+  .haut-mobile{display:flex;align-items:center;justify-content:space-between;padding:calc(6px + env(safe-area-inset-top)) 4px 14px}
+  .haut-mobile img{width:96px;height:auto;display:block}
+  .scene3d{height:440px}
+  .haut-mobile .btn{padding:10px 15px;font-size:15px}
+  .barre{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:60;justify-content:space-around;align-items:center;padding:8px 6px;border-radius:26px}
+  .barre a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:600;color:#aab6ca;padding:6px 8px;border-radius:14px;min-width:58px}
+  .barre a svg{width:22px;height:22px}
+  .barre a.on{color:#fff;background:rgba(255,255,255,.1)}
+  .barre a.on svg{color:var(--orange2)}
+  .barre a.appel{background:linear-gradient(180deg,var(--orange2),var(--orange));color:#fff;width:62px;height:62px;border-radius:50%;margin-top:-30px;justify-content:center;box-shadow:0 10px 30px -6px rgba(232,96,28,.95),0 0 0 6px rgba(7,14,32,.7)}
+  .barre a.appel svg{width:26px;height:26px}
+  .grille{grid-template-columns:1fr}
+  .c3,.c4,.c5,.c6,.c7,.c8,.c12{grid-column:auto}
+  .entete{flex-direction:column;align-items:flex-start;padding-top:0}
+  .devis{grid-template-columns:1fr}
+  .suivi{position:static;padding:14px}
+  .suivi ol{display:flex;gap:6px;overflow-x:auto}
+  .suivi li{flex-direction:column;gap:4px;padding:6px;font-size:10.5px;min-width:56px;text-align:center}
+  .suivi li small{display:none}
+  .suivi .haut{margin-bottom:8px}
+  .question{padding:20px;min-height:0}
+  .mesures,.prix-final,.radar-carte{grid-template-columns:1fr}
+  .apercu{max-width:200px;justify-self:center;width:100%}
+  .avis{grid-template-columns:1fr}
+  .choix{grid-template-columns:1fr 1fr}
+  .scan{min-height:0}
+  .scan-zone{min-height:360px}
+  .lbl{font-size:11px;padding:6px 8px}.lbl b{font-size:12.5px}
+  .l1{left:0}.l2{left:0}.l3{left:0}.l4{right:0}.l5{right:0}
+  .avec-perso .scan-zone svg.fenetre{transform:translateX(-18px) scale(.9)}
+  .vitrier{right:10%;height:70%}
+  .bulle{right:2%;bottom:4%;font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="fond" aria-hidden="true"><i></i><i></i></div>
+
+<div class="app">
+  <aside class="cote verre">
+    <a class="logo" href="#accueil"><img src="/images/logo-entete-clair.png" alt="Miroiterie Winter, vitrier serrurier" width="273" height="180"></a>
+    <small>Votre espace</small>
+    <nav class="nav" id="nav"></nav>
+    <div class="bas">
+      <p class="dispo"><i></i>Urgences 24h/24, 7j/7</p>
+      <a class="btn btn-o" href="tel:+33783386824"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>07 83 38 68 24</a>
+    </div>
+  </aside>
+
+  <main class="ecran">
+    <div class="haut-mobile">
+      <a href="#accueil"><img src="/images/logo-entete-clair.png" alt="Miroiterie Winter" width="273" height="180"></a>
+      <a class="btn btn-o" href="tel:+33783386824"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Appeler</a>
+    </div>
+
+    <!-- ACCUEIL -->
+    <section class="vue" id="v-accueil">
+      <div class="entete">
+        <div><p class="surtitre" id="date"></p><h1><span id="salut">Bonjour</span>. Vitre cassée&nbsp;?<br><em>On intervient 24h/24.</em></h1></div>
+        <span class="pastille"><span class="etoiles">★★★★★</span> 4,9 sur Google · 63 avis</span>
+      </div>
+      <div class="grille">
+        <div class="carte verre c7 scan" id="scan">
+          <h3>Scan de votre fenêtre <button class="bascule" id="bascule" type="button" aria-pressed="true">Personnage <i></i></button></h3>
+          <div class="scan-zone">
+            <div class="sol"></div>
+            <div class="faisceau"></div>
+            <svg class="fenetre" viewBox="0 0 200 260" aria-hidden="true">
+              <defs><linearGradient id="gv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9db8dc" stop-opacity=".45"/><stop offset=".5" stop-color="#9db8dc" stop-opacity=".1"/><stop offset="1" stop-color="#9db8dc" stop-opacity=".35"/></linearGradient></defs>
+              <rect x="6" y="6" width="188" height="248" rx="6" fill="none" stroke="#c9daf0" stroke-width="5"/>
+              <rect x="20" y="20" width="76" height="220" fill="url(#gv)" stroke="#9db8dc" stroke-width="3"/>
+              <rect x="104" y="20" width="76" height="220" fill="url(#gv)" stroke="#9db8dc" stroke-width="3"/>
+              <path d="M30 34 l34 0 -34 50z M114 34 l34 0 -34 50z" fill="#fff" opacity=".35"/>
+              <path d="M120 120 l18 10 14 -14 6 20 18 4 M138 130 l-6 22 M152 116 l10 -18" stroke="#ff8a3d" stroke-width="2" fill="none" opacity=".95"/>
+              <rect x="88" y="118" width="6" height="26" rx="3" fill="#ff8a3d"/>
+              <g stroke="#9db8dc" stroke-opacity=".25"><path d="M20 70h160M20 120h160M20 170h160M20 220h160"/></g>
+            </svg>
+            <!-- Personnage : petit vitrier holographique (dessin original) -->
+            <svg class="vitrier" viewBox="0 0 120 260" aria-hidden="true">
+              <g fill="none" stroke="#c9daf0" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M38 40 q22 -26 44 0 z" fill="rgba(255,255,255,.35)"/>
+                <path d="M34 40 h52"/>
+                <circle cx="60" cy="56" r="15" fill="rgba(157,184,220,.18)"/>
+                <path d="M54 54 v2 M66 54 v2 M54 63 q6 4 12 0"/>
+                <path d="M36 82 q24 -12 48 0 l6 70 h-60 z" fill="rgba(232,96,28,.35)" stroke="#ff8a3d"/>
+                <path d="M50 78 v74 M70 78 v74" stroke="#ffd2b8" stroke-opacity=".6"/>
+                <path d="M36 84 l-14 50 10 4 M84 84 l18 36 -6 6"/>
+                <path d="M96 126 h14 M103 126 v-10" stroke="#ff8a3d"/>
+                <circle cx="103" cy="112" r="6" fill="rgba(232,96,28,.5)" stroke="#ff8a3d"/>
+                <path d="M40 152 l-4 84 h16 l6 -70 6 70 h16 l-4 -84"/>
+                <path d="M32 238 h22 M66 238 h22"/>
+              </g>
+              <g fill="#c9daf0" opacity=".25"><rect x="30" y="100" width="60" height="2"/><rect x="30" y="140" width="60" height="2"/><rect x="30" y="190" width="60" height="2"/></g>
+            </svg>
+            <div class="bulle">Envoyez-moi une photo, je vous donne le prix.</div>
+            <a class="lbl g l1" href="#devis"><b>Simple vitrage</b><span>Prix en ligne</span></a>
+            <a class="lbl g l2" href="/double-vitrage-casse/"><b>Double vitrage</b><span>Sur mesure</span></a>
+            <a class="lbl g l3" href="/serrurerie-cremone/"><b>Crémone, serrure</b><span>Réparation</span></a>
+            <a class="lbl d l4" href="/miroir-sur-mesure/"><b>Miroir</b><span>Sur mesure</span></a>
+            <a class="lbl d l5" href="/pose-de-volets-roulants/"><b>Volet roulant</b><span>Pose, moteur</span></a>
+          </div>
+          <div class="scan-pied">
+            <a class="btn btn-o" href="#devis">Faire mon devis</a>
+            <a class="btn btn-v" href="sms:+33783386824?&body=Bonjour%2C%20voici%20une%20photo%20de%20ma%20vitre%20%3A">Photo par SMS</a>
+          </div>
+        </div>
+
+        <div class="carte verre c5">
+          <h3>Nos clients</h3>
+          <div class="ligne-stat">
+            <svg class="anneau" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,.12)"/><circle cx="50" cy="50" r="42" stroke="#ff8a3d" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)" id="anneau"/><text x="50" y="57" text-anchor="middle" fill="#fff" font-family="Archivo" font-weight="800" font-size="22">4,9</text></svg>
+            <div><p class="chiffre" data-compte="63">0<small> avis</small></p><p class="etoiles">★★★★★</p><p class="sous">Note Google, au 22/12/2026</p></div>
+          </div>
+          <div class="mini">
+            <div><b>24h/24</b><span>Urgences vitre cassée</span></div>
+            <div><b>Immédiat</b><span>Devis sur photo</span></div>
+            <div><b>8</b><span>Départements servis</span></div>
+            <div><b>93</b><span>Basé à Rosny-sous-Bois</span></div>
+          </div>
+        </div>
+
+        <div class="carte verre c5">
+          <h3>Accès rapide</h3>
+          <div class="raccourcis">
+            <a class="raccourci urg" href="#devis"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M9 4l3 7-4 3 5 6"/></svg></span><b>Vitre cassée</b><span>Votre prix en 1 minute</span></a>
+            <a class="raccourci" href="#photos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg></span><b>Nos chantiers</b><span>Avant / après réels</span></a>
+            <a class="raccourci" href="#zone"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></span><b>Zone</b><span>Toute l'Île-de-France</span></a>
+            <a class="raccourci" href="/mur-de-miroirs/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="18"/><rect x="13" y="3" width="8" height="18"/></svg></span><b>Murs de miroirs</b><span>Sport, hôtels, salons</span></a>
+          </div>
+        </div>
+
+        <div class="carte verre c7">
+          <h3>Comment ça marche</h3>
+          <ol class="etapes">
+            <li><span class="n"></span><div><b>Vous envoyez une photo</b><span>Par SMS au 07 83 38 68 24, ou en ligne pour une vitre cassée.</span></div></li>
+            <li><span class="n"></span><div><b>Devis immédiat</b><span>Nous vous répondons avec le prix, sans attendre.</span></div></li>
+            <li><span class="n"></span><div><b>On intervient</b><span>Nous venons chez vous, 24h/24 et 7j/7 pour les urgences.</span></div></li>
+            <li><span class="n"></span><div><b>C'est réparé</b><span>Travail propre : protection des lieux et débris emportés.</span></div></li>
+          </ol>
+        </div>
+
+        <div class="carte verre c12">
+          <h3>Nos services</h3>
+          <div class="services">
+            <a href="/vitrier-urgence/">Urgence vitre cassée</a><a href="/double-vitrage-casse/">Double vitrage</a><a href="/miroir-sur-mesure/">Miroir sur mesure</a><a href="/pose-de-fenetres/">Pose de fenêtres</a><a href="/pose-de-volets-roulants/">Volets roulants</a><a href="/paroi-de-douche/">Paroi de douche</a><a href="/verriere-marquise/">Marquises et verrières</a><a href="/serrurerie-cremone/">Serrurerie</a><a href="/pose-de-chatiere/">Chatière</a><a href="/vitrine-cassee/">Vitrine cassée</a>
+          </div>
+        </div>
+
+        <div class="carte verre c12">
+          <h3>Ils en parlent <a class="sous" href="https://search.google.com/local/writereview?placeid=ChIJ51-lGxwT5kcRTtJCxPoEr5Y" target="_blank" rel="noopener">Laisser un avis →</a></h3>
+          <div class="avis">
+            <blockquote>« Moins de 4 heures entre le premier rendez-vous pour la prise de cotes et la pose d'une vitre toute neuve. Sérieux, disponible, professionnel et ponctuel, je le recommande vivement ! »<cite><b>Ariel</b> · décembre 2026 · <span class="etoiles">★★★★★</span></cite></blockquote>
+            <blockquote>« Remplacement d'une vitre de porte-fenêtre pour y ajouter une chatière. Prestation nickel et intervention très rapide. Je recommande la Miroiterie Winter sans hésitation ! »<cite><b>Victor</b> · novembre 2026 · <span class="etoiles">★★★★★</span></cite></blockquote>
+            <blockquote>« J'ai fait appel à la Miroiterie Winter pour la réparation d'un volet roulant. Je suis très satisfaite. Professionnel sérieux et réactif, je recommande ! »<cite><b>Audrey</b> · novembre 2026 · <span class="etoiles">★★★★★</span></cite></blockquote>
+            <blockquote>« L'installation de ma fenêtre s'est très bien passée. Intervention rapide, efficace et soignée, avec un vrai professionnalisme. Le résultat est nickel ! »<cite><b>Melinda</b> · novembre 2026 · <span class="etoiles">★★★★★</span></cite></blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTOS -->
+    <section class="vue" id="v-photos">
+      <div class="entete">
+        <div><p class="surtitre">Nos chantiers</p><h1>Avant / après, <em>en vrai.</em></h1></div>
+        <span class="pastille" id="nb-photos"></span>
+      </div>
+      <div class="carte verre">
+        <div class="filtres" id="filtres"></div>
+        <div class="scene3d" id="scene">
+          <div class="piste" id="piste"></div>
+          <div class="fleches"><button class="verre" id="prec" aria-label="Photo précédente">‹</button><button class="verre" id="suiv" aria-label="Photo suivante">›</button></div>
+        </div>
+        <div class="legende" id="legende"></div>
+        <div class="points" id="points"></div>
+      </div>
+    </section>
+
+    <!-- DEVIS -->
+    <section class="vue" id="v-devis">
+      <div class="entete">
+        <div><p class="surtitre">Vitre cassée · verre simple</p><h1>Votre devis, <em>en 1 minute.</em></h1></div>
+        <span class="pastille">Le rendez-vous se réserve sur la page suivante</span>
+      </div>
+      <div class="devis">
+        <div class="suivi verre">
+          <div class="haut">
+            <svg class="anneau" viewBox="0 0 100 100" style="width:64px;height:64px"><circle cx="50" cy="50" r="42" stroke="rgba(255,255,255,.12)"/><circle cx="50" cy="50" r="42" stroke="#ff8a3d" stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264" transform="rotate(-90 50 50)" id="anneau-devis" style="transition:stroke-dashoffset .6s"/><text x="50" y="58" text-anchor="middle" fill="#fff" font-family="Archivo" font-weight="800" font-size="24" id="pct">0%</text></svg>
+            <div><b class="titre">Mon devis</b><p class="sous">Prix calculé avec notre grille</p></div>
+          </div>
+          <ol id="suivi"></ol>
+        </div>
+        <div class="question verre" id="question"></div>
+      </div>
+    </section>
+
+    <!-- ZONE -->
+    <section class="vue" id="v-zone">
+      <div class="entete">
+        <div><p class="surtitre">Zone d'intervention</p><h1>Depuis Rosny, <em>toute l'Île-de-France.</em></h1></div>
+        <span class="pastille">Déplacement calculé selon votre ville</span>
+      </div>
+      <div class="radar-carte">
+        <div class="carte verre"><h3>Radar · 60 km autour de Rosny</h3><div class="radar" id="radar"><canvas id="radar-c"></canvas></div></div>
+        <div class="carte verre"><h3>Nos départements</h3>
+          <div class="depts">
+            <a href="/"><b>93</b>Seine-Saint-Denis<span>Rosny, notre base</span></a>
+            <a href="/vitrier-paris/"><b>75</b>Paris<span>20 arrondissements</span></a>
+            <a href="/vitrier-val-de-marne-94/"><b>94</b>Val-de-Marne<span>Vincennes, Créteil…</span></a>
+            <a href="/vitrier-hauts-de-seine-92/"><b>92</b>Hauts-de-Seine<span>Boulogne, Nanterre…</span></a>
+            <a href="/vitrier-seine-et-marne-77/"><b>77</b>Seine-et-Marne<span>Chelles, Meaux…</span></a>
+            <a href="/vitrier-val-d-oise-95/"><b>95</b>Val-d'Oise<span>Argenteuil, Cergy…</span></a>
+            <a href="/vitrier-essonne-91/"><b>91</b>Essonne<span>Évry, Massy…</span></a>
+            <a href="/vitrier-yvelines-78/"><b>78</b>Yvelines<span>Versailles, Poissy…</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pied">
+      <span>Miroiterie Winter · 141 rue du Général Leclerc, 93110 Rosny-sous-Bois · <a href="tel:+33783386824">07 83 38 68 24</a> · <a href="mailto:miroiterie.winter@gmail.com">miroiterie.winter@gmail.com</a></span>
+      <span><a href="/mentions-legales/">Mentions légales</a> · <a href="https://www.instagram.com/miroiterie_winter/" rel="noopener">Instagram</a></span>
+    </footer>
+  </main>
+</div>
+
+<nav class="barre verre" id="barre"></nav>
+<div class="boite" id="boite" role="dialog" aria-label="Photo en grand"><button class="verre" id="fermer" aria-label="Fermer">×</button><img id="boite-img" alt=""></div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s);};
+var IC={
+ accueil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+ photos:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>',
+ devis:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5M14 3v5h5"/></svg>',
+ zone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>',
+ tel:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>'};
+var VUES=[["accueil","Accueil"],["photos","Nos chantiers"],["devis","Mon devis"],["zone","Zone"]];
+$('#nav').innerHTML=VUES.map(function(v){return '<a href="#'+v[0]+'" data-v="'+v[0]+'">'+IC[v[0]]+v[1]+'</a>';}).join('');
+$('#barre').innerHTML='<a href="#accueil" data-v="accueil">'+IC.accueil+'Accueil</a><a href="#photos" data-v="photos">'+IC.photos+'Chantiers</a><a class="appel" href="tel:+33783386824" aria-label="Appeler le 07 83 38 68 24">'+IC.tel+'</a><a href="#devis" data-v="devis">'+IC.devis+'Devis</a><a href="#zone" data-v="zone">'+IC.zone+'Zone</a>';
+
+var faits={};
+function montrer(){
+  var v=(location.hash||'#accueil').slice(1); if(!document.getElementById('v-'+v)) v='accueil';
+  document.querySelectorAll('.vue').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v);});
+  document.querySelectorAll('[data-v]').forEach(function(a){a.classList.toggle('on',a.dataset.v===v);});
+  window.scrollTo(0,0);
+  if(v==='photos'&&!faits.photos){faits.photos=1;initPhotos();}
+  if(v==='zone'){initRadar();}
+  if(v==='accueil'){compter();}
+}
+window.addEventListener('hashchange',montrer);
+
+// Bonjour / Bonsoir selon l'heure
+var d=new Date(), hh=d.getHours();
+$('#salut').textContent=(hh>=18||hh<5)?'Bonsoir':'Bonjour';
+$('#date').textContent=d.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'})+' · Miroiterie Winter';
+
+// Personnage : avec / sans
+var scan=$("#scan"), basc=$("#bascule");
+var perso=localStorage.getItem('mw_perso')!=='0';
+function majPerso(){scan.classList.toggle('avec-perso',perso);basc.setAttribute('aria-pressed',perso);}
+basc.onclick=function(){perso=!perso;localStorage.setItem('mw_perso',perso?'1':'0');majPerso();};
+majPerso();
+
+function compter(){
+  var a=$('#anneau'); setTimeout(function(){a.style.transition='stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)';a.style.strokeDashoffset=264*(1-4.9/5);},150);
+  document.querySelectorAll('[data-compte]').forEach(function(el){
+    var fin=+el.dataset.compte, t0=null, sm=el.querySelector('small').outerHTML;
+    function pas(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1200);el.innerHTML=Math.round(fin*(1-Math.pow(1-p,3)))+sm;if(p<1)requestAnimationFrame(pas);}
+    requestAnimationFrame(pas);
+  });
+}
+
+/* ---------- PHOTOS : carrousel 3D ---------- */
+var PH=[
+ ["vitrerie","avant-apres-vitre-fenetre-bois-paris-7-nuit","Vitre de fenêtre bois","Paris 7e"],
+ ["vitrerie","avant-apres-double-vitrage-paris-9-nuit","Double vitrage cassé","Paris 9e"],
+ ["vitrerie","avant-apres-baie-vitree-nuit","Baie vitrée","Remplacement du vitrage"],
+ ["vitrerie","avant-apres-porte-fenetre-balcon-nuit","Porte-fenêtre de balcon","Vitre remplacée"],
+ ["vitrerie","avant-apres-fenetre-pvc-eclatee-nuit","Fenêtre PVC éclatée","Double vitrage neuf"],
+ ["vitrerie","avant-apres-petits-carreaux-nuit","Petits carreaux","Verre coupé sur place"],
+ ["vitrerie","avant-apres-porte-vitree-ancienne-nuit","Porte vitrée ancienne","Verre remplacé"],
+ ["vitrerie","avant-apres-baie-coulissante-nuit","Baie coulissante","Vitrage remplacé"],
+ ["vitrerie","avant-apres-fenetre-alu-felee-nuit","Fenêtre alu fêlée","Vitrage remplacé"],
+ ["vitrerie","avant-apres-porte-verre-imprime-nuit","Porte en verre imprimé","Verre neuf"],
+ ["miroirs","avant-apres-miroir-salle-de-bain-nuit","Miroir de salle de bain","Double vasque"],
+ ["miroirs","avant-apres-miroir-ovale-cadre-nuit","Miroir ovale","Cadre vide → miroir"],
+ ["volets","avant-apres-volets-roulants-terrasse-nuit","Volets roulants","Terrasse"],
+ ["chatieres","avant-apres-chatiere-nuit","Chatière dans le vitrage","Porte-fenêtre"],
+ ["vitrerie","avant-apres-chassis-atelier-nuit","Châssis d'atelier","Vitres remplacées"],
+ ["vitrerie","avant-apres-imposte-salle-de-bain-nuit","Imposte de salle de bain","Verre dépoli"]
+];
+var FIL=[["tout","Tout"],["vitrerie","Vitrerie"],["miroirs","Miroirs"],["volets","Volets"],["chatieres","Chatières"]];
+var cat="tout", liste=[], idx=0;
+function initPhotos(){
+  $('#filtres').innerHTML=FIL.map(function(f){return '<button data-f="'+f[0]+'"'+(f[0]==='tout'?' class="on"':'')+'>'+f[1]+'</button>';}).join('');
+  $('#filtres').onclick=function(e){var b=e.target.closest('button');if(!b)return;cat=b.dataset.f;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});construire();};
+  $('#prec').onclick=function(){aller(idx-1);}; $('#suiv').onclick=function(){aller(idx+1);};
+  var sx=null, sc=$('#scene');
+  sc.addEventListener('pointerdown',function(e){sx=e.clientX;});
+  sc.addEventListener('pointerup',function(e){if(sx===null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)aller(idx+(dx<0?1:-1));});
+  document.addEventListener('keydown',function(e){if(!$('#v-photos').classList.contains('on'))return;if(e.key==='ArrowRight')aller(idx+1);if(e.key==='ArrowLeft')aller(idx-1);if(e.key==='Escape')$('#boite').classList.remove('on');});
+  construire();
+}
+function construire(){
+  liste=PH.filter(function(p){return cat==='tout'||p[0]===cat;}); idx=0;
+  $('#piste').innerHTML=liste.map(function(p,i){return '<div class="diapo" data-i="'+i+'"><picture><source srcset="/images/'+p[1]+'.webp" type="image/webp"><img src="/images/'+p[1]+'.jpg" alt="Avant / après : '+p[2]+'" loading="'+(i<4?'eager':'lazy')+'" width="800" height="1000"></picture></div>';}).join('');
+  $('#points').innerHTML=liste.map(function(){return '<i></i>';}).join('');
+  $('#nb-photos').textContent=liste.length+' chantier'+(liste.length>1?'s':'');
+  $('#piste').onclick=function(e){var d=e.target.closest('.diapo');if(!d)return;var i=+d.dataset.i;if(i===idx){$('#boite-img').src='/images/'+liste[i][1]+'.jpg';$('#boite-img').alt=liste[i][2];$('#boite').classList.add('on');}else aller(i);};
+  placer();
+}
+function aller(i){if(!liste.length)return;idx=(i+liste.length)%liste.length;placer();}
+function placer(){
+  var mob=innerWidth<700, pas=mob?150:230;
+  document.querySelectorAll('.diapo').forEach(function(el,i){
+    var o=i-idx; if(o>liste.length/2)o-=liste.length; if(o<-liste.length/2)o+=liste.length;
+    var a=Math.abs(o);
+    el.style.transform='translateX('+(o*pas)+'px) translateZ('+(-a*180)+'px) rotateY('+(o*-32)+'deg)';
+    el.style.opacity=a>3?0:1-a*.18; el.style.zIndex=20-a; el.style.filter=a?'brightness('+(1-a*.2)+')':'none';
+    el.style.pointerEvents=a>3?'none':'auto';
+  });
+  document.querySelectorAll('#points i').forEach(function(p,i){p.classList.toggle('on',i===idx);});
+  var p=liste[idx]; $('#legende').innerHTML=p?'<b>'+p[2]+'</b><span>'+p[3]+' · touchez la photo pour l\'agrandir</span>':'';
+}
+window.addEventListener('resize',function(){if(faits.photos)placer();});
+$('#fermer').onclick=function(){$('#boite').classList.remove('on');};
+$('#boite').onclick=function(e){if(e.target===this)this.classList.remove('on');};
+
+/* ---------- DEVIS : même grille que /reservation-vitre/ (RESA dans outils/generer_site.py) ---------- */
+var G={prix:{clair:70,imprime:85,depoli:95,arme:120,inconnu:85},m2min:.25,taux:70,forfait:70,min:170,deux:200,max:250,haut:40,
+  dep:[[1,20],[6,30],[12,40],[18,50],[24,60],[30,70],[40,80],[50,90],[60,100],[999,115]]};
+var VERRES=[["clair","Verre clair","Transparent, le plus courant","linear-gradient(135deg,#cfe3f5,#7fa6cc)"],
+ ["imprime","Imprimé, cathédrale","À motifs : on ne voit pas à travers","repeating-radial-gradient(circle at 30% 30%,#d7e6f3 0 3px,#9fbcd8 3px 6px)"],
+ ["depoli","Dépoli / opale","Blanc laiteux ou sablé","linear-gradient(135deg,#f3f5f7,#c9d1da)"],
+ ["arme","Verre armé","Avec un grillage dans le verre","repeating-linear-gradient(45deg,#bcd2e6 0 6px,#6f8aa6 6px 7px),#bcd2e6"],
+ ["inconnu","Je ne sais pas","On le verra sur votre photo","linear-gradient(135deg,#556,#334)"],
+ ["double","Double vitrage","Sur devis, d'après vos photos","linear-gradient(90deg,#9fbcd8 0 40%,#1a2a44 40% 60%,#9fbcd8 60%)"],
+ ["miroir","Miroir","Sur devis, d'après vos photos","linear-gradient(135deg,#eef2f6,#9aa6b2 50%,#eef2f6)"]];
+var R={verre:null,l:80,h:120,n:1,acces:null,ville:null}, etape=0;
+var ETAPES=["Type de verre","Mesures","Nombre","Accès","Ville","Votre prix"];
+var VILLES=null; fetch('/villes-idf.json').then(function(r){return r.json();}).then(function(v){VILLES=v;}).catch(function(){});
+var norm=function(x){return (x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\bst\b/g,'saint').replace(/[^a-z0-9]+/g,' ').trim();};
+function prix(){
+  var pm=G.prix[R.verre]; if(pm==null||Math.max(R.l,R.h)>G.max) return null;
+  var n=R.n, s=Math.max(R.l*R.h/1e4,G.m2min), km=R.ville?R.ville[2]:12;
+  var dep=G.dep.filter(function(d){return km<=d[0];})[0][1];
+  var c=(Math.max(R.l,R.h)>=G.deux||(n>=3&&Math.min(R.l,R.h)>=150))?2:1;
+  var t=Math.max(n>=10?8:n>=4?4:1, Math.ceil((.5+n*(.25+.5*s))*2)/2);
+  var base=n*s*pm+t*G.taux*c+G.forfait+dep+(R.acces==='echelle'?n*G.haut:0);
+  return Math.max(G.min,Math.ceil(base/5)*5);
+}
+function resume(i){
+  if(i===0&&R.verre)return VERRES.filter(function(v){return v[0]===R.verre;})[0][1];
+  if(i===1&&etape>1)return R.l+' × '+R.h+' cm';
+  if(i===2&&etape>2)return R.n+' verre'+(R.n>1?'s':'');
+  if(i===3&&R.acces)return R.acces==='echelle'?'Échelle':'Facile';
+  if(i===4&&R.ville)return R.ville[0];
+  return '';
+}
+function suivi(){
+  $('#suivi').innerHTML=ETAPES.map(function(e,i){return '<li class="'+(i<etape?'fait':i===etape?'ici':'')+'" data-e="'+i+'"><i></i>'+e+'<small>'+resume(i)+'</small></li>';}).join('');
+  var p=Math.round(etape/(ETAPES.length-1)*100); $('#pct').textContent=p+'%';
+  $('#anneau-devis').style.strokeDashoffset=264*(1-p/100);
+}
+$('#suivi').onclick=function(e){var li=e.target.closest('li.fait');if(li){etape=+li.dataset.e;dessiner();}};
+function bas(suite,txt){return '<div class="q-bas">'+(etape?'<button class="retour" data-act="retour">← Retour</button>':'<span></span>')+(suite?'<button class="btn btn-o" data-act="suite">'+(txt||'Continuer')+' →</button>':'')+'</div>';}
+function dessiner(){
+  suivi(); var q=$('#question'), h='<p class="q-num">Question '+Math.min(etape+1,5)+' / 5</p>';
+  if(etape===0){
+    h+='<h2>Quel verre faut-il remplacer&nbsp;?</h2><p class="aide">Pas sûr ? Choisissez « Je ne sais pas ». Les parois de douche sont sur devis.</p><div class="choix">'+
+      VERRES.map(function(v){return '<button data-verre="'+v[0]+'" class="'+(R.verre===v[0]?'on':'')+'"><span class="ech" style="background:'+v[3]+'"></span><b>'+v[1]+'</b><span>'+v[2]+'</span></button>';}).join('')+'</div>'+bas(false);
+  } else if(etape===1){
+    h+='<h2>Quelles sont les mesures&nbsp;?</h2><p class="aide">À peu près suffit : le verre est coupé sur place.</p><div class="mesures"><div>'+
+      '<div class="champ"><label for="l">Largeur <output id="ol">'+R.l+' cm</output></label><input type="range" id="l" min="10" max="260" value="'+R.l+'"></div>'+
+      '<div class="champ"><label for="h">Hauteur <output id="oh">'+R.h+' cm</output></label><input type="range" id="h" min="10" max="260" value="'+R.h+'"></div>'+
+      '<p class="sous" id="m-info"></p></div><div class="apercu"><div class="vitre" id="vitre"></div><small id="m-surf"></small></div></div>'+bas(true);
+  } else if(etape===2){
+    h+='<h2>Combien de verres de cette taille&nbsp;?</h2><p class="aide">Jusqu\'à 20 verres en ligne. Au-delà, appelez-nous.</p><div class="compteur"><button class="verre" data-act="moins" aria-label="Un de moins">−</button><output id="nb">'+R.n+'</output><button class="verre" data-act="plus" aria-label="Un de plus">+</button></div>'+bas(true);
+  } else if(etape===3){
+    h+='<h2>Le verre est-il facile d\'accès&nbsp;?</h2><p class="aide">Pour savoir quel matériel apporter.</p><div class="choix">'+
+      '<button data-acces="facile" class="'+(R.acces==='facile'?'on':'')+'"><b>Oui, à hauteur</b><span>Rez-de-chaussée, ou à l\'étage par l\'intérieur</span></button>'+
+      '<button data-acces="echelle" class="'+(R.acces==='echelle'?'on':'')+'"><b>Il faut une échelle</b><span>Verre à 2 m et plus, imposte, verrière</span></button></div>'+bas(false);
+  } else if(etape===4){
+    h+='<h2>Dans quelle ville&nbsp;?</h2><p class="aide">Le déplacement dépend de la distance depuis Rosny-sous-Bois.</p><input class="saisie" id="ville" placeholder="Ex. Montreuil ou 93100" autocomplete="off" value="'+(R.ville?R.ville[0]:'')+'"><div class="liste-villes" id="lv"></div>'+bas(!!R.ville,'Voir mon prix');
+  } else {
+    var p=prix();
+    h='<p class="q-num">C\'est prêt</p><h2>Votre prix</h2><div class="prix-final"><div><p class="gros-prix" id="gp">0 €</p><p class="sous" style="margin-top:8px">Fourniture et pose comprises, déplacement inclus. Acompte de la moitié à la réservation.</p></div><div class="recap">'+
+      '<div><span>Verre</span><b>'+resume(0)+'</b></div><div><span>Mesures</span><b>'+R.l+' × '+R.h+' cm</b></div><div><span>Nombre</span><b>'+R.n+'</b></div><div><span>Ville</span><b>'+R.ville[0]+'</b></div></div></div>'+
+      '<div class="q-bas"><button class="retour" data-act="retour">← Modifier</button><span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-v" href="tel:+33783386824">Appeler</a><a class="btn btn-o" href="/reservation-vitre/">Réserver mon créneau →</a></span></div>';
+    q.innerHTML=h; var el=$('#gp'), t0=null; (function pas(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/900);el.textContent=Math.round(p*(1-Math.pow(1-k,3)))+' €';if(k<1)requestAnimationFrame(pas);})(performance.now()); return;
+  }
+  q.innerHTML=h;
+  if(etape===1){var maj=function(){R.l=+$('#l').value;R.h=+$('#h').value;$('#ol').textContent=R.l+' cm';$('#oh').textContent=R.h+' cm';var m=Math.max(R.l,R.h),k=150/260;var v=$('#vitre');v.style.width=R.l*k+'px';v.style.height=R.h*k+'px';$('#m-surf').textContent=(R.l*R.h/1e4).toFixed(2).replace('.',',')+' m²';
+      $('#m-info').innerHTML=m>250?'<span class="alerte" style="display:block">Plus de 2,50 m : ce verre est sur devis. Envoyez une photo par SMS.</span>':m>=200?'Grand verre : nous venons à deux.':'';
+      q.querySelector('[data-act=suite]').disabled=m>250;q.querySelector('[data-act=suite]').style.opacity=m>250?.4:1;};
+    $('#l').oninput=maj;$('#h').oninput=maj;maj();}
+  if(etape===4){var inp=$('#ville');inp.focus({preventScroll:true});inp.oninput=function(){var t=norm(inp.value),cp=(inp.value.match(/\d{2,5}/)||[])[0];R.ville=null;
+      var r=!VILLES||t.length<2?[]:VILLES.filter(function(x){return cp?x[1].indexOf(cp)===0:norm(x[0]).indexOf(t)===0;}).slice(0,6);
+      $('#lv').innerHTML=r.map(function(x,i){return '<button data-vi="'+VILLES.indexOf(x)+'">'+x[0]+'<small>'+x[1]+'</small></button>';}).join('')||(t.length>2&&VILLES?'<p class="sous">Ville hors Île-de-France ? Appelez-nous.</p>':'');
+      q.querySelector('.q-bas').outerHTML=bas(false);};}
+}
+$('#question').onclick=function(e){
+  var b=e.target.closest('button'); if(!b)return;
+  if(b.dataset.verre){R.verre=b.dataset.verre;
+    if(R.verre==='double'||R.verre==='miroir'){suivi();$('#question').innerHTML='<p class="q-num">Sur devis</p><h2>'+(R.verre==='double'?'Double vitrage':'Miroir')+' : envoyez-nous une photo</h2><p class="aide">Chaque '+(R.verre==='double'?'double vitrage':'miroir')+' est fabriqué sur mesure. Envoyez une photo et les mesures : nous vous répondons avec le prix.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-o" href="sms:+33783386824?&body=Bonjour%2C%20voici%20une%20photo%20et%20les%20mesures%20%3A">Photo par SMS</a><a class="btn btn-v" href="mailto:miroiterie.winter@gmail.com?subject=Demande%20de%20devis">Par e-mail</a><a class="btn btn-v" href="tel:+33783386824">Appeler</a></div>'+bas(false);return;}
+    etape=1;dessiner();return;}
+  if(b.dataset.acces){R.acces=b.dataset.acces;etape=4;dessiner();return;}
+  if(b.dataset.vi){R.ville=VILLES[+b.dataset.vi];etape=5;dessiner();return;}
+  var a=b.dataset.act;
+  if(a==='retour'){etape=Math.max(0,etape-1);dessiner();}
+  if(a==='suite'){etape++;dessiner();}
+  if(a==='plus'||a==='moins'){R.n=Math.min(20,Math.max(1,R.n+(a==='plus'?1:-1)));$('#nb').textContent=R.n;}
+};
+dessiner();
+
+/* ---------- ZONE : radar ---------- */
+var PTS=[["Rosny-sous-Bois",48.874,2.486,"/",1],["Paris",48.857,2.352,"/vitrier-paris/"],["Montreuil",48.861,2.443,"/vitrier-montreuil/"],["Vincennes",48.847,2.439,"/vitrier-vincennes/"],
+ ["Bobigny",48.909,2.439,"/vitrier-bobigny/"],["Noisy-le-Grand",48.848,2.552,"/vitrier-noisy-le-grand/"],["Saint-Denis",48.936,2.357,"/vitrier-saint-denis/"],["Créteil",48.79,2.455,"/vitrier-creteil/"],
+ ["Versailles",48.804,2.135,"/vitrier-versailles/"],["Cergy",49.036,2.063,"/vitrier-cergy/"],["Meaux",48.96,2.879,"/vitrier-meaux/"],["Melun",48.54,2.66,"/vitrier-melun/"],
+ ["Évry",48.629,2.441,"/vitrier-evry-courcouronnes/"],["Nanterre",48.892,2.207,"/vitrier-nanterre/"],["Argenteuil",48.947,2.247,"/vitrier-argenteuil/"],["Chelles",48.879,2.59,"/vitrier-chelles/"],
+ ["Massy",48.73,2.27,"/vitrier-massy/"],["Sarcelles",48.997,2.38,"/vitrier-sarcelles/"],["Boulogne",48.835,2.24,"/vitrier-boulogne-billancourt/"],["Torcy",48.85,2.65,"/vitrier-torcy/"]];
+var radarFait=false, ang=0;
+function initRadar(){
+  if(radarFait)return; radarFait=true;
+  var box=$('#radar'), cv=$('#radar-c'), ctx=cv.getContext('2d'), R0=62;
+  PTS.forEach(function(p){var x=(p[2]-2.486)*73, y=-(p[1]-48.874)*111, a=document.createElement('a');a.className='point'+(p[4]?' base':'')+(!p[4]&&p[0]!=='Paris'&&Math.hypot(x,y)<14?' proche':'')+(p[0]==='Paris'||p[0]==='Nanterre'||p[0]==='Versailles'?' gauche':'')+(['Argenteuil','Boulogne','Sarcelles','Créteil','Paris','Nanterre'].indexOf(p[0])>=0?' loin':'');a.title=p[0];a.href=p[3];
+    a.style.left=(50+x/R0*50)+'%';a.style.top=(50+y/R0*50)+'%';a.innerHTML='<i></i>'+p[0];box.appendChild(a);});
+  var calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function tour(){
+    var w=cv.clientWidth, dpr=devicePixelRatio||1; if(cv.width!==w*dpr){cv.width=cv.height=w*dpr;} var c=w*dpr/2, r=c*.98;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(var i=1;i<=4;i++){ctx.beginPath();ctx.arc(c,c,r*i/4,0,7);ctx.strokeStyle='rgba(157,184,220,'+(.12+i*.04)+')';ctx.lineWidth=dpr;ctx.stroke();}
+    ctx.strokeStyle='rgba(157,184,220,.12)';ctx.beginPath();ctx.moveTo(c-r,c);ctx.lineTo(c+r,c);ctx.moveTo(c,c-r);ctx.lineTo(c,c+r);ctx.stroke();
+    ctx.fillStyle='rgba(157,184,220,.5)';ctx.font=(11*dpr)+'px Public Sans';for(var k=1;k<=4;k++)ctx.fillText(Math.round(R0*k/4)+' km',c+6*dpr,c-r*k/4+14*dpr);
+    var g=ctx.createConicGradient?ctx.createConicGradient(ang,c,c):null;
+    if(g){g.addColorStop(0,'rgba(255,138,61,.45)');g.addColorStop(.12,'rgba(255,138,61,0)');g.addColorStop(1,'rgba(255,138,61,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(c,c,r,0,7);ctx.fill();}
+    ctx.strokeStyle='rgba(255,138,61,.9)';ctx.lineWidth=2*dpr;ctx.beginPath();ctx.moveTo(c,c);ctx.lineTo(c+Math.cos(ang)*r,c+Math.sin(ang)*r);ctx.stroke();
+    ang-=.018; if(!calme)requestAnimationFrame(tour);
+  }
+  tour();
+}
+montrer();
+})();
+</script>
+</body>
+</html>
